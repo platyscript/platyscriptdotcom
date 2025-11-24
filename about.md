@@ -6,6 +6,10 @@ layout: page
 
 My name is Trelston Moraes.
 
-I have around 17 years of professional experience shipping software on the dotnet platform and web technologies.
+Welcome to my blog which I occasionally update.
 
-If you would like to hire me, contact me @ [tremorscript@gmail.com](mailto:tremorscript@gmail.com).
+I have around 18 years of software and web development experience using the .NET platform, the C# language, JavaScript/TypeScript and all its friends and frameworks.
+
+I have around 10+ years’ experience leading software engineering projects and teams of various sizes.
+
+Feel free to contact me at [tremorscript@gmail.com](mailto:tremorscript@gmail.com).

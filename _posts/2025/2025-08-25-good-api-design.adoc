@@ -1,0 +1,12 @@
+= Quoting Sean Goedecke on Good Api Design
+TremorScript
+:page-layout: post
+:page-category: general 
+:page-tags: [quotes, best-practices] 
+:page-excerpt: Quoting Sean Goedecke on his article about good api design
+
+[quote, Sean Goedecke]
+____
+The principle here is something like Linus Torvalds’ famous slogan WE DO NOT BREAK USERSPACE. As a maintainer of an API, you have something like a sacred duty to avoid harming your downstream consumers. The norm is so strong because so much software depends on so many APIs (which in turn depend on upstream APIs, and so on). One careless API maintainer far enough upstream can break hundreds or thousands of pieces of software downstream.o
+____
+https://www.seangoedecke.com/good-system-design/[Everything I know about good system design^]

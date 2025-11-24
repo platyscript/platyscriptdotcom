@@ -1,0 +1,50 @@
+= Releasing Platy.Aspire.Hosting.Azurite
+TremorScript
+:page-layout: post
+:page-category: general 
+:page-tags: [docker, aspire, azurite, cloud, aspnetcore] 
+:source-language: bash
+:page-excerpt: An aspire hosting library for azurite
+:toc:
+:toclevels: 1
+
+== Overview
+
+The library adds Azurite support for Aspire.
+
+== Installation
+
+Github repo: https://github.com/tremorscript/Platy.Aspire.Hosting.Azurite[https://github.com/tremorscript/Platy.Aspire.Hosting.Azurite^]
+
+Nuget link: https://www.nuget.org/packages/Platy.Aspire.Hosting.Azurite[https://www.nuget.org/packages/Platy.Aspire.Hosting.Azurite^]
+
+dotnet cli: `dotnet add package Platy.Aspire.Hosting.Azurite --version 0.1.3`
+
+Package Reference: `<PackageReference Include="Platy.Aspire.Hosting.Azurite" Version="0.1.3" />`
+
+== Usage
+
+Add an Azurite instance with default ports:-
+[source,csharp]
+----
+builder.AddAzuriteInstance();
+----
+
+Add an Azurite instance with container name:-
+[source,csharp]
+----
+builder.AddAzuriteInstance(containerName: "test-azurite");
+----
+
+Adds an Azurite instance with ports:-
+[source,csharp]
+----
+builder.AddAzurite("test-container-azurite", 5555, 5556, 55557);
+----
+
+Adds an Azurite instance with persistent lifetime:-
+[source,csharp]
+----
+builder.AddAzuriteInstance(containerName: "test-azurite")
+.WithLifetime(ContainerLifetime.Persistent);
+----
