@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2025/10/11/release-azurite-aspire-hosting/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Releasing Platy.Aspire.Hosting.Azurite | TremorScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Releasing Platy.Aspire.Hosting.Azurite" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="An aspire hosting library for azurite" />
+<meta property="og:description" content="An aspire hosting library for azurite" />
+<meta property="og:site_name" content="TremorScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-10-11T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Releasing Platy.Aspire.Hosting.Azurite" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2025-10-11T00:00:00+00:00","datePublished":"2025-10-11T00:00:00+00:00","description":"An aspire hosting library for azurite","headline":"Releasing Platy.Aspire.Hosting.Azurite","mainEntityOfPage":{"@type":"WebPage","@id":"/2025/10/11/release-azurite-aspire-hosting/"},"url":"/2025/10/11/release-azurite-aspire-hosting/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="TremorScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="TremorScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">TremorScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2025/10/11/release-azurite-aspire-hosting/">Releasing Platy.Aspire.Hosting.Azurite</a></h1><time datetime="2025-10-11T00:00:00+00:00">October 11, 2025</time>
+    <div>
+      
+      <a href="/topics/#general" class="topic" target="_blank">general</a>
+      
+      
+      <a href="/topics/#docker" class="topic" target="_blank">docker </a>
+      
+      <a href="/topics/#aspire" class="topic" target="_blank">aspire </a>
+      
+      <a href="/topics/#azurite" class="topic" target="_blank">azurite </a>
+      
+      <a href="/topics/#cloud" class="topic" target="_blank">cloud </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#overview">Overview</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#usage">Usage</a></li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="overview">Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The library adds Azurite support for Aspire.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="installation">Installation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Github repo: <a href="https://github.com/tremorscript/Platy.Aspire.Hosting.Azurite" target="_blank" rel="noopener">https://github.com/tremorscript/Platy.Aspire.Hosting.Azurite</a></p>
+</div>
+<div class="paragraph">
+<p>Nuget link: <a href="https://www.nuget.org/packages/Platy.Aspire.Hosting.Azurite" target="_blank" rel="noopener">https://www.nuget.org/packages/Platy.Aspire.Hosting.Azurite</a></p>
+</div>
+<div class="paragraph">
+<p>dotnet cli: <code>dotnet add package Platy.Aspire.Hosting.Azurite --version 0.1.3</code></p>
+</div>
+<div class="paragraph">
+<p>Package Reference: <code>&lt;PackageReference Include="Platy.Aspire.Hosting.Azurite" Version="0.1.3" /&gt;</code></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="usage">Usage</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Add an Azurite instance with default ports:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">AddAzuriteInstance</span><span class="tok-p">();</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add an Azurite instance with container name:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">AddAzuriteInstance</span><span class="tok-p">(</span><span class="tok-n">containerName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;test-azurite&quot;</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Adds an Azurite instance with ports:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">AddAzurite</span><span class="tok-p">(</span><span class="tok-s">&quot;test-container-azurite&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-m">5555</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-m">5556</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-m">55557</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Adds an Azurite instance with persistent lifetime:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">AddAzuriteInstance</span><span class="tok-p">(</span><span class="tok-n">containerName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;test-azurite&quot;</span><span class="tok-p">)</span>
+<span class="tok-p">.</span><span class="tok-n">WithLifetime</span><span class="tok-p">(</span><span class="tok-n">ContainerLifetime</span><span class="tok-p">.</span><span class="tok-n">Persistent</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:tremorscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/tremorscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="https://www.linkedin.com/in/trelston/" ><svg aria-label="LinkedIn" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#linkedin"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">TremorScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;TremorScript&quot;, &quot;url&quot;=&gt;&quot;https://tremorscript.com&quot;, &quot;email&quot;=&gt;&quot;tremorscrip@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>
