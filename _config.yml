@@ -1,4 +1,4 @@
-title: "TremorScript"
+title: "PlatyScript"
 author: ""
 description: "Build it Boring and Keep it Boring"
 permalink: :year/:month/:day/:title/
@@ -10,9 +10,9 @@ baseurl: ''
 
 # About/contact
 author:
-  name:              TremorScript
-  url:               https://tremorscript.com
-  email:             tremorscrip@gmail.com
+  name:              PlatyScript
+  url:               https://platyscript.com
+  email:             platyscript@gmail.com
 
 # Layout
 
@@ -31,9 +31,8 @@ navigation:                # accepts {file, title, url, icon, sidebaricon}
   - {title: Subscribe, icon: rss, url: "/feed.xml"}
 
 external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
-  - {title: Mail, icon: envelope, url: "mailto:tremorscript@gmail.com"}
-  - {title: Github, icon: github, url: "https://github.com/tremorscript"}
-  - {title: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/trelston/"}
+  - {title: Mail, icon: envelope, url: "mailto:platyscript@gmail.com"}
+  - {title: Github, icon: github, url: "https://github.com/platyscript"}
   - {title: Subscribe, icon: rss, url: "/feed.xml"}
 
 comments:
