@@ -1,0 +1,31 @@
+= Adding Envoy 
+TremorScript
+:page-layout: post
+:page-category: microservices 
+:page-tags: [csharp,aspnetcore] 
+:source-language: csharp,yaml,xml
+:page-excerpt: In this post, we will add the Envoy api gateway to the sample application and create a Backend-For-Frontend (BFF) application. This is the fifth post in the link:/series/#microservices-architecture-series[microservices architecture series^].
+
+The Backend-for-frontend(BFF) pattern is one of the ways you can protect your services from the outside world. A BFF application sits in front of your services providing a service to a front-end web application or a mobile application. The BFF application knows about the service architecture and makes calls to it while the front-end app makes calls to the BFF application. One way to achieve this is to use a reverse proxy like envoy.
+
+== More References
+
+* https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends[The BFF pattern^]
+* https://github.com/dotnet-architecture/eShopOnContainers/wiki/BFF-implementation[eShopOnContainers - BFF implementation^]
+* https://docs.duendesoftware.com/identityserver/v5/samples/bff/[Duende Software - Bff security samples^]
+
+== Sample Application
+
+https://github.com/tremorscript/MicroservicesArchitectureSamples/tree/main/5_AddingApiGatewaysAndEnvoy[Download the updated sample application^]
+
+== Code Changes
+
+* **Web.Bff.Sample** - Added the new Bff application. This application is configured to call SampleAp1 and SampleApi2 to fetch data.
+* **SampleWebApp** - The code in PersonController has changed and now calls the BFF applicaton to get Person data.
+* **envoy.yaml** - This is the reverse proxy that configures the api gateway. The BFF application uses the urls configured in this file to make calls to the apis.
+
+== Verification
+
+* Test the `SampleApi1Controller` using the swagger file of the _Web.Bff.Sample_ application.
+* Test the `PersonController` using the swagger file of the _SampleWebApp_ application.
+* The _SampleApi1_ and the _SampleApi2_ service should not be accessible.

@@ -1,0 +1,185 @@
+= Notes on Lazyvim 
+TremorScript
+:page-layout: post
+:page-category: text-editors 
+:page-tags: [lazyvim] 
+:source-language: lua
+:page-excerpt: Personal notes on lazyvim 
+:toc:
+:toclevels: 1
+
+To setup lazyvim for development:- https://lazyvim-ambitious-devs.phillips.codes/[Lazy Vim for Ambitious developers].
+
+## Custom Plugin Edits:
+
+### options.lua
+
+[source,lua]
+----
+vim.opt.clipboard = "unnamedplus"
+vim.opt.relativenumber = false
+----
+
+### colorscheme.lua
+
+[source,lua]
+----
+return {
+  -- Configure LazyVim to load gruvbox
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "catppuccin-frappe",
+    },
+  },
+}
+----
+
+### fzf.lua
+
+[source,lua]
+----
+return {
+  {
+    "ibhagwan/fzf-lua",
+    opts = function(_, _)
+      return {
+        defaults = {
+          formatter = "path.filename_first",
+        },
+      }
+    end,
+  },
+}
+----
+
+### ionide.lua
+
+[source,lua]
+----
+return {
+  {
+    "ionide/Ionide-vim",
+    lazy = true,
+  },
+}
+----
+
+### mini-files.lua
+
+[source,lua]
+----
+return {
+  {
+    "echasnovski/mini.files",
+    opts = {
+      windows = {
+        -- Width of preview window
+        width_preview = 100,
+      },
+    },
+  },
+}
+----
+
+### neogen.lua
+
+[source,lua]
+----
+return {
+  {
+    "danymat/neogen",
+    opts = {
+      languages = {
+        cs = {
+          template = {
+            annotation_convention = "xmldoc", -- for a full list of annotation_conventions, see supported-languages below,
+          },
+        },
+      },
+    },
+  },
+}
+----
+
+### nvim-spider.lua
+
+[source,lua]
+----
+return {
+  {
+    "chrisgrieser/nvim-spider",
+    lazy = true,
+    opts = {},
+    keys = {
+      {
+        "w",
+        "<cmd>lua require('spider').motion('w')<CR>",
+        mode = { "n", "o", "x" },
+        desc = "Move to start of next of word",
+      },
+      {
+        "e",
+        "<cmd>lua require('spider').motion('e')<CR>",
+        mode = { "n", "o", "x" },
+        desc = "Move to end of word",
+      },
+      {
+        "b",
+        "<cmd>lua require('spider').motion('b')<CR>",
+        mode = { "n", "o", "x" },
+        desc = "Move to start of previous word",
+      },
+    },
+  },
+}
+----
+
+### rip-substitue.lua
+
+[source,lua]
+----
+return {
+  "chrisgrieser/nvim-rip-substitute",
+  keys = {
+    {
+      "g/",
+      function()
+        require("rip-substitute").sub()
+      end,
+      mode = { "n", "x" },
+      desc = "Rip Substitute",
+    },
+  },
+}
+----
+
+
+### csharp.json
+
+[source,json]
+----
+{
+  "Boilerplate Class With Namespace" : {
+    "prefix": "tcsn",
+    "description": "A default class with namespace",
+    "body": [
+      "namespace $1;",
+      "",
+      "${2:public} ${3:static} ${4:class} ${5:class_name} {",
+      "${6}",
+      "}"
+    ]
+  },
+"Boilerplate Class" : {
+    "prefix": "tclass",
+    "description": "A default class",
+    "body": [
+      "${1:public} ${2:static} ${3:class} ${4:class_name} {",
+      "${5}",
+      "}"
+    ]
+  }
+}
+----
+

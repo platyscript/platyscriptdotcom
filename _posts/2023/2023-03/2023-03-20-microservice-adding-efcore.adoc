@@ -1,0 +1,38 @@
+= Adding Entity Framework Core
+TremorScript
+:page-layout: post
+:page-category: microservices 
+:page-tags: [csharp,efcore,aspnetcore] 
+:source-language: csharp,yaml,xml
+:page-excerpt: In this post, we will add efcore to the sample application and make a test call to the sql server database. This is the second post in the link:/series/#microservices-architecture-series[microservices architecture series^].
+
+This is the second post in the link:/series/#microservices-architecture-series[microservices architecture series^].
+
+The goal of this post is to add Entity Framewore core to the sample application and make a simple database call to verify that it works.
+
+== Sample Application
+
+Download the sample app from https://github.com/tremorscript/MicroservicesArchitectureSamples/tree/main/2_AddDbContext[here^] and walkthrough the changes in the next section.
+
+== Tooling
+
+* https://learn.microsoft.com/en-us/sql/tools/visual-studio-code/sql-server-develop-use-vscode?view=sql-server-ver16[Install the VSCode extension for sql server^]
+* https://learn.microsoft.com/en-us/ef/core/cli/dotnet[Install the dotnet tool for efcore^]
+
+== Source Code Changes
+
+* *SampleApi1.csproj* - The Entity Framework references have been added to the project.
+* *Person.cs* - The model class that is used to work with the database.
+* *PersonContext* - The `DbContext`` class.
+* *PersonEntityTypeConfiguration.cs* - The class where we configure the `Person` entity type.
+* *PersonContextSeed.cs* - This is where we create sample people for seeding the database.
+* *CustomExtensions.cs* - Contains one method called `AddCustomDbContext` at the moment which is called from Program.cs.
+* *IHostExtensions.cs* - Contains extension methods to `IHost`. Currently just one method `MigrateDbContext` is called from Program.cs.
+* *Program.cs* - This is where we add the `AddDBContext` to the ServicesCollection and call `MigrateDbContext` which seeds the database.
+* *PersonController.cs* - Contains the standard CRUD actions that connect to the database and performs  corresponding crud operations.
+
+== Verification
+
+- `F5` should start debugging the docker compose file.
+- You should be able to see the swagger file for SampleWebApi1 project using the `/swagger` link.
+- Test the `PersonController`.

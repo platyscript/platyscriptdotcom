@@ -1,0 +1,12 @@
+= Ruby Notes - Input and Output 
+TremorScript
+:page-layout: post
+:page-category: language-features 
+:page-tags: [ruby] 
+:source-language: ruby 
+:page-excerpt: Short note about input and output methods.
+
+* puts - prints a value and makes a new line
+* print - prints a value without a new line
+* gets - used to get input from prompt
+* gets.chomp - removes the carriage return at the end.

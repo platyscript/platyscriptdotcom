@@ -1,0 +1,59 @@
+= C# - ConfigureAwait(false)
+TremorScript
+:page-layout: post
+:page-category: language-features 
+:page-tags: [csharp] 
+:source-language: csharp 
+:page-excerpt: Short note reminding me of the trials and tribulations of ConfigureAwait(false)
+
+## What is the deal with ConfigureAwait(false)?
+It determines the thread on which the code continues to execute after the await statement returns.
+
+## What does it look line?
+[source,csharp]
+----
+async Task MyMethodAsync()
+{
+  // Code here runs in the original context.
+  await Task.Delay(1000);
+  // Code here runs in the original context.
+  await Task.Delay(1000).ConfigureAwait(
+    continueOnCapturedContext: false);
+  // Code here runs without the original
+  // context (in this case, on the thread pool).
+}
+----
+
+## When should we use it?
+The recommendation is to always use it in library code and not in UI/GUI code.
+
+## Why is it recommended to use in library code?
+Because it is assumed that the library code will be used in different types of applications and capturing the original thread context is not important.
+
+## Why is it recommended to not use it in GUI applications?
+Because capturing the SynchronizationContext is very important in GUI apps.
+You do not want to do this:
+[source, csharp]
+----
+private async void button1_Click(object sender, EventArgs e)
+{
+  button1.Enabled = false;
+  try
+  {
+    // Can't use ConfigureAwait here ...
+    await Task.Delay(1000);
+  }
+  finally
+  {
+    // Because we need the context here.
+    button1.Enabled = true;
+  }
+}
+----
+
+## Any other weird detail?
+ConfigureAwait configures the await not the task. 
+
+
+## Continue Reading
+https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html[https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html^]

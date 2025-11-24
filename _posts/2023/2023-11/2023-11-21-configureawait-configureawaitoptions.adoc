@@ -1,0 +1,52 @@
+= C# - ConfigureAwait(ConfigureAwaitOptions)
+TremorScript
+:page-layout: post
+:page-category: language-features 
+:page-tags: [csharp] 
+:source-language: csharp 
+:page-excerpt: Short note about something new to confuse you about ConfigureAwait.
+
+## What is it?
+It is a new flag enum.
+[source, csharp]
+----
+namespace System.Threading.Tasks;
+[Flags]
+public enum ConfigureAwaitOptions
+{
+    None = 0x0,
+    ContinueOnCapturedContext = 0x1,
+    SuppressThrowing = 0x2,
+    ForceYielding = 0x4,
+}
+----
+
+## Explain using a short example:
+[source, csharp]
+----
+// These all do the same thing
+await task;
+await task.ConfigureAwait(continueOnCapturedContext: true);
+await task.ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext);
+
+
+// These do the same thing
+await task.ConfigureAwait(continueOnCapturedContext: false);
+await task.ConfigureAwait(ConfigureAwaitOptions.None);
+
+// Default behavior (no ConfigureAwait): continue on the captured context.
+await task;
+
+// Default flag option (None): do not continue on the captured context.
+await task.ConfigureAwait(ConfigureAwaitOptions.None);
+
+// These do the same thing
+await task.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+try { await task.ConfigureAwait(false); } catch { }
+----
+
+## What is ForceYielding?
+The normal behavior for await is to check if the awaitable is complete, and if it is, then continue executing synchronously; ForceYielding prevents that synchronous behavior, forcing the await to behave asynchronously.
+
+## Continue Reading
+https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html

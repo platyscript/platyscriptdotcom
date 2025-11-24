@@ -1,0 +1,64 @@
+= Create an Sql Server Container with Northwind and Adventureworks built-in
+TremorScript
+:page-layout: post
+:page-category: general 
+:page-tags: [docker, sql-server] 
+:source-language: bash
+:page-excerpt: Steps to create an sql-server docker container with the Northwind and the Adventureworks database installed.
+:toc:
+:toclevels: 1
+
+## Reference
+
+Referenced this article:- https://medium.com/@newianlin/dockerize-sql-server-with-build-in-adventureworks-and-northwinds-e21d10c20a6b[Dockerize SqlServer with build in Adventureworks and Northwinds^]
+
+Changed it for my specific use case.
+
+## Steps
+
+. Create the docker file
++
+[source,bash]
+----
+FROM mcr.microsoft.com/mssql/server:2022-latest
+
+USER root
+COPY ./Northwind.bak /var/opt/mssql/data/
+COPY ./AdventureWorks2022.bak /var/opt/mssql/data/
+
+EXPOSE 1433
+----
+. Build the image
++
+[source,bash]
+----
+docker build -t sql-server-2022 .
+----
+. Create and run the container 
++
+[source,bash]
+----
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<YourStrong!Passw0rd>" \
+   -p 1433:1433 --name sqlserver1 --hostname sqlserver1 \
+   -d \
+   sql-server-2022
+----
+. Log in to the container
++
+[source,bash]
+----
+docker exec -it sqlserver1 "bash"
+----
+. Execute the following
++
+[source,bash]
+----
+/opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P '<YourStrong!Passw0rd>' -Q 'RESTORE DATABASE Northwind FROM DISK = "/var/opt/mssql/data/Northwind.bak" WITH MOVE "Northwind" TO "/var/opt/mssql/data/Northwind.mdf", MOVE "Northwind_log" TO "/var/opt/mssql/data/Northwind_log.ldf"
+----
+. Execute the following
++
+[source,bash]
+----
+/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P '<YourStrong!Passw0rd>' -Q 'RESTORE DATABASE AdventureWorks2022 FROM DISK = "/var/opt/mssql/data/AdventureWorks2022.bak" WITH MOVE "AdventureWorks2022" TO "/var/opt/mssql/data/AdventureWorks2022.mdf", MOVE "AdventureWorks2022_log" TO "/var/opt/mssql/data/AdventureWorks2022_log.ldf"'
+----
+
