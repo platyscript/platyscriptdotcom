@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/09/09/internationalization-fundamentals/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>AspNetCore Internationalization Fundamentals | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="AspNetCore Internationalization Fundamentals" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the fundamentals of globalization and localization in aspnetcore." />
+<meta property="og:description" content="A one-pager capturing the fundamentals of globalization and localization in aspnetcore." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-09-09T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="AspNetCore Internationalization Fundamentals" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-09-09T00:00:00+00:00","datePublished":"2023-09-09T00:00:00+00:00","description":"A one-pager capturing the fundamentals of globalization and localization in aspnetcore.","headline":"AspNetCore Internationalization Fundamentals","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/09/09/internationalization-fundamentals/"},"url":"/2023/09/09/internationalization-fundamentals/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/09/09/internationalization-fundamentals/">AspNetCore Internationalization Fundamentals</a></h1><time datetime="2023-09-09T00:00:00+00:00">September 09, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#terms">Terms</a></li>
+<li><a href="#istringlocalizer">IStringLocalizer</a></li>
+<li><a href="#ihtmllocalizer">IHtmlLocalizer</a></li>
+<li><a href="#istringlocalizerfactory">IStringLocalizerFactory</a></li>
+<li><a href="#shared-resources">Shared Resources</a></li>
+<li><a href="#iviewlocalizer">IViewLocalizer</a></li>
+<li><a href="#dataannotations-localization">DataAnnotations Localization</a></li>
+<li><a href="#configuring-localization-services">Configuring Localization Services</a></li>
+<li><a href="#supportedcultures-and-supporteduicultures">SupportedCultures and SupportedUICultures</a></li>
+<li><a href="#resource-files">Resource Files</a></li>
+<li><a href="#rootnamespace-behaviour">RootNamespace Behaviour</a></li>
+<li><a href="#culture-fallback-behaviour">Culture fallback behaviour</a></li>
+<li><a href="#configure-middleware">Configure Middleware</a></li>
+<li><a href="#requestcultureproviders">RequestCultureProviders</a></li>
+<li><a href="#a-customprovider-using-customrequestcultureprovider">A CustomProvider using CustomRequestCultureProvider</a></li>
+<li><a href="#a-customprovider-using-requestcultureprovider">A CustomProvider using RequestCultureProvider</a></li>
+<li><a href="#change-the-call-order-of-cultureprovider">Change the Call Order of CultureProvider</a></li>
+<li><a href="#set-the-culture-programmatically">Set the Culture Programmatically</a></li>
+<li><a href="#what-is-a-po-file">What is a PO file?</a></li>
+<li><a href="#configuring-po-for-aspnetcore">Configuring PO for AspNetCore</a></li>
+<li><a href="#change-po-file-location">Change PO file location</a></li>
+<li><a href="#localization-resources">Localization Resources</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="terms"><a class="anchor" href="#terms"></a><a class="link" href="#terms">Terms</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Globalization - The process of making an app support different languages and regions.</p>
+</li>
+<li>
+<p>Localization - The process of customizing a globalized app for specific languages and regions.</p>
+</li>
+<li>
+<p>Internationalization(I18N) - Both globalization and localization.</p>
+</li>
+<li>
+<p>Culture - A language and, optionally, a region.</p>
+</li>
+<li>
+<p>Neutral Culture - A culture that has a specified language, but not a region (for example "en", "es").</p>
+</li>
+<li>
+<p>Specific Culture - A culture that has a specified language and region (for example, "en-US", "en-GB", "es-CL").</p>
+</li>
+<li>
+<p>Parent Culture - The neutral culture that contains a specific culture (for example, "en" is the parent culture of "en-US" and "en-GB").</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="istringlocalizer"><a class="anchor" href="#istringlocalizer"></a><a class="link" href="#istringlocalizer">IStringLocalizer</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>An interface with an indexer and an <code>IEnumerable</code> for returning localized strings.</p>
+</li>
+<li>
+<p>It does not require storing the default language strings in a resource file.</p>
+</li>
+<li>
+<p>Useful when you are early in development and you do not need to create resource files.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#istringlocalizer" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ihtmllocalizer"><a class="anchor" href="#ihtmllocalizer"></a><a class="link" href="#ihtmllocalizer">IHtmlLocalizer</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Useful for resources that contain HTML.</p>
+</li>
+<li>
+<p>It HTML-encodes arguments that are formatted in the resource string,</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#ihtmllocalizer" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="istringlocalizerfactory"><a class="anchor" href="#istringlocalizerfactory"></a><a class="link" href="#istringlocalizerfactory">IStringLocalizerFactory</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>At the lowest level, <code>IStringLocalizerFactory</code> can be retrieved from the DI framework.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#istringlocalizerfactory" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="shared-resources"><a class="anchor" href="#shared-resources"></a><a class="link" href="#shared-resources">Shared Resources</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>You can partition your localized strings by controller or area, or have just one container.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#shared-resources" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="iviewlocalizer"><a class="anchor" href="#iviewlocalizer"></a><a class="link" href="#iviewlocalizer">IViewLocalizer</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>It provides localized strings for a view.</p>
+</li>
+<li>
+<p>It finds the resource location from the view file path.</p>
+</li>
+<li>
+<p>It finds the resource file based on the view&#8217;s file name.</p>
+</li>
+<li>
+<p>No option to use a global shared resource file.</p>
+</li>
+<li>
+<p>It implements the localizer using <code>IHtmlLocalizer</code>. It does not html-encode the localized string.</p>
+</li>
+<li>
+<p>It html encodes the parameters and not the resource string itself.</p>
+</li>
+<li>
+<p>To use a shared resource file in a view, inject <code>IHtmlLocalizer&lt;T&gt;</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#shared-resources" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dataannotations-localization"><a class="anchor" href="#dataannotations-localization"></a><a class="link" href="#dataannotations-localization">DataAnnotations Localization</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>DataAnnotations error messages are localized with <code>IStringLocalizer&lt;T&gt;</code>.</p>
+</li>
+<li>
+<p>You can store the error messages in a <code>ResourcesPath</code> as shown in the <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/make-content-localizable?view=aspnetcore-7.0#shared-resources" target="_blank" rel="noopener">code sample</a>.</p>
+</li>
+<li>
+<p>A shared resource can also be used for DataAnnotations error message.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddMvc</span><span class="tok-p">()</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">AddDataAnnotationsLocalization</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">DataAnnotationLocalizerProvider</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">type</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">factory</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">                </span><span class="tok-n">factory</span><span class="tok-p">.</span><span class="tok-n">Create</span><span class="tok-p">(</span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">SharedResource</span><span class="tok-p">));</span>
+<span class="tok-w">        </span><span class="tok-p">});</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With the above code, DataAnnotations only uses the <code>SharedResource</code> class for error messages rather than the resource for each class.</p>
+</div>
+</li>
+<li>
+<p>A <code>SharedResource</code> is the class corresponding to the <code>.resx</code> file where the validation messages are stored.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-localization-services"><a class="anchor" href="#configuring-localization-services"></a><a class="link" href="#configuring-localization-services">Configuring Localization Services</a></h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">Services</span><span class="tok-p">.</span><span class="tok-n">AddLocalization</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">ResourcesPath</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Resources&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">Services</span><span class="tok-p">.</span><span class="tok-n">AddMvc</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddViewLocalization</span><span class="tok-p">(</span><span class="tok-n">LanguageViewLocationExpanderFormat</span><span class="tok-p">.</span><span class="tok-n">Suffix</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddDataAnnotationsLocalization</span><span class="tok-p">();</span><span class="tok-w">  </span><i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Adds the localization services to the services container, including implementations of <code>IStringLocalizer&lt;T&gt;</code> and <code>IStringLocalizerFactory</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Support for localized view files. In this sample, view localization is based on the view suffix file. Eg- <code>Index.fr.cshtml</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Adds support for localized <code>DataAnnotations</code> validation messages through <code>IStringLocalizer</code> abstractions.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="supportedcultures-and-supporteduicultures"><a class="anchor" href="#supportedcultures-and-supporteduicultures"></a><a class="link" href="#supportedcultures-and-supporteduicultures">SupportedCultures and SupportedUICultures</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>AspNetCore has two collections of culture values - SupportedCultures and SupportedUICultures.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>SupportedCultures</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Determines the results of culture-dependent functions - date, time, number and currency formatting.</p>
+</li>
+<li>
+<p>Determines the sorting order of text, casing-conventions, and string comparisons.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>SuoportedUICultures</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Determines which translated strings(from .resx files) are looked up by the <code>ResourceManager</code>.</p>
+</li>
+<li>
+<p>The <code>ResourceManager</code> uses the <code>CurrentUICulture</code> object to lookup culture-specific string.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Every thread in .NET has <code>CurrentCulture</code> and <code>CurrentUICulture</code> objects.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-7.0#supportedcultures-and-supporteduicultures" target="_blank" rel="noopener">More details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-files"><a class="anchor" href="#resource-files"></a><a class="link" href="#resource-files">Resource Files</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A resource file helps separate localizable strings from code.</p>
+</li>
+<li>
+<p>Non-default language strings are isolated in <code>.resx</code> resource files.</p>
+</li>
+<li>
+<p><code>Welcome.es.resx</code> is the file containing translated strings for Spanish.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-7.0#resource-file-naming" target="_blank" rel="noopener">More details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rootnamespace-behaviour"><a class="anchor" href="#rootnamespace-behaviour"></a><a class="link" href="#rootnamespace-behaviour">RootNamespace Behaviour</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>If the root namespace of an assembly is different than the assembly name.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Localization does not work by default.</p>
+</li>
+<li>
+<p>It fails because of the way resource files are searched for within the assembly.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>If the <code>RootNamespace</code> is different from the <code>AssemblyName</code>, include the following in <code>Assembly.cs</code></p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">System.Reflection</span><span class="tok-p">;</span>
+<span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.Extensions.Localization</span><span class="tok-p">;</span>
+
+<span class="tok-na">[assembly: ResourceLocation(&quot;Resource Folder Name&quot;)]</span>
+<span class="tok-na">[assembly: RootNamespace(&quot;App Root Namespace&quot;)]</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-7.0#rootnamespaceattribute" target="_blank" rel="noopener">More details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="culture-fallback-behaviour"><a class="anchor" href="#culture-fallback-behaviour"></a><a class="link" href="#culture-fallback-behaviour">Culture fallback behaviour</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>This means that if a request comes in for <code>es-gb</code> and the site does not have a resource file for <code>es-gb</code>, it fallsback to the parent culture which is <code>es</code> and serves the request.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-7.0#culture-fallback-behavior" target="_blank" rel="noopener">More details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configure-middleware"><a class="anchor" href="#configure-middleware"></a><a class="link" href="#configure-middleware">Configure Middleware</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The localization middleware must be configured before any middleware that might check the request culture. For example, <code>app.UseMvcWithDefaultRoute()</code>.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">Services</span><span class="tok-p">.</span><span class="tok-n">Configure</span><span class="tok-o">&lt;</span><span class="tok-n">RequestLocalizationOptions</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">supportedCultures</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-s">&quot;en-US&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;fr&quot;</span><span class="tok-w"> </span><span class="tok-p">};</span>
+<span class="tok-w">    </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">SetDefaultCulture</span><span class="tok-p">(</span><span class="tok-n">supportedCultures</span><span class="tok-p">[</span><span class="tok-m">0</span><span class="tok-p">])</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">AddSupportedCultures</span><span class="tok-p">(</span><span class="tok-n">supportedCultures</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">AddSupportedUICultures</span><span class="tok-p">(</span><span class="tok-n">supportedCultures</span><span class="tok-p">);</span>
+<span class="tok-p">});</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><code>UseRequestLocalization</code> intializes a <code>RequestLocalizationOptions</code> object.</p>
+</li>
+<li>
+<p>On every request, a list of <code>RequestCultureProviders</code> in the <code>RequestLocalizationOptions</code> is checked to determine the culture to be used by the request.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-7.0#culture-fallback-behavior" target="_blank" rel="noopener">More details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="requestcultureproviders"><a class="anchor" href="#requestcultureproviders"></a><a class="link" href="#requestcultureproviders">RequestCultureProviders</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>QueryStringRequestCultureProvider`</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Some apps use a query string to set the <code>CultureInfo</code>.</p>
+</li>
+<li>
+<p>It is the first localization provider checked.</p>
+</li>
+<li>
+<p>Pass the query string parameters <code>culture</code> and <code>ui-culture</code>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code><a href="http://localhost:5000/?culture=es-MX&amp;ui-culture=es-MX" class="bare">http://localhost:5000/?culture=es-MX&amp;ui-culture=es-MX</a></code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>If only one value is passed, both <code>Culture</code> and <code>UICulture</code> use that same value.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>CookieRequestCultureProvider</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Some apps set the culture with the aspnetcore culture cookie.</p>
+</li>
+<li>
+<p>The default cookie name is <code>.AspNetCore.Culture</code>.</p>
+</li>
+<li>
+<p>The cookie format is <code>c=en-UK|uic=en-US</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>AcceptLanguageHeaderRequestCultureProvider</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>This setting indicates what the browser has been set to send or has inherited from the OS.</p>
+</li>
+<li>
+<p>A production app should include a way for a user to customize their choice of culture.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/select-language-culture?view=aspnetcore-7.0#configure-localization-middleware" target="_blank" rel="noopener">Code Sample</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="a-customprovider-using-customrequestcultureprovider"><a class="anchor" href="#a-customprovider-using-customrequestcultureprovider"></a><a class="link" href="#a-customprovider-using-customrequestcultureprovider">A CustomProvider using CustomRequestCultureProvider</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Suppose you want to let your customers store their language and culture in your databases.</p>
+</li>
+<li>
+<p>You could write a provider to look up these values for the user.</p>
+</li>
+<li>
+<p>Use <code>RequestLocalizationOptions</code> to add or remove localization providers.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">const</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">enUSCulture</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;en-US&quot;</span><span class="tok-p">;</span>
+
+<span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">Configure</span><span class="tok-o">&lt;</span><span class="tok-n">RequestLocalizationOptions</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">supportedCultures</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">[]</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">CultureInfo</span><span class="tok-p">(</span><span class="tok-n">enUSCulture</span><span class="tok-p">),</span>
+<span class="tok-w">        </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">CultureInfo</span><span class="tok-p">(</span><span class="tok-s">&quot;fr&quot;</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">};</span>
+
+<span class="tok-w">    </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">DefaultRequestCulture</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">RequestCulture</span><span class="tok-p">(</span><span class="tok-n">culture</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">enUSCulture</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">uiCulture</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">enUSCulture</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">SupportedCultures</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">supportedCultures</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">SupportedUICultures</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">supportedCultures</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">AddInitialRequestCultureProvider</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">CustomRequestCultureProvider</span><span class="tok-p">(</span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-c1">// Custom request culture logic</span>
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-p">.</span><span class="tok-n">FromResult</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ProviderCultureResult</span><span class="tok-p">(</span><span class="tok-s">&quot;en&quot;</span><span class="tok-p">));</span>
+<span class="tok-w">    </span><span class="tok-p">}));</span>
+<span class="tok-p">});</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="a-customprovider-using-requestcultureprovider"><a class="anchor" href="#a-customprovider-using-requestcultureprovider"></a><a class="link" href="#a-customprovider-using-requestcultureprovider">A CustomProvider using RequestCultureProvider</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A new implementation of <code>RequestCultureProvider</code> can be created to determine the request culture information from a custom source.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization-extensibility?view=aspnetcore-7.0#use-a-new-implementation-of-requestcultureprovider" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="change-the-call-order-of-cultureprovider"><a class="anchor" href="#change-the-call-order-of-cultureprovider"></a><a class="link" href="#change-the-call-order-of-cultureprovider">Change the Call Order of CultureProvider</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>RequestLocalizationOptions</code> has three default request culture providers and they are called in the following order:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><code>QueryStringRequestCultureProvider</code></p>
+</li>
+<li>
+<p><code>CookieRequestCultureProvider</code></p>
+</li>
+<li>
+<p><code>AcceptLanguageHeaderRequestCultureProvider</code></p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>The following code helps change the order. <code>CookieRequestCultureProvider</code> is moved to the top and <code>QueryStringRequestCultureProvider</code> is moved to second spot.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">app</span><span class="tok-p">.</span><span class="tok-n">UseRequestLocalization</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">questStringCultureProvider</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">RequestCultureProviders</span><span class="tok-p">[</span><span class="tok-m">0</span><span class="tok-p">];</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">RequestCultureProviders</span><span class="tok-p">.</span><span class="tok-n">RemoveAt</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">RequestCultureProviders</span><span class="tok-p">.</span><span class="tok-n">Insert</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">questStringCultureProvider</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">});</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>A custom provider via <code>AddInitialRequestCultureProvider</code> moves to the top, by default.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="set-the-culture-programmatically"><a class="anchor" href="#set-the-culture-programmatically"></a><a class="link" href="#set-the-culture-programmatically">Set the Culture Programmatically</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Setting the culture cookie.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-na">[HttpPost]</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">IActionResult</span><span class="tok-w"> </span><span class="tok-nf">SetLanguage</span><span class="tok-p">(</span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">culture</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">returnUrl</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">Response</span><span class="tok-p">.</span><span class="tok-n">Cookies</span><span class="tok-p">.</span><span class="tok-n">Append</span><span class="tok-p">(</span>
+<span class="tok-w">        </span><span class="tok-n">CookieRequestCultureProvider</span><span class="tok-p">.</span><span class="tok-n">DefaultCookieName</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">CookieRequestCultureProvider</span><span class="tok-p">.</span><span class="tok-n">MakeCookieValue</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">RequestCulture</span><span class="tok-p">(</span><span class="tok-n">culture</span><span class="tok-p">)),</span>
+<span class="tok-w">        </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">CookieOptions</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Expires</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">DateTimeOffset</span><span class="tok-p">.</span><span class="tok-n">UtcNow</span><span class="tok-p">.</span><span class="tok-n">AddYears</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-nf">LocalRedirect</span><span class="tok-p">(</span><span class="tok-n">returnUrl</span><span class="tok-p">);</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/select-language-culture?view=aspnetcore-7.0#set-the-culture-programmatically" target="_blank" rel="noopener">Code Sample</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="what-is-a-po-file"><a class="anchor" href="#what-is-a-po-file"></a><a class="link" href="#what-is-a-po-file">What is a PO file?</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>PO files are distributed as text files containing the translated strings for a given language.</p>
+</li>
+<li>
+<p>Benefits of using PO instead of resx:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Support pluralization, resx do not support pluralization</p>
+</li>
+<li>
+<p>Not compiled like resx. So no special tooling or build step required.</p>
+</li>
+<li>
+<p>Work well with collaborative online editing tools.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="literalblock">
+<div class="title">Sample - fr.po</div>
+<div class="content">
+<pre>#: Pages/Index.cshtml:13
+msgid "Hello world!"
+msgstr "Bonjour le monde!"
+
+msgid "There is one item."
+msgid_plural "There are {0} items."
+msgstr[0] "Il y a un élément."
+msgstr[1] "Il y a {0} éléments."</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>#</code> is a comment indicating the context of the string to be translated.</p>
+</li>
+<li>
+<p><code>msgid</code> - The untranslated string.</p>
+</li>
+<li>
+<p><code>msgstr</code> - The transalated string.</p>
+</li>
+<li>
+<p><code>msgid_plural</code> - The untranslated plural string.</p>
+</li>
+<li>
+<p><code>msgstr[0]</code> - The translated string for the case 0.</p>
+</li>
+<li>
+<p><code>msgstr[1]</code> - The translated string for the case N.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-po-for-aspnetcore"><a class="anchor" href="#configuring-po-for-aspnetcore"></a><a class="link" href="#configuring-po-for-aspnetcore">Configuring PO for AspNetCore</a></h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Reference the package:</p>
+<div class="paragraph">
+<p><code>&lt;PackageReference Include="OrchardCore.Localization.Core" Version="1.5.0" /&gt;</code></p>
+</div>
+</li>
+<li>
+<p>Register the service:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">builder</span><span class="tok-p">.</span><span class="tok-n">Services</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddRazorPages</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddViewLocalization</span><span class="tok-p">();</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create the po file with <code>&lt;culture code&gt;.po</code> in the application root folder.</p>
+<div class="literalblock">
+<div class="content">
+<pre>msgid "Hello world!"
+msgstr "Bonjour le monde!"</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Add razor page</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="razor"><span></span>@inject IViewLocalizer Localizer
+&lt;p&gt;@Localizer[&quot;Hello world!&quot;]&lt;/p&gt;</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/portable-object-localization?view=aspnetcore-7.0#configuring-po-file-support-in-aspnet-core" target="_blank" rel="noopener">More Details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="change-po-file-location"><a class="anchor" href="#change-po-file-location"></a><a class="link" href="#change-po-file-location">Change PO file location</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>PO files are loaded from the Localization folder.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddPortableObjectLocalization</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">ResourcesPath</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Localization&quot;</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/portable-object-localization?view=aspnetcore-7.0#implementing-a-custom-logic-for-finding-localization-files" target="_blank" rel="noopener">Implementing a custom logic for finding localization files</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="localization-resources"><a class="anchor" href="#localization-resources"></a><a class="link" href="#localization-resources">Localization Resources</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>AspNetCore provides <code>ResourceManagerStringLocalizer</code>.</p>
+</li>
+<li>
+<p><code>ResourceManagerStringLocalizer</code> is an implementation of <code>IStringLocalizer</code> that uses <code>resx</code> to store localization resources.</p>
+</li>
+<li>
+<p>By implementing, <code>IStringLocalizer</code> any data source can be used.</p>
+</li>
+<li>
+<p>The following example projects implement <code>IStringLocalizer</code>:-</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/aspnet/Entropy/tree/master/samples/Localization.EntityFramework" target="_blank" rel="noopener">EFStringLocalizer</a></p>
+</li>
+<li>
+<p><a href="https://github.com/hishamco/My.Extensions.Localization.Json" target="_blank" rel="noopener">JsonStringLocalizer</a></p>
+</li>
+<li>
+<p><a href="https://github.com/damienbod/AspNetCoreLocalization" target="_blank" rel="noopener">SqlLocalizer</a></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references"><a class="anchor" href="#references"></a><a class="link" href="#references">References</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-7.0" target="_blank" rel="noopener">Microsoft Learn</a></p>
+</li>
+<li>
+<p><a href="https://damienbod.com/2016/01/29/asp-net-core-1-0-using-sql-localization/" target="_blank" rel="noopener">Using Sql Localization</a></p>
+</li>
+<li>
+<p><a href="https://damienbod.com/2015/10/24/using-dataannotations-and-localization-in-asp-net-5-mvc-6/" target="_blank" rel="noopener">Data Annotations and Localization</a></p>
+</li>
+<li>
+<p><a href="https://damienbod.com/2015/10/21/asp-net-5-mvc-6-localization/">AspNetCore Localization</a></p>
+</li>
+<li>
+<p><a href="https://github.com/aspnet/Entropy/tree/master/samples/Localization.EntityFramework" target="_blank" rel="noopener">EFStringLocalizer</a></p>
+</li>
+<li>
+<p><a href="https://github.com/hishamco/My.Extensions.Localization.Json" target="_blank" rel="noopener">JsonStringLocalizer</a></p>
+</li>
+<li>
+<p><a href="https://github.com/damienbod/AspNetCoreLocalization" target="_blank" rel="noopener">SqlLocalizer</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/03/17/grpc-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>gRPC One-Pager | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="gRPC One-Pager" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the important points of Grpc.net." />
+<meta property="og:description" content="A one-pager capturing the important points of Grpc.net." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-17T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="gRPC One-Pager" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-03-17T00:00:00+00:00","datePublished":"2023-03-17T00:00:00+00:00","description":"A one-pager capturing the important points of Grpc.net.","headline":"gRPC One-Pager","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/03/17/grpc-one-pager/"},"url":"/2023/03/17/grpc-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/03/17/grpc-one-pager/">gRPC One-Pager</a></h1><time datetime="2023-03-17T00:00:00+00:00">March 17, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+      <a href="/topics/#grpc" class="topic" target="_blank">grpc </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#key-steps">Key steps</a></li>
+<li><a href="#grpc-methods">gRPC methods</a></li>
+<li><a href="#protobuf-messages">Protobuf messages</a></li>
+<li><a href="#versioning-grpc-services">Versioning gRPC services</a></li>
+<li><a href="#testing-services">Testing services</a></li>
+<li><a href="#grpc-clients-and-channels">gRPC clients and channels</a></li>
+<li><a href="#grpc-client-factory-integration">gRPC client factory integration</a></li>
+<li><a href="#grpc-client-deadlines-and-cancellations">gRPC client deadlines and cancellations</a></li>
+<li><a href="#grpc-client-transient-fault-handling">gRPC client transient fault handling</a></li>
+<li><a href="#grpc-client-side-load-balancing">gRPC client-side load balancing</a></li>
+<li><a href="#net-standard-support">.Net standard support</a></li>
+<li><a href="#authentication-and-authorization">Authentication and Authorization</a></li>
+<li><a href="#interceptors">Interceptors</a></li>
+<li><a href="#logging-and-diagnostics">Logging and Diagnostics</a></li>
+<li><a href="#security-considerations-in-grpc-for-aspnet-core">Security considerations in gRPC for aspnet core</a></li>
+<li><a href="#performance-best-practices">Performance best practices</a></li>
+<li><a href="#inter-process-communication">Inter-process communication</a></li>
+<li><a href="#code-first-grpc-services-and-clients">Code-first gRPC services and clients</a></li>
+<li><a href="#health-checks">Health Checks</a></li>
+<li><a href="#dotnet-grpc">dotnet-grpc</a></li>
+<li><a href="#grpc-vs-wcf">Grpc vs WCF</a></li>
+<li><a href="#grpc-vs-http-apis">gRPC vs http apis</a></li>
+<li><a href="#samples-repository">Samples Repository</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Language agnostic, high-performance RPC framework.</p>
+</li>
+<li>
+<p>Contract-first API development, using Protocol Buffers.</p>
+</li>
+<li>
+<p>Supports client, server, and bi-directional streaming calls.</p>
+</li>
+<li>
+<p>Reduced network usage using Protobuf binary serialization.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="key-steps"><a class="anchor" href="#key-steps"></a><a class="link" href="#key-steps">Key steps</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The 5 key steps to using gRPC.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/basics?view=aspnetcore-7.0#proto-file" target="_blank" rel="noopener">Create the <code>.proto</code> file</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/basics?view=aspnetcore-7.0#add-a-proto-file-to-a-c-app" target="_blank" rel="noopener">Add the <code>.proto</code> file to a C# app</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/?view=aspnetcore-7.0#the-grpc-service-project-template" target="_blank" rel="noopener">Create the Grpc service class</a>.</p>
+</li>
+<li>
+<p><code>app.MapGrpcService&lt;GreeterService&gt;();</code> - Add the service to the pipeline.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/?view=aspnetcore-7.0#call-grpc-services-with-a-net-client" target="_blank" rel="noopener">Call it from a client</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-methods"><a class="anchor" href="#grpc-methods"></a><a class="link" href="#grpc-methods">gRPC methods</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The gRPC method types are</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Unary</p>
+</li>
+<li>
+<p>Server Streaming</p>
+</li>
+<li>
+<p>Client Streaming</p>
+</li>
+<li>
+<p>Bi-directional Streaming</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#implement-grpc-methods" target="_blank" rel="noopener">See a sample that shows all the methods</a>.</p>
+</li>
+<li>
+<p>gRPC methods always have one message argument for the incoming request data.</p>
+</li>
+<li>
+<p>Multiple values can still be sent to a gRPC service by making them fields on the request message.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#unary-method" target="_blank" rel="noopener">Unary Method</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A unary call is complete when the response is returned.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#server-streaming-method" target="_blank" rel="noopener">Server Streaming Method</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Multiple messages can be streamed back to the caller.</p>
+</li>
+<li>
+<p>A server streaming call is complete when the method returns.</p>
+</li>
+<li>
+<p>Some streaming methods could run forever.</p>
+</li>
+<li>
+<p>A client can cancel the call when it is no longer needed.</p>
+</li>
+<li>
+<p><code>IServerStreamWriter&lt;T&gt;</code> is sent as the response.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#client-streaming-method" target="_blank" rel="noopener">Client Streaming Method</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A client streaming method starts without the method receiving a message.</p>
+</li>
+<li>
+<p>A client streaming call is complete when a response message is returned.</p>
+</li>
+<li>
+<p><code>IAsyncStreamReader&lt;T&gt;</code> is read from the request.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#bi-directional-streaming-method" target="_blank" rel="noopener">Bi-directional Streaming Method</a>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A bi-directional streaming method starts without the method receiving a message.</p>
+</li>
+<li>
+<p><code>IAsyncStreamReader&lt;T&gt;</code> is used to read messages from the client.</p>
+</li>
+<li>
+<p><code>IAsyncStreamWriter&lt;T&gt;</code> is used to write messages to the client.</p>
+</li>
+<li>
+<p>A bi-directional streaming call is complete when the method returns.</p>
+</li>
+<li>
+<p>It is possible to read a request and send a response simultaneously.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>You can send request headers. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#access-grpc-request-headers" target="_blank" rel="noopener">Access gRPC request headers</a>.</p>
+</li>
+<li>
+<p>Multi-threading</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Multiple threads cannot read new messages simultaneously and cannot write new messages simultaneously.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/services?view=aspnetcore-7.0#reader-and-writer-thread-safety" target="_blank" rel="noopener">A safe way to use multi-threading</a>.</p>
+</li>
+<li>
+<p>General advice - try to avoid multi-threading if not necessary.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="protobuf-messages"><a class="anchor" href="#protobuf-messages"></a><a class="link" href="#protobuf-messages">Protobuf messages</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>It is recommended to use <code>underscore_seperated_names</code> for field names.</p>
+</li>
+<li>
+<p>.Net tooling automatically converts them to the .Net naming standard.</p>
+</li>
+<li>
+<p>Each field is assigned a number which determines the order of serialization.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#protobuf-messages" target="_blank" rel="noopener">More details on Protobuf messages</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#protobuf-messages" target="_blank" rel="noopener">Protobuf types to C# types mapping</a>.</p>
+</li>
+<li>
+<p>Date and times are not supported natively. You need to use Protobuf&#8217;s <code>Well known types</code> extension. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#dates-and-times" target="_blank" rel="noopener">Using DateTime, TimeSpan</a>.</p>
+</li>
+<li>
+<p>Nullable types are not supported natively. You need to use Protobuf&#8217;s <code>Well known types</code> extension. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#nullable-types" target="_blank" rel="noopener">Using Nullable Types</a>.</p>
+</li>
+<li>
+<p>Bytes are supported. C# uses <code>ByteString</code> as the property type. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#bytes" target="_blank" rel="noopener">Using Bytes</a>.</p>
+</li>
+<li>
+<p>Decimals are not natively supported, just <code>double</code> and <code>float</code>. There is also no <code>well known type</code> for decimal types. There is a custom implementation that you can copy. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#creating-a-custom-decimal-type-for-protobuf" target="_blank" rel="noopener">Creating a decimal type for protobuf</a>.</p>
+</li>
+<li>
+<p>Lists are supported. Use the <code>repeated</code> keyword on the field. In C#, it is converted to <code>RepeatedField&lt;T&gt;</code>. <code>RepeatedField&lt;T&gt;</code> implements <code>IList&lt;T&gt;</code>. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#lists" target="_blank" rel="noopener">Using Lists</a></p>
+</li>
+<li>
+<p>Dictionaries are represented using maps. <code>map&lt;key-type,value-type&gt;-type</code>. Maps to IDictionary. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#dictionaries" target="_blank" rel="noopener">Using Dictionaries</a></p>
+</li>
+<li>
+<p>The Any type lets you use messages as embedded types without having their <code>.proto</code> definitions. It is useful when you would like to use a field with <code>any</code> message. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#any" target="_blank" rel="noopener">Using the Any type</a>.</p>
+</li>
+<li>
+<p>OneOf type is useful when you would like to use conditional messages. For example, when the response could be a success result or an error result. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#oneof" target="_blank" rel="noopener">Using the OneOf type</a>.</p>
+</li>
+<li>
+<p>The Value type represents a dynamically typed value. It can be either a <code>null</code>, a number, a string, a boolean, a dictionary of values(<code>Struct</code>), or a list of values(<code>ValueList</code>). Value is a Protobuf Well-Known Type. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/protobuf?view=aspnetcore-7.0#value" target="_blank" rel="noopener">Using the Value type</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="versioning-grpc-services"><a class="anchor" href="#versioning-grpc-services"></a><a class="link" href="#versioning-grpc-services">Versioning gRPC services</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Additions to gRPC services and methods are non-breaking.</p>
+</li>
+<li>
+<p>Changing or deleting gRPC services are breaking changes.</p>
+</li>
+<li>
+<p>When gRPC services have breaking changes, clients using that service have to be updated and redeployed.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/versioning?view=aspnetcore-7.0#non-breaking-changes" target="_blank" rel="noopener">Non-breaking changes</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/versioning?view=aspnetcore-7.0#non-breaking-changes" target="_blank" rel="noopener">Binary breaking changes</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/versioning?view=aspnetcore-7.0#non-breaking-changes" target="_blank" rel="noopener">Protocol breaking changes</a>.</p>
+</li>
+<li>
+<p>A way to maintain backwards compatibility while making breaking changes is to publish multiple versions of a service.</p>
+</li>
+<li>
+<p>An optional <code>package</code> modifier functions much like a .Net namespace.</p>
+</li>
+<li>
+<p>The package can be used to specify a version number for your service and its messages.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/versioning?view=aspnetcore-7.0#version-number-services" target="_blank" rel="noopener">How to implement versioning</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="testing-services"><a class="anchor" href="#testing-services"></a><a class="link" href="#testing-services">Testing services</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Unit test gRPC services directly from a unit testing library.</p>
+</li>
+<li>
+<p>Integration testing can be done by hosting the grpc app inside a <a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.testhost.testserver?view=aspnetcore-7.0" target="_blank" rel="noopener">TestServer</a></p>
+</li>
+<li>
+<p>You do some adhoc testing using <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/test-tools?view=aspnetcore-7.0" target="_blank" rel="noopener">Postman or gRPCurl</a>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/test-services?view=aspnetcore-7.0#example-testable-service" target="_blank" rel="noopener">An example testable service</a>.</p>
+</li>
+<li>
+<p><a href="https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/grpc/test-services/sample" target="_blank" rel="noopener">Sample code that shows how to test a simple greeter service using unit tests and integration tests</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-clients-and-channels"><a class="anchor" href="#grpc-clients-and-channels"></a><a class="link" href="#grpc-clients-and-channels">gRPC clients and channels</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC clients are concrete client types generated from .proto files.</p>
+</li>
+<li>
+<p>A service called <code>Greeter</code> generates a <code>GreeterClient</code> type with methods to call the service.</p>
+</li>
+<li>
+<p>A grpc client is created from a channel. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#configure-grpc-client" target="_blank" rel="noopener">Configure gRPC client</a>.</p>
+</li>
+<li>
+<p>A channel represents a long-lived connection to a gRPC service.</p>
+</li>
+<li>
+<p>You can configure a channel with options. For example, which Httpclient to use, the maximum size of messages and logging.</p>
+</li>
+<li>
+<p>A grpc client must use the same connection-level security as the called service. So, if the service uses <code>http</code> the client must use <code>http</code>, if the service uses 'https' the client must use <code>https</code>. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#configure-tls" target="_blank" rel="noopener">Configure TLS</a></p>
+</li>
+<li>
+<p>Performance considerations</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Reuse channels as they are an expensive operation.</p>
+</li>
+<li>
+<p>gRPC clients are lightweight and don&#8217;t need to be cached or reused.</p>
+</li>
+<li>
+<p>One channel can be used for multiple gRPC clients.</p>
+</li>
+<li>
+<p>Channels and clients can safely be used in multiple threads.</p>
+</li>
+<li>
+<p>Clients can make multiple simultaneous calls.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Each unary service method on the service results in 2 methods in the client. An asynchronous call and a blocking call. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#unary-call" target="_blank" rel="noopener">Unary call</a>.</p>
+</li>
+<li>
+<p>A server streaming method call is complete when <code>ResponseStream.MoveNext()</code> returns <code>false</code>. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#server-streaming-call" target="_blank" rel="noopener">Server Streaming call</a></p>
+</li>
+<li>
+<p>A client streaming method call starts without the client sending a message. The client can choose to send messages with <code>RequestStream.WriteAsync</code>. <code>CompleteAsync</code> notifies the service that sending messages is complete. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#client-streaming-call" target="_blank" rel="noopener">Client Streaming call</a>.</p>
+</li>
+<li>
+<p>A bi-directional streaming call starts without the client sending a message. <code>WriteAsync</code> to write messages. <code>CompleteAsync</code> to complete sending messages. <code>ResponseStream.MoveNext()</code> or <code>ResponseStream.ReadAllAsync()</code> to read the messages from the server. The call is complete when there are no more messages in the <code>ResponseStream</code>. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#bi-directional-streaming-call" target="_blank" rel="noopener">Bi-directional streaming call</a>.</p>
+</li>
+<li>
+<p>Headers are accessible using <code>ResponseHeadersAsync</code>. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#access-grpc-headers" target="_blank" rel="noopener">Access gRPC headers</a>.</p>
+</li>
+<li>
+<p>Grpc trailers provide similar functionality as Headers but are returned at the end of the call. <code>GetTrailers()</code> returns a key-value pair of the trailers. Trailers are returned only after the response is complete. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/client?view=aspnetcore-7.0#access-grpc-trailers" target="_blank" rel="noopener">Access gRPC trailers</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-client-factory-integration"><a class="anchor" href="#grpc-client-factory-integration"></a><a class="link" href="#grpc-client-factory-integration">gRPC client factory integration</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Offers a centralized way to create gRPC clients with HttpClientFactory.</p>
+</li>
+<li>
+<p>Manages the lifetime of the underlying <code>HttpClientMessageHandler</code>.</p>
+</li>
+<li>
+<p>Automatic propagation of deadline and cancellation in an aspnetcore gRPC service.</p>
+</li>
+<li>
+<p>To register a gRPC client, the generic <code>AddGrpcClient</code> extension can be used. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#register-grpc-clients" target="_blank" rel="noopener">Register a gRPC client</a>.</p>
+</li>
+<li>
+<p>You can configure the HttpMessageHandler used by the gRPC client. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#configure-httphandler" target="_blank" rel="noopener">Configure HttpHandler</a>.</p>
+</li>
+<li>
+<p>gRPC interceptors can be added to clients. By default, one interceptor is created and is shared among clients. However, you can create one interceptor per client by using the <code>InterceptorScope.Client</code> option. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#configure-interceptors" target="_blank" rel="noopener">Configure Interceptors</a>.</p>
+</li>
+<li>
+<p>Additional configuration can be applied to a channel using the <code>Configure Channel</code> method. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#configure-channel" target="_blank" rel="noopener">Configure Channel</a>.</p>
+</li>
+<li>
+<p><code>EnableCallContextPropagation()</code> automatically propagates the deadline and cancellation token to child calls. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#deadline-and-cancellation-propagation" target="_blank" rel="noopener">Configure propagation</a></p>
+</li>
+<li>
+<p>You can have seperate clients pointing to the same service with different configurations. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/clientfactory?view=aspnetcore-7.0#named-clients" target="_blank" rel="noopener">Named Clients</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-client-deadlines-and-cancellations"><a class="anchor" href="#grpc-client-deadlines-and-cancellations"></a><a class="link" href="#grpc-client-deadlines-and-cancellations">gRPC client deadlines and cancellations</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A deadline allows a gRPC client to specify how long it will wait for a call to complete.</p>
+</li>
+<li>
+<p>When a call is made the deadline can be configured using <code>CallOptions.Deadline</code>.</p>
+</li>
+<li>
+<p>There is no default deadline value. If unspecified, it can be infinite.</p>
+</li>
+<li>
+<p>Deadlines are tracked by both the client and service. It is possible for a gRPC call to complete on one machine, but by the time the response is returned the client deadline has exceeded.</p>
+</li>
+<li>
+<p>The client immediately aborts and throws a <code>DeadlineExceeded</code> error.</p>
+</li>
+<li>
+<p>The server aborts the HttpRequest and raises a ServerCallContext.CancellationToken. Passing a cancellation token allows the cancelled call to complete quickly and free up resources.</p>
+</li>
+<li>
+<p>If a deadline exceeds, then gRPC skips any remaining retries.</p>
+</li>
+<li>
+<p><code>EnableCallContextPropagation</code> automatically propagates deadlines and cancellation tokens to child calls.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/deadlines-cancellation?view=aspnetcore-7.0#deadlines" target="_blank" rel="noopener">Using Deadlines</a></p>
+</li>
+<li>
+<p>Cancellation allows a gRPC client to cancel long running calls that are no longer needed.</p>
+</li>
+<li>
+<p>A call can be cancelled by passing a cancellation token with <code>CallOptions.CancellationToken</code> or calling <code>Dispose</code> on the call.</p>
+</li>
+<li>
+<p>A gRPC service that can be cancelled should</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Pass <code>ServerCallContext.CancellationToken</code> to async methods.</p>
+</li>
+<li>
+<p>Propagate the cancellation token to child calls.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/deadlines-cancellation?view=aspnetcore-7.0#cancellation" target="_blank" rel="noopener">Using Cancellations</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-client-transient-fault-handling"><a class="anchor" href="#grpc-client-transient-fault-handling"></a><a class="link" href="#grpc-client-transient-fault-handling">gRPC client transient fault handling</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC retries is a feature that allows gRPC clients to automatically retry failed calls.</p>
+</li>
+<li>
+<p>Duplicating retry logic throughout an app is verbose and error prone.</p>
+</li>
+<li>
+<p>A retry policy is configured once when a gRPC channel is created. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/retries?view=aspnetcore-7.0#configure-a-grpc-retry-policy" target="_blank" rel="noopener">Configure a gRPC retry policy</a>.</p>
+</li>
+<li>
+<p>Retry policies can be configured per-method and methods are matched using the <code>Names</code> property. <code>MethodName.Default</code> applies to all gRPC methods.</p>
+</li>
+<li>
+<p>Hedging is an alternative retry strategy. Hedging enables aggressively sending multiple copies of a single gRPC call without waiting for a response. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/retries?view=aspnetcore-7.0#hedging" target="_blank" rel="noopener">Configure a Hedging policy</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-client-side-load-balancing"><a class="anchor" href="#grpc-client-side-load-balancing"></a><a class="link" href="#grpc-client-side-load-balancing">gRPC client-side load balancing</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Client-side load balancing allows gRPC clients to distribute load optimally across available servers.</p>
+</li>
+<li>
+<p>Client-side load balancing is configured in the channel.</p>
+</li>
+<li>
+<p>There are two components that are involved:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The resolver, which resolves the addresses of the channel.</p>
+</li>
+<li>
+<p>The load balancer, which creates connections and picks the address that a gRPC call will use.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A channel must be reused when making gRPC calls for load balancing to work correctly.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#configure-grpc-client-side-load-balancing" target="_blank" rel="noopener">Configure load balancing</a>.</p>
+</li>
+<li>
+<p>The resolver is configured using the address a channel is created with. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#configure-resolver" target="_blank" rel="noopener">Configure resolver</a>.</p>
+</li>
+<li>
+<p>A <code>DnsResolverFactory</code> creates a resolver designed to get addresses from an external source.</p>
+</li>
+<li>
+<p>DNS resolution is commonly used to load balance over pod instances that have a kubernetes headless service. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#dnsresolverfactory" target="_blank" rel="noopener">See DnsResolverFactory</a>.</p>
+</li>
+<li>
+<p>The latency of resolving addresses is eliminated from gRPC calls by caching the addresses.</p>
+</li>
+<li>
+<p>By default, a DNS resolver is refreshed if a connection is interrupted. It can also refresh itself on periodic intervals. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#dns-address-caching" target="_blank" rel="noopener">See DNS address caching</a>.</p>
+</li>
+<li>
+<p><code>StaticResolverFactory</code> is a resolver that:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>does not call an external source. The client app configures the addresses.</p>
+</li>
+<li>
+<p>Is designed for situations where an app already knows the addresses it calls.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#staticresolverfactory" target="_blank" rel="noopener">See StaticResolverFactory</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A load balancer is specified in the service config.</p>
+</li>
+<li>
+<p>There are two types of Load Balancers:- <code>PickFirstLoadBalancerFactory</code> and <code>RoundRobinLoadBalancerFactory</code></p>
+</li>
+<li>
+<p>Credentials must be configured on channel options when using load balancing. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#configure-channel-credentials" target="_blank" rel="noopener">Configure Channel credentials</a>.</p>
+</li>
+<li>
+<p>Try and avoid writing your own custom load balancer and resolver. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/loadbalancing?view=aspnetcore-7.0#write-custom-resolvers-and-load-balancers" target="_blank" rel="noopener">Write your own custom resolvers and load balancers</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="net-standard-support"><a class="anchor" href="#net-standard-support"></a><a class="link" href="#net-standard-support">.Net standard support</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>.Net implementations that do not support Http/2, such as UWP, Xamarin, and Unity, can use gRPC-Web as an alternative. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/netstandard?view=aspnetcore-7.0#httphandler-configuration" target="_blank" rel="noopener">HttpHandler configuration</a>.</p>
+</li>
+<li>
+<p>.Net framework has limited support for gRPC over Http/2. To enable support, configure the channel to use WinHttpHandler. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/netstandard?view=aspnetcore-7.0#net-framework" target="_blank" rel="noopener">.Net Framework</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="authentication-and-authorization"><a class="anchor" href="#authentication-and-authorization"></a><a class="link" href="#authentication-and-authorization">Authentication and Authorization</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Always call <code>UseAuthentication</code> and <code>UseAuthorization</code> after <code>UseRouting</code> and before <code>UseEndpoints</code>.</p>
+</li>
+<li>
+<p>Once authentication has been setup, the user can be accessed in a gRPC service methods via the ServerCallContext.</p>
+</li>
+<li>
+<p>Bearer Token Authentication</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Bearer tokens can be sent using the <code>Metadata</code> collection.</p>
+</li>
+<li>
+<p>You can also send tokens by configuring the <code>ChannelCredentials</code>.</p>
+</li>
+<li>
+<p><code>ChannelCredentials</code> can include <code>CallCredentials</code>, which provide a way to automatically set <code>Metadata</code>.</p>
+</li>
+<li>
+<p><code>CallCredentials</code> is run each time a gRPC call is made, which avoids the need to write code in multiple places to pass the token yourself.</p>
+</li>
+<li>
+<p>CallCredentials are only applied if the channel is secured with TLS.</p>
+</li>
+<li>
+<p>An app can configure a channel to ignore this behavior and always use <code>CallCredentials</code> by setting <code>UnsafeUseInsecureChannelCallCredentials</code> on a channel.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/authn-and-authz?view=aspnetcore-7.0#bearer-token-authentication" target="_blank" rel="noopener">Using Bearer token authentication</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>With Client factory</p>
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC client factory can create clients that send a bearer token using <code>AddCallCredentials</code>.</p>
+</li>
+<li>
+<p>Available in <code>Grpc.Net.ClientFactory</code>.</p>
+</li>
+<li>
+<p>Dependency injection (DI) can be combined with <code>AddCallCredentials</code>. An overload passes <code>IServiceProvider</code> to the delegate.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>With Certificates</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A client could provide a certificate for authentication</p>
+</li>
+<li>
+<p>Certificate authentication happens at the TLS level, long before it ever gets to ASP.NET Core.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/security/authentication/certauth?view=aspnetcore-7.0#configure-your-server-to-require-certificates" target="_blank" rel="noopener">Configure certificate authentication in aspnetcore</a></p>
+</li>
+<li>
+<p>The client certificate is added to <code>HttpClientHandler</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/authn-and-authz?view=aspnetcore-7.0#client-certificate-authentication" target="_blank" rel="noopener">Using Client certificates</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>To require authentication, apply the <code>[Authorize]</code> attribute to the service.</p>
+</li>
+<li>
+<p>You can use the constructor arguments and properties of the [Authorize] attribute to restrict access to only users matching specific authorization policies.</p>
+</li>
+<li>
+<p>Individual service methods can have the <code>[Authorize]</code> attribute applied as well.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/authn-and-authz?view=aspnetcore-7.0#authorize-users-to-access-services-and-service-methods" target="_blank" rel="noopener">Authorize Users</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="interceptors"><a class="anchor" href="#interceptors"></a><a class="link" href="#interceptors">Interceptors</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Interceptors offer a way to enrich the request processing pipeline.</p>
+</li>
+<li>
+<p>Interceptors are configured for a channel or a service.</p>
+</li>
+<li>
+<p>They are executed automatically for each gRPC call.</p>
+</li>
+<li>
+<p>Excellent solution for logging, monitoring, authentication and authorization.</p>
+</li>
+<li>
+<p>Interceptors can be implemented for both gRPC servers and clients by creating a class that inherits from the <code>Interceptor</code> type.</p>
+</li>
+<li>
+<p>Client Interceptors</p>
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC client interceptors intercept outgoing RPC invocations.</p>
+</li>
+<li>
+<p>They provide access to the sent request, the incoming response, and the context for a client-side call.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interceptors?view=aspnetcore-7.0#client-interceptors" target="_blank" rel="noopener">Using Client Interceptors.</a></p>
+</li>
+<li>
+<p>An interceptor can await the response in unary and client streaming calls by updating the <code>AsyncUnaryCall&lt;TResponse&gt;.ResponseAsync</code> or <code>AsyncClientStreamingCall&lt;TRequest, TResponse&gt;.ResponseAsync</code> value.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interceptors?view=aspnetcore-7.0#awaiting-response-in-client-interceptor" target="_blank" rel="noopener">Awaiting response in client interceptors.</a></p>
+</li>
+<li>
+<p>gRPC client interceptors are configured on a channel.</p>
+</li>
+<li>
+<p>The Intercept extension method can be chained to configure multiple interceptors for a channel.</p>
+</li>
+<li>
+<p>Alternatively, there is an Intercept overload that accepts multiple interceptors.</p>
+</li>
+<li>
+<p>Interceptors are invoked in reverse order of the chained Intercept extension methods.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interceptors?view=aspnetcore-7.0#configure-client-interceptors" target="_blank" rel="noopener">Configuring Client interceptors.</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Server Interceptors</p>
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC server interceptors intercept incoming rpc requests.</p>
+</li>
+<li>
+<p>They provide access to incoming requests, the outgoing response, and the context for a server-side call.</p>
+</li>
+<li>
+<p>You can configure gRPC on startup using the <code>AddGrpc</code> method.</p>
+</li>
+<li>
+<p>An interceptor can also be configured for a specific service.</p>
+</li>
+<li>
+<p>Interceptors are run in the order that they are added to the <code>InterceptorCollection</code>.</p>
+</li>
+<li>
+<p>Globally-configured interceptors are run before single service interceptors.</p>
+</li>
+<li>
+<p>gRPC server interceptors have a per-request lifetime. Overriding this behaviour is possible.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interceptors?view=aspnetcore-7.0#server-interceptors" target="_blank" rel="noopener">Using Server Interceptors.</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Interceptors vs Middleware</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Interceptors provide access to the deserialize message sent to a call.</p>
+</li>
+<li>
+<p>The message returned to the call before it&#8217;s serialized.</p>
+</li>
+<li>
+<p>Handles exceptions thrown for gRPC services.</p>
+</li>
+<li>
+<p>Middleware runs for all HTTP requests.</p>
+</li>
+<li>
+<p>Runs before gRPC interceptors.</p>
+</li>
+<li>
+<p>Can only access bytes from the request and response streams.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interceptors?view=aspnetcore-7.0#grpc-interceptors-versus-middleware" target="_blank" rel="noopener">Using gRPC interceptors</a></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="logging-and-diagnostics"><a class="anchor" href="#logging-and-diagnostics"></a><a class="link" href="#logging-and-diagnostics">Logging and Diagnostics</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC services and gRPC client write logs using .Net Core logging.</p>
+</li>
+<li>
+<p>gRPC logs minimal information, but logging can be configured.</p>
+</li>
+<li>
+<p>gRPC adds logs under the Grpc Category.</p>
+</li>
+<li>
+<p>Logging can be configured in <code>Program.cs</code> with <code>ConfigureLogging</code>.</p>
+</li>
+<li>
+<p>When not using JSON-based configuration, use <code>Logging:LogLevel:Grpc=Debug</code>.</p>
+</li>
+<li>
+<p>When using env variables, two <code>_</code> characters are used instead of the <code>:</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#grpc-services-logging" target="_blank" rel="noopener">gRPC Services Logging.</a></p>
+</li>
+<li>
+<p>For client-side logging, set the <code>GrpcChannelOptions.LoggerFactory</code> property when the client&#8217;s channel is created.</p>
+</li>
+<li>
+<p>You can also enable client logging using the gRPC client factory logging.</p>
+</li>
+<li>
+<p>The client factory will automatically be resolved by DI.</p>
+</li>
+<li>
+<p>If the client is not using DI, then create a new <code>ILoggerFactory</code> instance using <code>Logger.Create</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#grpc-client-logging" target="_blank" rel="noopener">gRPC Client Logging.</a></p>
+</li>
+<li>
+<p>The gRPC client adds logging scope to logs made during a gRPC call.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#grpc-client-log-scopes" target="_blank" rel="noopener">More about logging scopes.</a></p>
+</li>
+<li>
+<p>gRPC services and the gRPC client provide information about gRPC calls using <code>DiagnosticSource</code> and <code>Activity</code>.</p>
+</li>
+<li>
+<p>.Net gRPC uses an activity to represent a gRPC call.</p>
+</li>
+<li>
+<p>Tracing events are writted at the start and stop of a gRPC call.</p>
+</li>
+<li>
+<p>Tracing does not capture information about when messages are sent over the lifetime of gRPC streaming calls.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#tracing" target="_blank" rel="noopener">More about Tracing.</a></p>
+</li>
+<li>
+<p>Metrics is a representation of data measures over intervals of time, for example, requests per second.</p>
+</li>
+<li>
+<p>Metrics data allows observation of the state of an app at a high level.</p>
+</li>
+<li>
+<p>.Net gRPC metrics are emitted using <code>EventCounter</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#metrics" target="_blank" rel="noopener">More about Metrics</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/diagnostics?view=aspnetcore-7.0#metrics" target="_blank" rel="noopener">dotnet counters</a> is a performance monitoring tool for ad-hoc health monitoring and first-level performance investigation.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="security-considerations-in-grpc-for-aspnet-core"><a class="anchor" href="#security-considerations-in-grpc-for-aspnet-core"></a><a class="link" href="#security-considerations-in-grpc-for-aspnet-core">Security considerations in gRPC for aspnet core</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC messages are sent and received using HTTP/2.</p>
+</li>
+<li>
+<p>TLS should be used to secure messages in production gRPC apps.</p>
+</li>
+<li>
+<p>gRPC services should only listen and respond over secured ports.</p>
+</li>
+<li>
+<p>A TLS termination proxy can be combined with TLS.</p>
+</li>
+<li>
+<p>By default, gRPC does not send the details of an exception thrown by a gRPC service to a client.</p>
+</li>
+<li>
+<p>This can be overridden in development with <code>EnableDetailedErrors</code> in <code>AddGrpc</code>.</p>
+</li>
+<li>
+<p>Incoming messages to gRPC clients and services are loaded into memory.</p>
+</li>
+<li>
+<p>Message size limits are a mechanism to help prevent gRPC from consuming excessive resources.</p>
+</li>
+<li>
+<p>By default, gRPC limits incoming messages to 4MB. There is no limit to outgoing messages.</p>
+</li>
+<li>
+<p>On the server, gRPC limits can be configured with AddGrpc.</p>
+</li>
+<li>
+<p>Limits can also be configured for individual services using <code>AddServiceOptions&lt;TService&gt;</code>.</p>
+</li>
+<li>
+<p>It is recommended that gRPC services secured by client certificates use the <code>Microsoft.AspNetCore.Authentication.Certificate</code> package.</p>
+</li>
+<li>
+<p>AspNetCore will perform addition validation on a client certificate, including</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Valid Extended Key Use</p>
+</li>
+<li>
+<p>Is within its validity period.</p>
+</li>
+<li>
+<p>Check certificate revocation.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-7.0" target="_blank" rel="noopener">Configure TLS is Kestrel</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/security?view=aspnetcore-7.0" target="_blank" rel="noopener">See more details for security recommendations.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="performance-best-practices"><a class="anchor" href="#performance-best-practices"></a><a class="link" href="#performance-best-practices">Performance best practices</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#reuse-grpc-channels" target="_blank" rel="noopener">Reuse gRPC channels.</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#connection-concurrency" target="_blank" rel="noopener">Connection Concurrency</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Http/2 has a limit on the number of concurrent streams (active Http requests) on one connection at a time.</p>
+</li>
+<li>
+<p>Most servers have a limit of 100. It is not recommended to increase it.</p>
+</li>
+<li>
+<p>A gRPC channel creates one connection and concurrent calls are multiplexed on that connection.</p>
+</li>
+<li>
+<p>If the limit is reached, the calls are queued.</p>
+</li>
+<li>
+<p>In .Net5, you can set the <code>SocketsHttpHandler.EnableMultipleHttp2Connections</code> property to create additional connections once the limit is reached.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>.Net GC has 2 modes - workstation GC and server GC. By default, aspnetcore gc uses server GC. Enable server GC if a client app sends a high number of calls. It may improve performance. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#servergarbagecollection-in-client-apps" target="_blank" rel="noopener">Using server GC.</a></p>
+</li>
+<li>
+<p>Use client-side load balancing and server side load balancing. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#client-side-load-balancing" target="_blank" rel="noopener">Using Load balancers.</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#keep-alive-pings" target="_blank" rel="noopener">Use keep alive pings.</a></p>
+</li>
+<li>
+<p>Http/2 flow control prevents apps from being overwhelmed with data. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#keep-alive-pings" target="_blank" rel="noopener">See Flow Control.</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Flow control can have a negative impact on performance when receiving large messages.</p>
+</li>
+<li>
+<p>Flow control performance issues can be fixed by increasing buffer window size.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Streaming messages back and forth is faster than sending messages with multiple unary gRPC calls. As a general rule, follow this only if required. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#streaming" target="_blank" rel="noopener">For more details.</a></p>
+</li>
+<li>
+<p>Avoid large binary payloads in gRPC messages. <a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-7.0#grpc-services-and-large-binary-payloads" target="_blank" rel="noopener">Binary payloads.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="inter-process-communication"><a class="anchor" href="#inter-process-communication"></a><a class="link" href="#inter-process-communication">Inter-process communication</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Apps on the same machine can be designed to communicate with each other.</p>
+</li>
+<li>
+<p>IPC offers performance benefits when the client and server are on the same machine.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/interprocess?view=aspnetcore-7.0" target="_blank" rel="noopener">For more details.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="code-first-grpc-services-and-clients"><a class="anchor" href="#code-first-grpc-services-and-clients"></a><a class="link" href="#code-first-grpc-services-and-clients">Code-first gRPC services and clients</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Code-first gRPC uses .NET types to define services and message contracts.</p>
+</li>
+<li>
+<p>It is a good-choice when an entire system is .NET.</p>
+</li>
+<li>
+<p>.Net service and contracts can be shared between server and clients.</p>
+</li>
+<li>
+<p>Avoids .proto files and code generation.</p>
+</li>
+<li>
+<p>protobuf-net.Grpc is a community project that makes this possible.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/code-first?view=aspnetcore-7.0#create-a-code-first-grpc-service" target="_blank" rel="noopener">See sample steps.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="health-checks"><a class="anchor" href="#health-checks"></a><a class="link" href="#health-checks">Health Checks</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Add a package <code>Grpc.AspNetCore.HealthChecks</code>.</p>
+</li>
+<li>
+<p><code>AddGrpcHealthChecks</code> to register services that enable health checks.</p>
+</li>
+<li>
+<p><code>MapGrpcHealthChecksService</code> to add a health checks service endpoint.</p>
+</li>
+<li>
+<p>Add health checks by implementing <code>IHealthCheck</code> or using the <code>AddCheck</code> method.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/health-checks?view=aspnetcore-7.0#configure-grpcaspnetcorehealthchecks">Configure grpc health checks</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/health-checks?view=aspnetcore-7.0#configure-health-checks-execution-interval" target="_blank" rel="noopener">Configure health check execution interval.</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/health-checks?view=aspnetcore-7.0#call-grpc-health-checks-service" target="_blank" rel="noopener">Calling the health check service from the client.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dotnet-grpc"><a class="anchor" href="#dotnet-grpc"></a><a class="link" href="#dotnet-grpc">dotnet-grpc</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>It is a global tool that can be used to manage protobuf references within a .Net gRPC project.</p>
+</li>
+<li>
+<p><code>dotnet tool install -g dotnet-grpc</code>.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/dotnet-grpc?view=aspnetcore-7.0" target="_blank" rel="noopener">For more details about the tool.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-vs-wcf"><a class="anchor" href="#grpc-vs-wcf"></a><a class="link" href="#grpc-vs-wcf">Grpc vs WCF</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Performance</p>
+</li>
+<li>
+<p>Interoperability</p>
+</li>
+<li>
+<p>Streaming</p>
+</li>
+<li>
+<p>Deadlines, timeouts and cancellation</p>
+</li>
+<li>
+<p>Security</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/why-migrate-wcf-to-dotnet-grpc?view=aspnetcore-7.0" target="_blank" rel="noopener">For more details.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc-vs-http-apis"><a class="anchor" href="#grpc-vs-http-apis"></a><a class="link" href="#grpc-vs-http-apis">gRPC vs http apis</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Required contract (.proto)</p>
+</li>
+<li>
+<p>http/2 protocol</p>
+</li>
+<li>
+<p>Small binary payload</p>
+</li>
+<li>
+<p>Strict specification</p>
+</li>
+<li>
+<p>Streaming</p>
+</li>
+<li>
+<p>No Browser support (requires grpc-web)</p>
+</li>
+<li>
+<p>Client Code generation</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison?view=aspnetcore-7.0" target="_blank" rel="noopener">For more details.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="samples-repository"><a class="anchor" href="#samples-repository"></a><a class="link" href="#samples-repository">Samples Repository</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/grpc/grpc-dotnet/tree/master/examples" target="_blank" rel="noopener">Samples</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

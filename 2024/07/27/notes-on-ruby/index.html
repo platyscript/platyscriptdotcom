@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2024/07/27/notes-on-ruby/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Notes on Ruby | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Notes on Ruby" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Notes on using the ruby language." />
+<meta property="og:description" content="Notes on using the ruby language." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-07-27T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Notes on Ruby" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2024-07-27T00:00:00+00:00","datePublished":"2024-07-27T00:00:00+00:00","description":"Notes on using the ruby language.","headline":"Notes on Ruby","mainEntityOfPage":{"@type":"WebPage","@id":"/2024/07/27/notes-on-ruby/"},"url":"/2024/07/27/notes-on-ruby/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2024/07/27/notes-on-ruby/">Notes on Ruby</a></h1><time datetime="2024-07-27T00:00:00+00:00">July 27, 2024</time>
+    <div>
+      
+      <a href="/topics/#language-features" class="topic" target="_blank">language-features</a>
+      
+      
+      <a href="/topics/#ruby" class="topic" target="_blank">ruby </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#symbols">Symbols</a></li>
+<li><a href="#arrays">Arrays</a></li>
+<li><a href="#hashes">Hashes</a></li>
+<li><a href="#control-structures">Control Structures</a></li>
+<li><a href="#ruby-blocks">Ruby blocks</a></li>
+<li><a href="#classes">Classes</a></li>
+<li><a href="#naming-conventions">Naming Conventions</a></li>
+<li><a href="#input-and-output">Input and Output</a></li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="symbols">Symbols</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-does-it-look-like">What does it look like?</h3>
+<div class="paragraph">
+<p>Starts with a colon, followed by some kind of a name:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-sb">`walk(:north)`</span>
+<span class="tok-sb">`look(:east)`</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-is-it">What is it?</h3>
+<div class="paragraph">
+<p>You can think of symbols as special strings that are immutable and are only created once. Its value is equivalent to its name and ruby creates it for you.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="when-should-we-use-it">When should we use it?</h3>
+<div class="paragraph">
+<p>They are very useful when you need to use the same string over and over and you would like its value to be immutable, accessible with speed and use very little memory.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="where-should-we-use-it">Where should we use it?</h3>
+<div class="paragraph">
+<p>Because their values don&#8217;t change, they are frequently used as keys in hashes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="any-other-weird-detail">Any other weird detail?</h3>
+<div class="paragraph">
+<p>Because they are used as keys to hashes very frequently so ruby has a shortcut.</p>
+</div>
+<div class="paragraph">
+<p>Instead of:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-n">instrument_section</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-ss">:cello</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s2">&quot;string&quot;</span><span class="tok-p">,</span>
+<span class="tok-ss">:clarinet</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s2">&quot;woodwind&quot;</span><span class="tok-p">,</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>you can use:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-n">instrument_section</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-ss">cello</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;string&quot;</span><span class="tok-p">,</span>
+<span class="tok-ss">clarinet</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;woodwind&quot;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="arrays">Arrays</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-is-it-2">What is it?</h3>
+<div class="paragraph">
+<p>An array is a linear list of objects. You retrieve them via index.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-does-it-look-like-2">What does it look like?</h3>
+<div class="paragraph">
+<p>a = [1, 'cat', 3.14]</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="when-should-we-use-it-2">When should we use it?</h3>
+<div class="paragraph">
+<p>Whenever we would like to store some data together in memory.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="any-other-weird-detail-2">Any other weird detail?</h3>
+<div class="paragraph">
+<p>Arrays can contain data belonging to different types like in the example shown above.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="hashes">Hashes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-is-it-3">What is it?</h3>
+<div class="paragraph">
+<p>A hash is an association, meaning it is a key/value store where each value has an arbitrary key, and you retrieve the value via that key.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-does-it-look-like-3">What does it look like?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-n">instrument_section</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-s2">&quot;cello&quot;</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s2">&quot;string&quot;</span>
+<span class="tok-s2">&quot;clarinet&quot;</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s2">&quot;woodwind&quot;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="anything-to-remember">Anything to remember?</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Keys must be unique.</p>
+</li>
+<li>
+<p>If a key is not found, it returns nil.</p>
+</li>
+<li>
+<p>You can change the default value using <code>instrument_section = Hash.new(0)</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="control-structures">Control Structures</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-does-the-if-statement-look-like">What does the if statement look like?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-n">today</span><span class="tok-o">.</span><span class="tok-n">saturday</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Today is saturday&quot;</span>
+<span class="tok-k">elsif</span><span class="tok-w"> </span><span class="tok-n">today</span><span class="tok-o">.</span><span class="tok-n">sunday</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Today is sunday&quot;</span>
+<span class="tok-k">else</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Go to work&quot;</span>
+<span class="tok-k">end</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-does-the-while-statement-look-like">What does the while statement look like?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-k">while</span><span class="tok-w"> </span><span class="tok-n">weight</span><span class="tok-w"> </span><span class="tok-o">&lt;</span><span class="tok-w"> </span><span class="tok-mi">100</span>
+<span class="tok-w">	</span><span class="tok-n">weight</span><span class="tok-o">++</span>
+<span class="tok-k">end</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-are-statement-modifiers">What are statement modifiers?</h3>
+<div class="paragraph">
+<p>Statement modifiers are a useful shortcut if the body of an if or while statement is just a single expression.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Danger&quot;</span><span class="tok-w"> </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-n">radiation</span><span class="tok-w"> </span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-mi">3000</span>
+
+<span class="tok-n">square</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">square</span><span class="tok-w"> </span><span class="tok-o">*</span><span class="tok-w"> </span><span class="tok-n">square</span><span class="tok-w"> </span><span class="tok-k">while</span><span class="tok-w"> </span><span class="tok-n">square</span><span class="tok-w"> </span><span class="tok-o">&lt;</span><span class="tok-w"> </span><span class="tok-mi">1000</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="anything-weird-to-remember">Anything weird to remember?</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>nil is a falsy value.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ruby-blocks">Ruby blocks</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-is-it-4">What is it?</h3>
+<div class="paragraph">
+<p>A code block is a chunk of code you can pass to a method, as if the block were another parameter.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-does-it-look-like-4">What does it look like?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-n">foo</span><span class="tok-o">.</span><span class="tok-n">each</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;hello&quot;</span><span class="tok-p">}</span>
+
+<span class="tok-n">foo</span><span class="tok-o">.</span><span class="tok-n">each</span><span class="tok-w"> </span><span class="tok-k">do</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;hello&quot;</span>
+<span class="tok-k">end</span>
+
+<span class="tok-n">animals</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-o">[</span><span class="tok-s2">&quot;ant&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;bee&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;cat&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;dog&quot;</span><span class="tok-o">]</span>
+<span class="tok-n">animals</span><span class="tok-o">.</span><span class="tok-n">each</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-o">|</span><span class="tok-n">animal</span><span class="tok-o">|</span><span class="tok-w"> </span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-n">animal</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-mi">5</span><span class="tok-o">.</span><span class="tok-n">times</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-nb">print</span><span class="tok-w"> </span><span class="tok-s2">&quot;*&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-mi">3</span><span class="tok-o">.</span><span class="tok-n">upto</span><span class="tok-p">(</span><span class="tok-mi">6</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-o">|</span><span class="tok-n">i</span><span class="tok-o">|</span><span class="tok-w"> </span><span class="tok-nb">print</span><span class="tok-w"> </span><span class="tok-n">i</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-p">(</span><span class="tok-s2">&quot;a&quot;</span><span class="tok-o">..</span><span class="tok-s2">&quot;e&quot;</span><span class="tok-p">)</span><span class="tok-o">.</span><span class="tok-n">each</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-o">|</span><span class="tok-n">char</span><span class="tok-o">|</span><span class="tok-w"> </span><span class="tok-nb">print</span><span class="tok-w"> </span><span class="tok-n">char</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-p">(</span><span class="tok-s2">&quot;a&quot;</span><span class="tok-o">..</span><span class="tok-s2">&quot;e&quot;</span><span class="tok-p">)</span><span class="tok-o">.</span><span class="tok-n">each</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-nb">print</span><span class="tok-w"> </span><span class="tok-n">_1</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-n">greet</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Hi&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-n">verbose_greet</span><span class="tok-p">(</span><span class="tok-s2">&quot;Dave&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;loyal customer&quot;</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Hi&quot;</span><span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="how-does-a-method-call-the-block-code">How does a method call the block code?</h3>
+<div class="paragraph">
+<p>Using the <code>yield</code> statement</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">verbose_greet</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-nb">name</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">greeting</span><span class="tok-p">)</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;Start method&quot;</span>
+<span class="tok-w">	</span><span class="tok-k">yield</span><span class="tok-p">(</span><span class="tok-nb">name</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">greeting</span><span class="tok-p">)</span>
+<span class="tok-w">	</span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;End method&quot;</span>
+<span class="tok-k">end</span>
+
+<span class="tok-n">verbose_greet</span><span class="tok-p">(</span><span class="tok-s2">&quot;Dave&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;hello&quot;</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-o">|</span><span class="tok-n">person</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">greet</span><span class="tok-o">|</span><span class="tok-w"> </span><span class="tok-nb">puts</span><span class="tok-w"> </span><span class="tok-s2">&quot;</span><span class="tok-si">#{</span><span class="tok-n">person</span><span class="tok-si">}</span><span class="tok-s2"> </span><span class="tok-si">#{</span><span class="tok-n">greet</span><span class="tok-si">}</span><span class="tok-s2">&quot;</span><span class="tok-p">}</span>
+
+<span class="tok-c1"># outputs</span>
+<span class="tok-c1"># Dave hello</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="anything-weird-to-remember-2">Anything weird to remember?</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Method parameters appear before the block.</p>
+</li>
+<li>
+<p>You can pass only one block per method call.</p>
+</li>
+<li>
+<p>The <code>yield</code> statement invokes the block.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="classes">Classes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-do-they-look-like">What do they look like?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="ruby"><span></span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">BookInStock</span>
+<span class="tok-w">	</span><span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">Initialize</span><span class="tok-p">(</span><span class="tok-n">isbn</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">price</span><span class="tok-p">)</span>
+<span class="tok-w">		</span><span class="tok-vi">@isbn</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">isbn</span>
+<span class="tok-w">		</span><span class="tok-vi">@price</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-nb">Float</span><span class="tok-p">(</span><span class="tok-n">price</span><span class="tok-p">)</span>
+<span class="tok-w">	</span><span class="tok-k">end</span>
+
+<span class="tok-w">	</span><span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">to_s</span>
+<span class="tok-w">		</span><span class="tok-s2">&quot;ISBN: </span><span class="tok-si">#{</span><span class="tok-vi">@isbn</span><span class="tok-si">}</span><span class="tok-s2">, price: </span><span class="tok-si">#{</span><span class="tok-vi">@price</span><span class="tok-si">}</span><span class="tok-s2">&quot;</span>
+<span class="tok-w">	</span><span class="tok-k">end</span>
+<span class="tok-k">end</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-is-the-symbol">What is the <code>@</code> symbol?</h3>
+<div class="paragraph">
+<p>It represents the instance variables.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-is-to_s">What is <code>to_s</code>?</h3>
+<div class="paragraph">
+<p>It is the toString method in ruby.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-is-the-difference-between-the-puts-method-and-the-p-method">What is the difference between the <code>puts</code> method and the <code>p</code> method?</h3>
+<div class="paragraph">
+<p>The puts method prints the output of to_s method and the <code>p</code> method prints the output of the object.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="how-do-you-initialize-a-class">How do you initialize a class</h3>
+<div class="paragraph">
+<p>Using the <code>new</code> keyword. <code>person = Person.new</code></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="naming-conventions">Naming Conventions</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>local variables, method parameters, and method names start with a lowercase letter or underscore.</p>
+</li>
+<li>
+<p>Global variables start with a <code>$</code>. eg:- <code>$plan</code>, <code>$customer</code></p>
+</li>
+<li>
+<p>Instance variables start with @. <code>@name</code>, <code>@pw</code></p>
+</li>
+<li>
+<p>Class variables start with @@ and must be initialized before using it: <code>@@plays</code>, <code>@@count</code></p>
+</li>
+<li>
+<p>Class name or constants start with an uppercase letter: <code>Person</code>, <code>PI</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="input-and-output">Input and Output</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>puts - prints a value and makes a new line</p>
+</li>
+<li>
+<p>print - prints a value without a new line</p>
+</li>
+<li>
+<p>gets - used to get input from prompt</p>
+</li>
+<li>
+<p>gets.chomp - removes the carriage return at the end.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

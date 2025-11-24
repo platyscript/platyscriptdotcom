@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/04/07/microservices-adding-identityserver/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Adding Identity Server | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Adding Identity Server" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, we will add Duende IdentityServer6 to the sample application. This is the sixth post in the microservices architecture series." />
+<meta property="og:description" content="In this post, we will add Duende IdentityServer6 to the sample application. This is the sixth post in the microservices architecture series." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-04-07T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Adding Identity Server" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-04-07T00:00:00+00:00","datePublished":"2023-04-07T00:00:00+00:00","description":"In this post, we will add Duende IdentityServer6 to the sample application. This is the sixth post in the microservices architecture series.","headline":"Adding Identity Server","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/04/07/microservices-adding-identityserver/"},"url":"/2023/04/07/microservices-adding-identityserver/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/04/07/microservices-adding-identityserver/">Adding Identity Server</a></h1><time datetime="2023-04-07T00:00:00+00:00">April 07, 2023</time>
+    <div>
+      
+      <a href="/topics/#microservices" class="topic" target="_blank">microservices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+      <a href="/topics/#oauth2" class="topic" target="_blank">oauth2 </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://github.com/DuendeSoftware/IdentityServer" target="_blank" rel="noopener">Duende IdentityServer6</a> is a standards-compliant OpenID Connect and oAuth 2.0 framework for aspnetcore.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="more-references">More References</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/DuendeSoftware/IdentityServer.Templates" target="_blank" rel="noopener">IdentityServer6 Templates</a></p>
+</li>
+<li>
+<p><a href="https://github.com/DuendeSoftware/Samples" target="_blank" rel="noopener">IdentityServer6 Samples</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sample-application">Sample Application</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://github.com/tremorscript/MicroservicesArchitectureSamples/tree/main/6_AddingAuthenticationAndAuthorization" target="_blank" rel="noopener">Download the updated sample application</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="code-changes">Code Changes</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>DuendeIdentityServer6.csproj</strong> - Added the IdentityServer6 application.</p>
+</li>
+<li>
+<p><strong>Config.cs</strong> - Added SampleApi1 and SampleApi2 to the scope. Requests to SampleApi1 and SampleApi2 will now require authentication</p>
+</li>
+<li>
+<p><strong>SampleApi1 and SampleApi2</strong> - Program.cs is now configured with Authentication and Authorization and the Controllers now have the authorize attrbute.</p>
+</li>
+<li>
+<p><strong>Dockerfile, docker-compose</strong> - Docker files and the docker-compose files have now been updated to add the new DuendeIdentityServer6 project.</p>
+</li>
+<li>
+<p><strong>Directory.Packages.props</strong> - The solution now uses the <a href="https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management">Central Package Management</a> system.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="verification">Verification</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Go to the swagger location of SampleApi1 using:- <a href="http://docker.for.linux.localhost:5023/swagger" class="bare">http://docker.for.linux.localhost:5023/swagger</a></p>
+</li>
+<li>
+<p>Testing the <code>PersonController</code> should return NotAuthorized.</p>
+</li>
+<li>
+<p>Login using the Authorize button on the top-right corner of the page.</p>
+</li>
+<li>
+<p>Now testing the <code>PersonController</code> should return the values.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

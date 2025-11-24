@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/08/13/best-practices-performance-testing/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Best Practices for Performance Testing | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Best Practices for Performance Testing" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Notes on best practices for performance testing by the CSE team." />
+<meta property="og:description" content="Notes on best practices for performance testing by the CSE team." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-13T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Best Practices for Performance Testing" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-08-13T00:00:00+00:00","datePublished":"2023-08-13T00:00:00+00:00","description":"Notes on best practices for performance testing by the CSE team.","headline":"Best Practices for Performance Testing","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/08/13/best-practices-performance-testing/"},"url":"/2023/08/13/best-practices-performance-testing/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/08/13/best-practices-performance-testing/">Best Practices for Performance Testing</a></h1><time datetime="2023-08-13T00:00:00+00:00">August 13, 2023</time>
+    <div>
+      
+      <a href="/topics/#best-practices" class="topic" target="_blank">best-practices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Performance testing ensures that a system can handle a specified workload size using certain resources within a defined period and shows how those resources can scale out (or up) to accommodate additional load up to a certain limit.</p>
+</div>
+<div class="paragraph">
+<p>For instance, a specific system might be expected to process hundreds of thousands of events per minute for an hour.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="identifying-the-performance-engineer-early-and-establishing-expectations">Identifying the Performance Engineer Early and Establishing Expectations</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Identify a performance engineer early.</p>
+</li>
+<li>
+<p>Have this person collaborate closely with the Developer.</p>
+</li>
+<li>
+<p>Dedicate time to acquire business domain knowledge to craft the necessary tool or script for performance testing.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="mastering-the-apm-application-performance-monitoring-tool-and-workspace">Mastering the APM (Application Performance Monitoring) Tool and Workspace</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Performance testing yields a substantial amount of logs.</p>
+</li>
+<li>
+<p>Learn how to effectively utilize the Application Performance Monitoring (APM) tool like Kibana.</p>
+</li>
+<li>
+<p>Filter logs based on criteria like environment, log levels, and application source.</p>
+</li>
+<li>
+<p>Group the logs into helpful views with specific fields and time constraints.</p>
+</li>
+<li>
+<p>Make sure to apply filters correctly as mistakes can be time-consuming and can waste valuable time.</p>
+</li>
+<li>
+<p>Hire a Subject Matter Expert (SME) who is proficient in using the APM tool.</p>
+</li>
+<li>
+<p>The SME can help with tasks such as debugging issues and saving time on tasks like log level filtering.</p>
+</li>
+<li>
+<p>Their expertise is also invaluable when creating APM-specific dashboards.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="maintaining-a-dedicated-performance-environment">Maintaining a Dedicated Performance Environment</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Do not use a development environment for performance testing.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Can cause confusion over the versions being tested and inaccuracies due to simultaneous development work on other features.</p>
+</li>
+<li>
+<p>Can also cause development work to shut down during performance testing cycles.</p>
+</li>
+<li>
+<p>May also lead to misleading or irrelevant error messages not related to performance testing.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Maintain full control over the creation and provisioning of replicas and their resources, such as CPU/memory.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This control is vital because experimenting with different configurations is key to the performance testing process.</p>
+</li>
+<li>
+<p>Some organizations may find it cost-prohibitive.</p>
+</li>
+<li>
+<p>Organizations can adopt the automation of standing up and tearing down test environments as needed.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Larger infrastructures might employ canary testing in production, allowing for a portion of users to trial new features, effectively mimicking a performance testing environment without requiring a separate setup.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-importance-of-early-frequent-and-local-testing">The Importance of Early, Frequent, and Local Testing</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Developers should be capable of executing performance tests locally with smaller loads.</p>
+</li>
+<li>
+<p>Benefits</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Informs the team about specific metrics and logs to monitor, which can expedite the documentation process.</p>
+</li>
+<li>
+<p>It allows for early identification of performance issues, enabling quicker resolution.</p>
+</li>
+<li>
+<p>It avoids the time-consuming build and deployment process that is often required in a formal performance test environment.</p>
+</li>
+<li>
+<p>It helps to determine the level of automation needed for setting up and tearing down resources, assisting with the creation of initial scripts.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Conducting lightweight performance tests frequently on a developer’s local machine at the conclusion of each milestone is a beneficial practice.</p>
+</li>
+<li>
+<p>This proactive approach leads to a more robust system and reduces the number of performance issues discovered once the system moves into the official performance testing environment.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="additional-best-practices">Additional Best Practices</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Generate performance metrics for both ingress and egress.</p>
+</li>
+<li>
+<p>Log the number of processed, errored, and dropped records at set intervals.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This enables the construction of a time-filtered dashboard, aiding in load pattern analysis.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Capture timestamps from messages. Lets us monitor message processing delays.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Allows us to identify lag in our dashboard.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Errors should be logged properly and not discarded or hidden within complex exception stacks, as they can be difficult to locate.</p>
+</li>
+<li>
+<p>Automate the setup and teardown of resources for a performance run as much as possible.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Manual execution can lead to misconfigurations and wasted time resolving subsequent issues.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Maintain end-to-end visibility for logging and metrics, whether concerning the gateway or database.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This could involve consulting Subject Matter Experts (SMEs) like a Database Administrator (DBA) to review backend metrics or a DevOps engineer to assist with gateway-related metrics such as request counts and throttling errors.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Performance testing is an iterative process.</p>
+</li>
+<li>
+<p>It demands a continuous feedback loop, continuous learning, and improvements.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

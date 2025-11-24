@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/07/12/csharp-functional-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Functional Programming in C# (WIP) | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Functional Programming in C# (WIP)" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the basic points of functional programming in C&lt;/mark&gt;." />
+<meta property="og:description" content="A one-pager capturing the basic points of functional programming in C&lt;/mark&gt;." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-07-12T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Functional Programming in C# (WIP)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-07-12T00:00:00+00:00","datePublished":"2023-07-12T00:00:00+00:00","description":"A one-pager capturing the basic points of functional programming in C&lt;/mark&gt;.","headline":"Functional Programming in C# (WIP)","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/07/12/csharp-functional-one-pager/"},"url":"/2023/07/12/csharp-functional-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/07/12/csharp-functional-one-pager/">Functional Programming in C# (WIP)</a></h1><time datetime="2023-07-12T00:00:00+00:00">July 12, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#concepts">Concepts</a>
+<ul class="sectlevel2">
+<li><a href="#pattern-matching">Pattern Matching</a></li>
+<li><a href="#records">Records</a></li>
+<li><a href="#delegates">Delegates</a></li>
+<li><a href="#lambda-expressions">Lambda expressions</a></li>
+<li><a href="#higher-order-functions-hofs">Higher Order Functions (HOFs)</a></li>
+<li><a href="#concurrency">Concurrency</a></li>
+<li><a href="#pure-functions">Pure Functions</a></li>
+<li><a href="#impure-functions">Impure Functions</a></li>
+<li><a href="#static-methods">Static Methods</a></li>
+<li><a href="#domain-thinking">Domain Thinking</a></li>
+<li><a href="#an-honest-function">An Honest Function</a></li>
+</ul>
+</li>
+<li><a href="#the-optiont-type">The Option&lt;T&gt; type</a></li>
+<li><a href="#the-smart-constructor-pattern">The Smart Constructor Pattern</a></li>
+<li><a href="#guidelines-to-preventing-nullreferenceexception">Guidelines to preventing NullReferenceException</a></li>
+<li><a href="#the-map-function">The Map Function</a></li>
+<li><a href="#functors">Functors</a></li>
+<li><a href="#the-bind-function">The Bind Function</a></li>
+<li><a href="#monad">Monad</a></li>
+<li><a href="#the-return-function">The Return Function</a></li>
+<li><a href="#common-synonyms-for-functional-methods">Common Synonyms for Functional Methods</a></li>
+<li><a href="#combining-ienumerable-with-bind">Combining IEnumerable with Bind</a></li>
+<li><a href="#regular-vs-elevated-values">Regular vs Elevated Values</a></li>
+<li><a href="#crossing-levels-of-abstraction">Crossing Levels of Abstraction</a></li>
+<li><a href="#function-composition">Function Composition</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Functional Programming is a programming style that emphasizes functions while avoiding state mutations.</p>
+</div>
+<div class="paragraph">
+<p>It includes two fundamental concepts.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Functions as first-class values.</p>
+</li>
+<li>
+<p>Avoiding state mutations.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="concepts"><a class="anchor" href="#concepts"></a><a class="link" href="#concepts">Concepts</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="pattern-matching"><a class="anchor" href="#pattern-matching"></a><a class="link" href="#pattern-matching">Pattern Matching</a></h3>
+<div class="paragraph">
+<p>Lets you use the switch keyword to match not only on specific values but also on the shape of the data, most importantly its type.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/pattern-matching" target="_blank" rel="noopener">Pattern Matching</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="records"><a class="anchor" href="#records"></a><a class="link" href="#records">Records</a></h3>
+<div class="paragraph">
+<p>Boilerplate-free immutable types with built-in support for creating modified versions.</p>
+</div>
+<div class="listingblock">
+<div class="title">Deconstructing a record</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">decimal</span><span class="tok-w"> </span><span class="tok-nf">Vat</span><span class="tok-p">(</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Order</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">)</span>
+<span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-w"> </span><span class="tok-k">switch</span>
+<span class="tok-p">{</span>
+<span class="tok-w">	</span><span class="tok-n">Address</span><span class="tok-p">(</span><span class="tok-s">&quot;de&quot;</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">DeVat</span><span class="tok-p">(</span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-w">	</span><span class="tok-n">Address</span><span class="tok-p">(</span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">country</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">Vat</span><span class="tok-p">(</span><span class="tok-n">RateByCountry</span><span class="tok-p">(</span><span class="tok-n">country</span><span class="tok-p">),</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-p">};</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Simplified version</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">decimal</span><span class="tok-w"> </span><span class="tok-nf">Vat</span><span class="tok-p">(</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Order</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">)</span>
+<span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-w"> </span><span class="tok-k">switch</span>
+<span class="tok-p">{</span>
+<span class="tok-w">	</span><span class="tok-p">(</span><span class="tok-s">&quot;de&quot;</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-n">_</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">DeVat</span><span class="tok-p">(</span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-w">	</span><span class="tok-p">(</span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">country</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-n">_</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">Vat</span><span class="tok-p">(</span><span class="tok-n">RateByCountry</span><span class="tok-p">(</span><span class="tok-n">country</span><span class="tok-p">),</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-p">};</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Property Pattern</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">decimal</span><span class="tok-w"> </span><span class="tok-nf">Vat</span><span class="tok-p">(</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Order</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">)</span>
+<span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">address</span><span class="tok-w"> </span><span class="tok-k">switch</span>
+<span class="tok-p">{</span>
+<span class="tok-w">	</span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Country</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;de&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">DeVat</span><span class="tok-p">(</span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-w">	</span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Country</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">c</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">Vat</span><span class="tok-p">(</span><span class="tok-n">RateByCountry</span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-p">),</span><span class="tok-w"> </span><span class="tok-n">order</span><span class="tok-p">),</span>
+<span class="tok-p">};</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="delegates"><a class="anchor" href="#delegates"></a><a class="link" href="#delegates">Delegates</a></h3>
+<div class="paragraph">
+<p>Delegates are type-safe function pointers.</p>
+</div>
+<div class="paragraph">
+<p>Type-safe here means that a delegate is strongly typed.</p>
+</div>
+<div class="paragraph">
+<p>The types of the input and output values of the function are known at compile time.</p>
+</div>
+<div class="paragraph">
+<p>Creating a delegate is a two-step process:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>First, declare the delegate type.</p>
+</li>
+<li>
+<p>Second, provide the implementation.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>public delegate int Comparison&lt;in T&gt;(T x, T y);</code></p>
+</div>
+<div class="paragraph">
+<p>Instead of creating a custom delegate like this:<br>
+<code>delegate Greeting Greeter(Person p);</code><br>
+you can simply use<br>
+<code>Func&lt;Person, Greeting&gt;</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="lambda-expressions"><a class="anchor" href="#lambda-expressions"></a><a class="link" href="#lambda-expressions">Lambda expressions</a></h3>
+<div class="paragraph">
+<p>They are used to declare a function inline.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="higher-order-functions-hofs"><a class="anchor" href="#higher-order-functions-hofs"></a><a class="link" href="#higher-order-functions-hofs">Higher Order Functions (HOFs)</a></h3>
+<div class="paragraph">
+<p>HOFs are functions that take other functions as inputs or return a function as output or both.</p>
+</div>
+<div id="side-effects" class="sidebarblock">
+<div class="content">
+<div class="title">Side Effects</div>
+<div class="paragraph">
+<p>A function is said to have side effects if it does any of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Mutates global state</p>
+</li>
+<li>
+<p>Mutates its input arguments</p>
+</li>
+<li>
+<p>Throws exceptions</p>
+</li>
+<li>
+<p>Performs any I/O operation</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Parts of your program that consist entirely of pure functions can be optimized in a number of ways</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Parallelization</em>: Different threads carry out tasks in parallel.</p>
+</li>
+<li>
+<p><em>Lazy evaluation</em>: Only evaluates values as needed.</p>
+</li>
+<li>
+<p><em>Memoization</em>: Caches the result of a function so that it’s only computed once.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="concurrency"><a class="anchor" href="#concurrency"></a><a class="link" href="#concurrency">Concurrency</a></h3>
+<div class="paragraph">
+<p>Concurrency is the general concept of having several things going on at the same time.</p>
+</div>
+<div class="paragraph">
+<p>More formally, concurrency is when a program initiates a task before another one has completed so that different tasks are executed in overlapping time windows.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Types of Concurrency</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Asynchrony</em>: Your program performs non-blocking operations.</p>
+</li>
+<li>
+<p><em>Parallelism</em> Your program leverages the hardware of multicore machines to execute tasks at the same time by breaking up work into tasks, each of which is executed on a separate core.</p>
+</li>
+<li>
+<p><em>Multithreading</em>: A software implementation that allows different threads to execute concurrently. A multithreaded program appears to be doing several things at the same time even when it’s running on a single-core machine.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Examples of Concurrency</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Asynchrony</em>: It’s a bit like when you send an email and then go on with your life without waiting for a response.</p>
+</li>
+<li>
+<p><em>Parallelism</em>: It’s a bit like singing in the shower: you’re actually doing two things at exactly the same time.</p>
+</li>
+<li>
+<p><em>Multithreading</em>: This is a bit like chatting with different people through various IM windows, although you’re actually switching back and forth. The net result is that you’re having multiple conversations at the same time</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="pure-functions"><a class="anchor" href="#pure-functions"></a><a class="link" href="#pure-functions">Pure Functions</a></h3>
+<div class="paragraph">
+<p>A pure function has the following properties:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Output depends entirely on the input arguments.</p>
+</li>
+<li>
+<p>Causes no <a href="#side-effects">Side Effects</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="impure-functions"><a class="anchor" href="#impure-functions"></a><a class="link" href="#impure-functions">Impure Functions</a></h3>
+<div class="paragraph">
+<p>An impure function has the following properties:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Factors other than input arguments can affect the output.</p>
+</li>
+<li>
+<p>Can cause <a href="#side-effects">Side Effects</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="static-methods"><a class="anchor" href="#static-methods"></a><a class="link" href="#static-methods">Static Methods</a></h3>
+<div class="paragraph">
+<p>When all variables required within a method are provided as input, you can define the methods as static.</p>
+</div>
+<div class="paragraph">
+<p>Static methods can cause problems if they do either of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Mutate static fields</em> - These are effectively the most global variables. They can be updated from any code or any thread. Not safe to use in a large application.</p>
+</li>
+<li>
+<p><em>Perform I/O</em> - In this case, it is the testability that is the problem. If Method A depends on the I/O behaviour of static method B, it is not possible to unit test A.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>When a function is <a href="#pure-functions">pure</a>, it can safely be marked as static.</p>
+</div>
+<div class="paragraph">
+<p>As a general guideline:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Make pure functions static.</p>
+</li>
+<li>
+<p>Avoid mutable static fields.</p>
+</li>
+<li>
+<p>Avoid directly calling static methods that perform I/O.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The more you code functionally, most of your functions will be pure. This means more of the code will be in static classes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="domain-thinking"><a class="anchor" href="#domain-thinking"></a><a class="link" href="#domain-thinking">Domain Thinking</a></h3>
+<div class="paragraph">
+<p>Think in terms of custom types.</p>
+</div>
+<div class="paragraph">
+<p>Age is not an int, Age is a custom type with its own validations.</p>
+</div>
+<div class="paragraph">
+<p>AmountPaid is not a decimal, AmountPaid is a custom type with its own validations.</p>
+</div>
+<div class="paragraph">
+<p>Generally, create a custom type if validation of the values of any int or string or decimal or type is involved.</p>
+</div>
+<div class="paragraph">
+<p>It is easier to think in domain terms like Age and AmountPaid instead of int and decimal.</p>
+</div>
+<div class="paragraph">
+<p><code>record</code> and <code>struct record</code> make it very easy to create a lot of custom domain types.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="an-honest-function"><a class="anchor" href="#an-honest-function"></a><a class="link" href="#an-honest-function">An Honest Function</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It returns a value of the declared type.</p>
+</li>
+<li>
+<p>It does not throw exceptions.</p>
+</li>
+<li>
+<p>It never returns null.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-optiont-type"><a class="anchor" href="#the-optiont-type"></a><a class="link" href="#the-optiont-type">The Option&lt;T&gt; type</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When coding functionally, you never use null&#8230;&#8203;ever.</p>
+</div>
+<div class="paragraph">
+<p>Instead, use the <code>Option&lt;T&gt;</code> type.</p>
+</div>
+<div class="paragraph">
+<p><code>Option&lt;T&gt;</code> is a container that wraps a value&#8230;&#8203;or no value.</p>
+</div>
+<div class="paragraph">
+<p>The symbolic definition for Option: <code>Option&lt;T&gt; = None | Some&lt;T&gt;</code></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>None - indicating the absence of a value.</p>
+</li>
+<li>
+<p><code>Some(T)</code> - indicating the presence of a value T.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A sample implementation of <code>Option&lt;T&gt;</code>(not for real world use):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">NoneType</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">T</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">;</span><span class="tok-w">	</span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">    </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">isSome</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">Option</span><span class="tok-p">(</span><span class="tok-n">T</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span><span class="tok-w">	</span><i class="conum" data-value="4"></i><b>(4)</b>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-k">value</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-w"> </span><span class="tok-o">??</span><span class="tok-w"> </span><span class="tok-k">throw</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ArgumentNullException</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">isSome</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">NoneType</span><span class="tok-w"> </span><span class="tok-n">_</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="5"></i><b>(5)</b>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">T</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-w"> </span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-p">(</span><span class="tok-k">value</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">Match</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="6"></i><b>(6)</b>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">isSome</span><span class="tok-w"> </span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-p">(</span><span class="tok-k">value</span><span class="tok-o">!</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-p">();</span>
+
+<span class="tok-p">}</span>
+
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">partial</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">F</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">T</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-k">value</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="7"></i><b>(7)</b>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">NoneType</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="8"></i><b>(8)</b>
+<span class="tok-p">}</span>
+
+<span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">static</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">;</span>
+
+<span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-nf">Greet</span><span class="tok-p">(</span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">greetee</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="9"></i><b>(9)</b>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">greetee</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">        </span><span class="tok-n">None</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">&quot;Sorry, who?&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">Some</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">name</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Hello, {name}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">);</span>
+
+<span class="tok-n">System</span><span class="tok-p">.</span><span class="tok-n">Console</span><span class="tok-p">.</span><span class="tok-n">WriteLine</span><span class="tok-p">(</span><span class="tok-n">Greet</span><span class="tok-p">(</span><span class="tok-n">Some</span><span class="tok-p">(</span><span class="tok-s">&quot;Sir&quot;</span><span class="tok-p">)));</span><span class="tok-w"> </span><i class="conum" data-value="10"></i><b>(10)</b>
+<span class="tok-n">System</span><span class="tok-p">.</span><span class="tok-n">Console</span><span class="tok-p">.</span><span class="tok-n">WriteLine</span><span class="tok-p">(</span><span class="tok-n">Greet</span><span class="tok-p">(</span><span class="tok-n">None</span><span class="tok-p">));</span><span class="tok-w"> </span><i class="conum" data-value="11"></i><b>(11)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A dedicated, non-generic type, NoneType</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The value wrapped by Some</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Indicates whether the Option is Some or None</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>Constructs an option in the Some state.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="5"></i><b>5</b></td>
+<td>Constructs an option in the None state.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="6"></i><b>6</b></td>
+<td>Once an option is constructed, the only way to interact with it is with Match.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="7"></i><b>7</b></td>
+<td>The static Some function which easily allows to create an Option.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="8"></i><b>8</b></td>
+<td>The static None value which can be used to represent the NoneType option.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="9"></i><b>9</b></td>
+<td>Sample usage.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="10"></i><b>10</b></td>
+<td>Outputs - "Hello, Sir"</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="11"></i><b>11</b></td>
+<td>Outputs - "Sorry, who?"</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This implementation has the following advantages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Better performance as structs are allocated on the stack.</p>
+</li>
+<li>
+<p>Being a struct, an option cannot be null.</p>
+</li>
+<li>
+<p>The default value of an Option is None.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-smart-constructor-pattern"><a class="anchor" href="#the-smart-constructor-pattern"></a><a class="link" href="#the-smart-constructor-pattern">The Smart Constructor Pattern</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Instead of calling a constructor, you can define a function that returns Some or None.</p>
+</div>
+<div class="paragraph">
+<p>This is known as a <em>smart constructor</em>.</p>
+</div>
+<div class="paragraph">
+<p>It is smart in the sense that it is aware of some rules and can prevent the construction of an invalid object.</p>
+</div>
+<div class="paragraph">
+<p>Sample implementation of <code>Age</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">static</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">;</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Age</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">Age</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Create</span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">age</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">IsValid</span><span class="tok-p">(</span><span class="tok-n">age</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Age</span><span class="tok-p">(</span><span class="tok-n">age</span><span class="tok-p">))</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-nf">Age</span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span><span class="tok-w">  </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-nf">IsValid</span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">age</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-w"> </span><span class="tok-o">&lt;=</span><span class="tok-w"> </span><span class="tok-n">age</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-w"> </span><span class="tok-n">age</span><span class="tok-w"> </span><span class="tok-o">&lt;</span><span class="tok-w"> </span><span class="tok-m">120</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A smart constructor returning an Option.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The constructor should now be marked private.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Now instead of <code>int</code>, you will work with <code>Option&lt;Age&gt;</code> which forces you to account for the failure case.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="guidelines-to-preventing-nullreferenceexception"><a class="anchor" href="#guidelines-to-preventing-nullreferenceexception"></a><a class="link" href="#guidelines-to-preventing-nullreferenceexception">Guidelines to preventing NullReferenceException</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Enable Null Reference Types feature.</p>
+</li>
+<li>
+<p>For optional values, use <code>Option&lt;T&gt;</code> rather than <code>T?</code>.</p>
+</li>
+<li>
+<p>Identify the boundaries of your code</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Public methods exposed by libraries that you intend to publish or share across projects.</p>
+</li>
+<li>
+<p>Web APIs</p>
+</li>
+<li>
+<p>Listeners to messages from message brokers or queues.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>In those boundaries, prevent null values from seeping in</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For required values:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Throw an ArgumentNullException - Use Guard Clauses.</p>
+</li>
+<li>
+<p>Return a status code of 400 (Bad request)</p>
+</li>
+<li>
+<p>Reject the message</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>For optional values, convert null values into Options:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This can be trivially done using implicit conversions.</p>
+</li>
+<li>
+<p>Add conversion logic to the formatter that deserializes your data.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Where you consume .NET or third-party libraries, you need to prevent <code>null</code> from seeping in.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-map-function"><a class="anchor" href="#the-map-function"></a><a class="link" href="#the-map-function">The Map Function</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The most famous map function in the world is the <code>IEnumerable.Select&lt;T&gt;()</code> function.</p>
+</div>
+<div class="paragraph">
+<p>In FP, it is called <code>Map</code>. In LINQ, it is called <code>Select</code>.</p>
+</div>
+<div class="paragraph">
+<p>Signature of <code>Map</code> for <code>Option</code>: <code>(Option&lt;T&gt;, (T &#8594; R)) &#8594; Option&lt;R&gt;</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Map</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span>
+<span class="tok-w">    </span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">optT</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span>
+<span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-n">optT</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">    </span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">Some</span><span class="tok-p">(</span><span class="tok-n">f</span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-p">))</span>
+<span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="functors"><a class="anchor" href="#functors"></a><a class="link" href="#functors">Functors</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>Map</code> function can be generalized as follows:-<br>
+<code>Map: (C&lt;T&gt;, (T&#8594;R)) &#8594; C&lt;R&gt;</code></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>C&lt;T&gt;</code> is a generic container that wraps some inner value of type <code>T</code>.</p>
+</li>
+<li>
+<p>It returns a <code>C&lt;R&gt;</code> after applying the function <code>T&#8594;R</code> to the input <code>T</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In FP, a type which implements a <code>Map</code> function is called a <em>functor</em>.</p>
+</div>
+<div class="paragraph">
+<p><code>IEnumerable</code> and <code>Option</code> are functors.</p>
+</div>
+<div class="paragraph">
+<p>However, a <code>Map</code> should apply a function to the container&#8217;s inner value and do nothing else.</p>
+</div>
+<div class="paragraph">
+<p>A <code>Map</code> should have no side effects.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-bind-function"><a class="anchor" href="#the-bind-function"></a><a class="link" href="#the-bind-function">The Bind Function</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>Bind</code> function is useful for option-returning functions.</p>
+</div>
+<div class="paragraph">
+<p>Signature:- <code>Option.Bind : (Option&lt;T&gt;, (T&#8594; Option&lt;R&gt;)) &#8594; Option&lt;R&gt;</code></p>
+</div>
+<div class="paragraph">
+<p><code>Bind</code> takes an <code>Option</code> and an <code>Option</code>-returning function and applies the function to the inner value of the <code>Option</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Bind</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span>
+<span class="tok-w">    </span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">optT</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span>
+<span class="tok-p">)</span>
+<span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">optT</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">    </span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">None</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-p">)</span>
+<span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="monad"><a class="anchor" href="#monad"></a><a class="link" href="#monad">Monad</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>Bind</code> function can be generalized as follows:-<br>
+<code>Bind: (C&lt;T&gt;, (T&#8594;C&lt;R&gt;)) &#8594; C&lt;R&gt;</code></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>C&lt;T&gt;</code> is a generic container that wraps some inner value of type <code>T</code>.</p>
+</li>
+<li>
+<p>It returns a <code>C&lt;R&gt;</code> after applying the function <code>T&#8594;C&lt;R&gt;</code> to the input <code>T</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In FP, a type which implements a <code>Bind</code> function and a <code>Return</code> function is called a <em>monad</em>.</p>
+</div>
+<div class="paragraph">
+<p>A <code>Bind</code> method allows you to combine two (or more) monad-returning functions without ending up with a nested structure.</p>
+</div>
+<div class="paragraph">
+<p>To summarize, a monad is a type <code>M&lt;T&gt;</code> for which the following functions are defined:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Return</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">T</span><span class="tok-w"> </span><span class="tok-o">-&gt;</span><span class="tok-w"> </span><span class="tok-n">M</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span>
+
+<span class="tok-n">Bind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">M</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">T</span><span class="tok-w"> </span><span class="tok-o">-&gt;</span><span class="tok-w"> </span><span class="tok-n">M</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">))</span><span class="tok-w"> </span><span class="tok-o">-&gt;</span><span class="tok-w"> </span><span class="tok-n">M</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-return-function"><a class="anchor" href="#the-return-function"></a><a class="link" href="#the-return-function">The Return Function</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A monad must also have a <code>Return</code> function that lifts or wraps a normal value <code>T</code> into a monadic value <code>C&lt;T&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Signature:- <code>Option.Return : (T&#8594; Option&lt;T&gt;)</code></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="common-synonyms-for-functional-methods"><a class="anchor" href="#common-synonyms-for-functional-methods"></a><a class="link" href="#common-synonyms-for-functional-methods">Common Synonyms for Functional Methods</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Bind</strong> - SelectMany, FlatMap, Chain, Collect, Then</p>
+</li>
+<li>
+<p><strong>Map</strong> - Select, fMap, Project, Lift</p>
+</li>
+<li>
+<p><strong>Where</strong> - Filter</p>
+</li>
+<li>
+<p><strong>ForEach</strong> - Iter</p>
+</li>
+<li>
+<p><strong>Return</strong> - Pure</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="combining-ienumerable-with-bind"><a class="anchor" href="#combining-ienumerable-with-bind"></a><a class="link" href="#combining-ienumerable-with-bind">Combining IEnumerable with Bind</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Converting an Option to IEnumerable is easy.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">AsEnumerable</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-p">(</span><span class="tok-n">isSome</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-k">yield</span><span class="tok-w"> </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-o">!</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the <code>Option</code> is <code>Some</code>, the resulting <code>IEnumerable&lt;T&gt;</code> yields one item; if None, it yields no item.</p>
+</div>
+<div class="paragraph">
+<p>Functions that map between functors, such as <code>AsEnumerable</code>, are called <em>natural transformations</em> and are very useful in practice.</p>
+</div>
+<div class="paragraph">
+<p>In some scenarios, you may end up with an <code>IEnumerable&lt;Option&lt;T&gt;&gt;</code> (or an <code>Option&lt;IEnumerable&lt;T&gt;&gt;</code>) and want to flatten it into an <code>IEnumerable&lt;T&gt;</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">record</span><span class="tok-w"> </span><span class="tok-nf">Person</span><span class="tok-p">(</span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">Age</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Age</span><span class="tok-p">);</span>
+
+<span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">Person</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Population</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">[]</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">Person</span><span class="tok-p">(</span><span class="tok-n">Age</span><span class="tok-p">.</span><span class="tok-n">Create</span><span class="tok-p">(</span><span class="tok-m">33</span><span class="tok-p">)),</span>
+<span class="tok-w">    </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">Person</span><span class="tok-p">(</span><span class="tok-n">None</span><span class="tok-p">),</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">    </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">Person</span><span class="tok-p">(</span><span class="tok-n">Age</span><span class="tok-p">.</span><span class="tok-n">Create</span><span class="tok-p">(</span><span class="tok-m">37</span><span class="tok-p">)),</span>
+<span class="tok-p">}</span>
+
+<span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">Age</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">optionalAges</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Population</span><span class="tok-p">.</span><span class="tok-n">Map</span><span class="tok-p">(</span><span class="tok-n">p</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-p">.</span><span class="tok-n">Age</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-c1">// =&gt; [Some(Age(33)), None, Some(Age(37))]</span>
+
+<span class="tok-c1">// This returns an IEnumerable&lt;R&gt; of values that are not None.</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Bind</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-n">R</span><span class="tok-o">&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">list</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">func</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">list</span><span class="tok-p">.</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">t</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">func</span><span class="tok-p">(</span><span class="tok-n">t</span><span class="tok-p">).</span><span class="tok-n">AsEnumerable</span><span class="tok-p">());</span>
+
+<span class="tok-c1">// This returns an IEnumerable&lt;R&gt; of values for an Option.</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Bind</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-n">R</span><span class="tok-o">&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Option</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">opt</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">func</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="4"></i><b>(4)</b>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">opt</span><span class="tok-p">.</span><span class="tok-n">AsEnumerable</span><span class="tok-p">().</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">func</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">optionalAges</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Population</span><span class="tok-p">.</span><span class="tok-n">Map</span><span class="tok-p">(</span><span class="tok-n">p</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-p">.</span><span class="tok-n">Age</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="5"></i><b>(5)</b>
+<span class="tok-c1">// =&gt; [Some(Age(33)), None, Some(Age(37))]</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">statedAges</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Population</span><span class="tok-p">.</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">p</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-p">.</span><span class="tok-n">Age</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="6"></i><b>(6)</b>
+<span class="tok-c1">// =&gt; [Age(33), Age(37)]</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">averageAge</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">statedAges</span><span class="tok-p">.</span><span class="tok-n">Map</span><span class="tok-p">(</span><span class="tok-n">age</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">age</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">).</span><span class="tok-n">Average</span><span class="tok-p">();</span><span class="tok-w"> </span><i class="conum" data-value="7"></i><b>(7)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>This person did not disclose <code>Age</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Selects all the values for Age.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>We can use the first overload to get an <code>IEnumerable&lt;T&gt;</code>, where <code>Map</code> would give us an <code>IEnumerable&lt;Option&lt;T&gt;&gt;</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>We can use the second overload to get an <code>IEnumerable&lt;T&gt;</code>, where <code>Map</code> would give us an <code>Option&lt;IEnumerable&lt;T&gt;&gt;</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="5"></i><b>5</b></td>
+<td><code>Map</code> returns an <code>IEnumerable&lt;Option&lt;T&gt;&gt;</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="6"></i><b>6</b></td>
+<td><code>Bind</code> returns an <code>IEnumerable&lt;T&gt;</code> which contains only the success values.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="7"></i><b>7</b></td>
+<td>Use <code>Map</code> or <code>Select</code> to calculate the <code>Average</code>.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="regular-vs-elevated-values"><a class="anchor" href="#regular-vs-elevated-values"></a><a class="link" href="#regular-vs-elevated-values">Regular vs Elevated Values</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When working with <code>IEnumerable&lt;int&gt;</code> or <code>Option&lt;Employee&gt;</code>, you are coding at a higher level of abstraction than when working with non-generic type like <code>int</code> or <code>Employee</code>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Regular values:- which we will call <code>T</code>. <code>String</code>, <code>int</code>, <code>Neighbour</code>, or <code>DayofWeek</code>, are all examples of regular values.</p>
+</li>
+<li>
+<p>Elevated values:- which we will call <code>A&lt;T&gt;</code>. <code>Option&lt;T&gt;</code>, <code>IEnumerable&lt;T&gt;</code>, <code>Func&lt;Neighbour&gt;</code>, or <code>Task&lt;bool&gt;</code>, are all examples of elevated values.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Elevated types imply an abstraction of the corresponding regular types.</p>
+</div>
+<div class="paragraph">
+<p><em>Abstraction</em> is a way to add an effect to the undelying type.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Option</code> adds the effect of <em>optionality</em>, which is not a <code>T</code> but the possibility of <code>T</code>.</p>
+</li>
+<li>
+<p><code>IEnumerable</code> adds the effect of <em>aggregation</em>, which is not <code>T</code> or two but a sequence of `T`s.</p>
+</li>
+<li>
+<p><code>Func</code> adds the effect of <em>laziness</em>, which is not a <code>T</code> but a computation that can be evaluated to obtain a <code>T</code>.</p>
+</li>
+<li>
+<p><code>Task</code> adds the effect of <em>asynchrony</em>, which is not a <code>T</code> but a <em>promise</em> that at some point you&#8217;ll get a <code>T</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="crossing-levels-of-abstraction"><a class="anchor" href="#crossing-levels-of-abstraction"></a><a class="link" href="#crossing-levels-of-abstraction">Crossing Levels of Abstraction</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Functions mapping regular value</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Signature: <code>T &#8594; R</code></p>
+</li>
+<li>
+<p>Example: <code>(int i) &#8658; i.ToString()</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Functions mapping elevated values</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Signature: <code>A&lt;T&gt; &#8594; A&lt;R&gt;</code></p>
+</li>
+<li>
+<p>Examples: Map, Bind, Where, OrderBy</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Upward Crossing Functions</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Signature: <code>T &#8594; A&lt;R&gt;</code></p>
+</li>
+<li>
+<p>Examples: Return</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Downward Crossing Functions</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Signature: <code>A&lt;T&gt; &#8594; R</code></p>
+</li>
+<li>
+<p>Examples: Average, Sum, Count for <code>IEnumerable</code> and Match for <code>Option</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="function-composition"><a class="anchor" href="#function-composition"></a><a class="link" href="#function-composition">Function Composition</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In a nutshell, function composition means composing function calls in such a way that the output of one function becomes the input to the following function.</p>
+</div>
+<div class="paragraph">
+<p>When you think in this way, you start to look at your program in terms of data flow.</p>
+</div>
+<div class="paragraph">
+<p>The program is just a set of functions, and data flows through the program through one function and into the next.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references"><a class="anchor" href="#references"></a><a class="link" href="#references">References</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.manning.com/books/functional-programming-in-c-sharp-second-edition" target="_blank" rel="noopener">Functional Programming in C#, Second Edition, Enrico Buonanno, Manning Publications</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

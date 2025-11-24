@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/03/27/docker-k8s-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Docker and Kubernetes One-Pager | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Docker and Kubernetes One-Pager" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the important points of docker and kubernetes." />
+<meta property="og:description" content="A one-pager capturing the important points of docker and kubernetes." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-27T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Docker and Kubernetes One-Pager" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-03-27T00:00:00+00:00","datePublished":"2023-03-27T00:00:00+00:00","description":"A one-pager capturing the important points of docker and kubernetes.","headline":"Docker and Kubernetes One-Pager","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/03/27/docker-k8s-one-pager/"},"url":"/2023/03/27/docker-k8s-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/03/27/docker-k8s-one-pager/">Docker and Kubernetes One-Pager</a></h1><time datetime="2023-03-27T00:00:00+00:00">March 27, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#docker" class="topic" target="_blank">docker </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#containers">Containers</a>
+<ul class="sectlevel2">
+<li><a href="#common-docker-commands">Common Docker Commands</a></li>
+<li><a href="#commands-to-map-a-volume">Commands to map a volume</a></li>
+<li><a href="#restart-policy">Restart Policy</a></li>
+<li><a href="#dockerfile-basics">Dockerfile Basics</a></li>
+<li><a href="#multi-stage-dockerfile">Multi-Stage Dockerfile</a></li>
+<li><a href="#common-docker-compose-commands">Common Docker Compose Commands</a></li>
+<li><a href="#multi-container-app-with-docker-compose-sample">Multi-Container app with Docker compose sample</a></li>
+</ul>
+</li>
+<li><a href="#kubernetes">Kubernetes</a>
+<ul class="sectlevel2">
+<li><a href="#process-isolation">Process Isolation</a></li>
+<li><a href="#resource-limiting">Resource Limiting</a></li>
+<li><a href="#network-namespaces">Network namespaces</a></li>
+<li><a href="#isolated-storage">Isolated Storage</a></li>
+<li><a href="#cross-cutting-concerns">Cross Cutting Concerns</a></li>
+<li><a href="#container-deployments-to-kubernetes">Container Deployments to Kubernetes</a></li>
+<li><a href="#pods">Pods</a></li>
+<li><a href="#deployments">Deployments</a></li>
+<li><a href="#jobs-and-cronjobs">Jobs and CronJobs</a></li>
+<li><a href="#statefulsets">StatefulSets</a></li>
+<li><a href="#daemon-sets">Daemon Sets</a></li>
+</ul>
+</li>
+<li><a href="#references">References</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="containers"><a class="anchor" href="#containers"></a><a class="link" href="#containers">Containers</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<div class="title">What is a container?</div>
+<ul>
+<li>
+<p>A container is a unit of deployment.</p>
+</li>
+<li>
+<p>It contains the code, the runtime, the system tools and system libraries.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Why containers?</div>
+<ul>
+<li>
+<p>Move faster by deploying smaller units.</p>
+</li>
+<li>
+<p>Use fewer resources.</p>
+</li>
+<li>
+<p>Fit more into the same host.</p>
+</li>
+<li>
+<p>You can run them anywhere.</p>
+</li>
+<li>
+<p>Isolated - If one fails, it wont take the whole system with it.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Things to remember</div>
+<ul>
+<li>
+<p>Containers are ephemerous and stateless.</p>
+</li>
+<li>
+<p>You don&#8217;t usually store data in containers.</p>
+</li>
+<li>
+<p>When containers are destroyed, so is the data inside them.</p>
+</li>
+<li>
+<p>Store data outside the container using a volume.</p>
+</li>
+<li>
+<p>A volume maps a folder on the host to a logical folder in the container.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="common-docker-commands"><a class="anchor" href="#common-docker-commands"></a><a class="link" href="#common-docker-commands">Common Docker Commands</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>docker info</code> - to display system information.</p>
+</li>
+<li>
+<p><code>docker version</code> - to display system version.</p>
+</li>
+<li>
+<p><code>docker login</code> - to log in to a Docker registry.</p>
+</li>
+<li>
+<p><code>docker pull [imagename]</code> - to pull an image from a registry.</p>
+</li>
+<li>
+<p><code>docker run [imagename]</code> - to run containers.</p>
+</li>
+<li>
+<p><code>docker run -d [imagename]</code> - to run in detached mode.</p>
+</li>
+<li>
+<p><code>docker start [containerName]</code> - to start stopped containers.</p>
+</li>
+<li>
+<p><code>docker ps</code> - to list running containers.</p>
+</li>
+<li>
+<p><code>docker ps -a</code> - to list running and stopped containers.</p>
+</li>
+<li>
+<p><code>docker stop [containername]</code> - to stop containers.</p>
+</li>
+<li>
+<p><code>docker kill [containername]</code> - to kill containers.</p>
+</li>
+<li>
+<p><code>docker image inspect [imagename]</code> - to get image info.</p>
+</li>
+<li>
+<p><code>docker run -it nginx&#8201;&#8212;&#8201;/bin/bash</code> - to attach shell.</p>
+</li>
+<li>
+<p><code>docker run -it --microsoft/powershell:nanoserver pwsh.exe</code> - to attach powershell.</p>
+</li>
+<li>
+<p><code>docker container exec -it [containername]&#8201;&#8212;&#8201;bash</code> - to attach to a running container.</p>
+</li>
+<li>
+<p><code>docker rm [containername]</code> - to remove stopped containers.</p>
+</li>
+<li>
+<p><code>docker rm $(docker ps -a -q)</code> - to remove all stopped containers.</p>
+</li>
+<li>
+<p><code>docker images</code> - to lists images.</p>
+</li>
+<li>
+<p><code>docker rmi [imagename]</code> - to deletes the images.</p>
+</li>
+<li>
+<p><code>docker system prune -a</code> - to remove all images not in use by any containers.</p>
+</li>
+<li>
+<p><code>docker build -t [name:tag] .</code> - to build an image using a Dockerfile located in the same folder.</p>
+</li>
+<li>
+<p><code>docker build -t [name:tag] -f [filename]</code> - to build an image using a Dockerfile located in a different folder.</p>
+</li>
+<li>
+<p><code>docker tag [imagename][name:tag]</code> -to tag an existing image.</p>
+</li>
+<li>
+<p><code>docker create volume [volumename]</code> - to create a new volume.</p>
+</li>
+<li>
+<p><code>docker volume ls</code>  - to list the volumes.</p>
+</li>
+<li>
+<p><code>docker volume inspect [volumeName]</code>  - to display the volume info.</p>
+</li>
+<li>
+<p><code>docker volume rm [volumeName]</code> - to delete a volume.</p>
+</li>
+<li>
+<p><code>docker volume prune</code> - to delete all volumes not mounted.</p>
+</li>
+<li>
+<p><code>docker run -e Myenve:test [imagename]</code> - pass an environment variable.</p>
+</li>
+<li>
+<p><code>docker network create mongo-network</code> - creates a docker network.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Docker network allows containers to communicate with each other and with the external world.</p>
+</li>
+<li>
+<p>Useful when you are manually creating docker containers</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="commands-to-map-a-volume"><a class="anchor" href="#commands-to-map-a-volume"></a><a class="link" href="#commands-to-map-a-volume">Commands to map a volume</a></h3>
+<div class="paragraph">
+<p>What is a Volume and What is a bind mount?
+* Volumes are the mechanism for persisting data generated by and used by containers.
+* Add a volume using the <code>-v</code> tag. For example: <code>mydata:/data</code>
+* Bind mount a volume: For example: <code>-v ./mydata:/data</code>
+* Bind mounts are useful in development as you are sharing data between host and container.
+* You can program on the host machine and execute the changes in the container.
+* Volumes are better for production as they are not dependent on the host filesystem.
+* They are easy to share across containers.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>docker volume create myvol</code> - to create a volume.</p>
+</li>
+<li>
+<p><code>docker volume inspect myvol</code> - to inspect the volume.</p>
+</li>
+<li>
+<p><code>docker volume ls</code> - to list the volumes.</p>
+</li>
+<li>
+<p><code>docker run -d --name devtest -v myvol:/app nginx:latest</code> - to run a container with the volume mapped to the /app logical folder. The code will see it as any regular folder.</p>
+</li>
+<li>
+<p><code>docker run -d --name devtest -v d:/test/:/app nginx:latest</code> - maps the logical folder /app to d:/test/.</p>
+</li>
+<li>
+<p><code>docker inspect devtest</code> - to inspect the volume path.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="restart-policy"><a class="anchor" href="#restart-policy"></a><a class="link" href="#restart-policy">Restart Policy</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>no</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The default restart policy.</p>
+</li>
+<li>
+<p>Does not restart a container under any circumstances.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>always</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Always restarts the container until its removal.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>on-failure</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Restarts a container if the exit code indicates an error.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>unless-stopped</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Restarts a container irrespective of the exit code but will stop restarting when the services is stopped or removed.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dockerfile-basics"><a class="anchor" href="#dockerfile-basics"></a><a class="link" href="#dockerfile-basics">Dockerfile Basics</a></h3>
+<div class="ulist">
+<div class="title">What is a Dockerfile?</div>
+<ul>
+<li>
+<p>A docker file is a text document that contains commands to assemble an image.</p>
+</li>
+<li>
+<p>It contains the code, the runtime, the system tools and system libraries.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Common Dockerfile directives</div>
+<ul>
+<li>
+<p><code>From node:19-alpine</code> - use this base image.</p>
+</li>
+<li>
+<p><code>RUN</code> - will execute any command in a shell inside the container environment.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Example - <code>RUN npm install</code> will execute <code>npm install</code> in the container environment.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>COPY</code> directive copies files or directories from src and adds them to the filesystem of the container at the path dest.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Run</code> is executed in the container, <code>Copy</code> is executed on the host.</p>
+</li>
+<li>
+<p><code>COPY package.json /app/</code> - Copies <code>package.json</code> from the host to the <code>/app/</code> folder in the container.</p>
+</li>
+<li>
+<p><code>COPY src /app/</code> - Copies the src directory to the <code>/app/</code> folder in the container. The <code>/</code> is important.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>WORKDIR</code> - sets the current working directory cwd of the container. All commands executed after this are executed in this cwd.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>WORKDIR /app</code> - <code>/app</code> is now the cwd.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>CMD</code> is the instruction that is to be executed when the container starts. There can be only one and it is always the last directive.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>CMD ["node", "server.js"]</code> - execute the command <code>node server.js</code> once the container starts.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>ENTRYPOINT ["./dotnetapp"]</code> - allows you to configure a container that will run as an executable.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="multi-stage-dockerfile"><a class="anchor" href="#multi-stage-dockerfile"></a><a class="link" href="#multi-stage-dockerfile">Multi-Stage Dockerfile</a></h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yml"><span></span># https://hub.docker.com/_/microsoft-dotnet
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /source
+
+# copy csproj and restore as distinct layers
+COPY *.sln .
+COPY aspnetapp/*.csproj ./aspnetapp/
+RUN dotnet restore
+
+# copy everything else and build app
+COPY aspnetapp/. ./aspnetapp/
+WORKDIR /source/aspnetapp
+RUN dotnet publish -c release -o /app --no-restore
+
+# final stage/image
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /app ./
+ENTRYPOINT [&quot;dotnet&quot;, &quot;aspnetapp.dll&quot;]</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="common-docker-compose-commands"><a class="anchor" href="#common-docker-compose-commands"></a><a class="link" href="#common-docker-compose-commands">Common Docker Compose Commands</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>docker compose build</code> - to build the images.</p>
+</li>
+<li>
+<p><code>docker compose start</code> - to start the containers.</p>
+</li>
+<li>
+<p><code>docker compose stop</code> - to stop the containers.</p>
+</li>
+<li>
+<p><code>docker compose up -d</code> - to build and start.</p>
+</li>
+<li>
+<p><code>docker compose ps</code> - to list what&#8217;s running.</p>
+</li>
+<li>
+<p><code>docker compose rm</code> - to remove from memory.</p>
+</li>
+<li>
+<p><code>docker compose down</code> - to stop and remove.</p>
+</li>
+<li>
+<p><code>docker compose logs</code> - to get the logs.</p>
+</li>
+<li>
+<p><code>docker compose exec [container] bash</code> - to run a command in a container.</p>
+</li>
+<li>
+<p><code>docker compose --project-name test1 up -d</code> - to run an instance as a project. You can use projectname to launch a second instance of your application from the project folder.</p>
+</li>
+<li>
+<p><code>docker compose -p test2 up -d</code> - shortcut of the above command.</p>
+</li>
+<li>
+<p><code>docker compose ls</code> - to list running projects.</p>
+</li>
+<li>
+<p><code>docker compose cp [containerID]:[src_path] [dest_path]</code> - to copy files from the container.</p>
+</li>
+<li>
+<p><code>docker compose cp [src_path] [containerId]:[dest_path]</code> - to copy files to the container.</p>
+</li>
+<li>
+<p><code>docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d</code> - helps you deploy a specific override file.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In the example above, the settings in the prod yaml file override the base yml file.</p>
+</li>
+<li>
+<p>Useful when you need to override environment variables.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="multi-container-app-with-docker-compose-sample"><a class="anchor" href="#multi-container-app-with-docker-compose-sample"></a><a class="link" href="#multi-container-app-with-docker-compose-sample">Multi-Container app with Docker compose sample</a></h3>
+<div class="listingblock">
+<div class="title">The base docker-compose file</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yml"><span></span>version: &#39;3.4&#39;
+
+services:
+  webmvc:
+    image: eshop/webmvc
+    environment:
+      - CatalogUrl=http://catalog-api
+      - OrderingUrl=http://ordering-api
+      - BasketUrl=http://basket-api
+    ports:
+      - &quot;5100:80&quot;
+    depends_on:
+      - catalog-api
+      - ordering-api
+      - basket-api
+
+  catalog-api:
+    image: eshop/catalog-api
+    environment:
+      - ConnectionString=Server=sqldata;Initial Catalog=CatalogData;User Id=sa;Password=[PLACEHOLDER]
+    expose:
+      - &quot;80&quot;
+    ports:
+      - &quot;5101:80&quot;
+    #extra hosts can be used for standalone SQL Server or services at the dev PC
+    extra_hosts:
+      - &quot;CESARDLSURFBOOK:10.0.75.1&quot;
+    depends_on:
+      - sqldata
+
+  ordering-api:
+    image: eshop/ordering-api
+    environment:
+      - ConnectionString=Server=sqldata;Database=Services.OrderingDb;User Id=sa;Password=[PLACEHOLDER]
+    ports:
+      - &quot;5102:80&quot;
+    #extra hosts can be used for standalone SQL Server or services at the dev PC
+    extra_hosts:
+      - &quot;CESARDLSURFBOOK:10.0.75.1&quot;
+    depends_on:
+      - sqldata
+
+  basket-api:
+    image: eshop/basket-api
+    environment:
+      - ConnectionString=sqldata
+    ports:
+      - &quot;5103:80&quot;
+    depends_on:
+      - sqldata
+
+  sqldata:
+    environment:
+      - SA_PASSWORD=[PLACEHOLDER]
+      - ACCEPT_EULA=Y
+    ports:
+      - &quot;5434:1433&quot;
+
+  basketdata:
+    image: redis</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">The Service Api Dockerfile</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yml"><span></span>catalog-api:
+    image: eshop/catalog-api
+    environment:
+      - ConnectionString=Server=sqldata;Initial Catalog=CatalogData;User Id=sa;Password=[PLACEHOLDER]
+    expose:
+      - &quot;80&quot;
+    ports:
+      - &quot;5101:80&quot;
+    #extra hosts can be used for standalone SQL Server or services at the dev PC
+    extra_hosts:
+      - &quot;CESARDLSURFBOOK:10.0.75.1&quot;
+    depends_on:
+      - sqldata</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">A sample override compose file</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yml"><span></span>#docker-compose.override.yml (Extended config for DEVELOPMENT env.)
+version: &#39;3.4&#39;
+
+services:
+# Simplified number of services here:
+
+  basket-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ConnectionString=${ESHOP_AZURE_REDIS_BASKET_DB:-basketdata}
+      - identityUrl=http://identity-api
+      - IdentityUrlExternal=http://${ESHOP_EXTERNAL_DNS_NAME_OR_IP}:5105
+      - EventBusConnection=${ESHOP_AZURE_SERVICE_BUS:-rabbitmq}
+      - EventBusUserName=${ESHOP_SERVICE_BUS_USERNAME}
+      - EventBusPassword=${ESHOP_SERVICE_BUS_PASSWORD}
+      - AzureServiceBusEnabled=False
+      - ApplicationInsights__InstrumentationKey=${INSTRUMENTATION_KEY}
+      - OrchestratorType=${ORCHESTRATOR_TYPE}
+      - UseLoadTest=${USE_LOADTEST:-False}
+
+    ports:
+      - &quot;5103:80&quot;
+
+  catalog-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ConnectionString=${ESHOP_AZURE_CATALOG_DB:-Server=sqldata;Database=Microsoft.eShopOnContainers.Services.CatalogDb;User Id=sa;Password=[PLACEHOLDER]}
+      - PicBaseUrl=${ESHOP_AZURE_STORAGE_CATALOG_URL:-http://host.docker.internal:5202/api/v1/catalog/items/[0]/pic/}
+      - EventBusConnection=${ESHOP_AZURE_SERVICE_BUS:-rabbitmq}
+      - EventBusUserName=${ESHOP_SERVICE_BUS_USERNAME}
+      - EventBusPassword=${ESHOP_SERVICE_BUS_PASSWORD}
+      - AzureStorageAccountName=${ESHOP_AZURE_STORAGE_CATALOG_NAME}
+      - AzureStorageAccountKey=${ESHOP_AZURE_STORAGE_CATALOG_KEY}
+      - UseCustomizationData=True
+      - AzureServiceBusEnabled=False
+      - AzureStorageEnabled=False
+      - ApplicationInsights__InstrumentationKey=${INSTRUMENTATION_KEY}
+      - OrchestratorType=${ORCHESTRATOR_TYPE}
+    ports:
+      - &quot;5101:80&quot;
+
+  marketing-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ConnectionString=${ESHOP_AZURE_MARKETING_DB:-Server=sqldata;Database=Microsoft.eShopOnContainers.Services.MarketingDb;User Id=sa;Password=[PLACEHOLDER]}
+      - MongoConnectionString=${ESHOP_AZURE_COSMOSDB:-mongodb://nosqldata}
+      - MongoDatabase=MarketingDb
+      - EventBusConnection=${ESHOP_AZURE_SERVICE_BUS:-rabbitmq}
+      - EventBusUserName=${ESHOP_SERVICE_BUS_USERNAME}
+      - EventBusPassword=${ESHOP_SERVICE_BUS_PASSWORD}
+      - identityUrl=http://identity-api
+      - IdentityUrlExternal=http://${ESHOP_EXTERNAL_DNS_NAME_OR_IP}:5105
+      - CampaignDetailFunctionUri=${ESHOP_AZUREFUNC_CAMPAIGN_DETAILS_URI}
+      - PicBaseUrl=${ESHOP_AZURE_STORAGE_MARKETING_URL:-http://host.docker.internal:5110/api/v1/campaigns/[0]/pic/}
+      - AzureStorageAccountName=${ESHOP_AZURE_STORAGE_MARKETING_NAME}
+      - AzureStorageAccountKey=${ESHOP_AZURE_STORAGE_MARKETING_KEY}
+      - AzureServiceBusEnabled=False
+      - AzureStorageEnabled=False
+      - ApplicationInsights__InstrumentationKey=${INSTRUMENTATION_KEY}
+      - OrchestratorType=${ORCHESTRATOR_TYPE}
+      - UseLoadTest=${USE_LOADTEST:-False}
+    ports:
+      - &quot;5110:80&quot;
+
+  webmvc:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - PurchaseUrl=http://webshoppingapigw
+      - IdentityUrl=http://10.0.75.1:5105
+      - MarketingUrl=http://webmarketingapigw
+      - CatalogUrlHC=http://catalog-api/hc
+      - OrderingUrlHC=http://ordering-api/hc
+      - IdentityUrlHC=http://identity-api/hc
+      - BasketUrlHC=http://basket-api/hc
+      - MarketingUrlHC=http://marketing-api/hc
+      - PaymentUrlHC=http://payment-api/hc
+      - SignalrHubUrl=http://${ESHOP_EXTERNAL_DNS_NAME_OR_IP}:5202
+      - UseCustomizationData=True
+      - ApplicationInsights__InstrumentationKey=${INSTRUMENTATION_KEY}
+      - OrchestratorType=${ORCHESTRATOR_TYPE}
+      - UseLoadTest=${USE_LOADTEST:-False}
+    ports:
+      - &quot;5100:80&quot;
+  sqldata:
+    environment:
+      - SA_PASSWORD=[PLACEHOLDER]
+      - ACCEPT_EULA=Y
+    ports:
+      - &quot;5433:1433&quot;
+  nosqldata:
+    ports:
+      - &quot;27017:27017&quot;
+  basketdata:
+    ports:
+      - &quot;6379:6379&quot;
+  rabbitmq:
+    ports:
+      - &quot;15672:15672&quot;
+      - &quot;5672:5672&quot;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="kubernetes"><a class="anchor" href="#kubernetes"></a><a class="link" href="#kubernetes">Kubernetes</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="process-isolation"><a class="anchor" href="#process-isolation"></a><a class="link" href="#process-isolation">Process Isolation</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>A container runtime provides low-level functionality to run processes in a container.</p>
+</li>
+<li>
+<p>Container runtimes use multiple types of linux kernel namespaces to give each container an isolated view of the system.</p>
+</li>
+<li>
+<p>A running container appears like a completely separate system, with its own hostname, network, processes, and filesystem.</p>
+</li>
+<li>
+<p>A container has multiple kinds of isolation</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Mounted filesystems</p>
+</li>
+<li>
+<p>Hostname and domain name</p>
+</li>
+<li>
+<p>Interprocess communication</p>
+</li>
+<li>
+<p>Process identifiers</p>
+</li>
+<li>
+<p>Network devices</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Docker uses <em>containerd</em> as the container runtime.</p>
+</li>
+<li>
+<p>Container runtimes are low-level libraries and do not provide a user interface to work with but provide an api to work with and test with.</p>
+</li>
+<li>
+<p><em>containerd</em> provides the <em>ctr</em> tool for testing.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resource-limiting"><a class="anchor" href="#resource-limiting"></a><a class="link" href="#resource-limiting">Resource Limiting</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It is important to limit the resources (cpu, memory,network) a process consumes as it can starve other processes from running correctly.</p>
+</li>
+<li>
+<p>Scheduler</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In the linux kernel, a scheduler keeps a list of all the processes.</p>
+</li>
+<li>
+<p>It tracks which processes are ready to run and how much time each process has received.</p>
+</li>
+<li>
+<p>It is designed to be as fair as possible.</p>
+</li>
+<li>
+<p>Every process gets a chance to run.</p>
+</li>
+<li>
+<p>However, you can change their priorities using policy.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Control groups</p>
+<div class="ulist">
+<ul>
+<li>
+<p>To manage container use of CPU cores, <em>control groups</em>  are used.</p>
+</li>
+<li>
+<p>Control groups (cgroups) are a feature of the linux kernel that manage process resource utilization.</p>
+</li>
+<li>
+<p>Each resource type, such as CPU, memory, or a block device, can have an entire heirarchy of cgroups associated with it.</p>
+</li>
+<li>
+<p>After a process is in cgroup, the kernel automatically applies the controls from that group.</p>
+</li>
+<li>
+<p>Docker supports cpu limits on containers, so it creates a cgroup for each container it runs.</p>
+</li>
+<li>
+<p>The cgroup that docker creates is named after the container id.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="network-namespaces"><a class="anchor" href="#network-namespaces"></a><a class="link" href="#network-namespaces">Network namespaces</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Linux network namespaces are used to make each container appear to have its own set of network interfaces, complete with seperate IP addresses and ports.</p>
+</li>
+<li>
+<p>Kubernetes adds an "overlay" network through which containers can communicate even when they are running on different hosts.</p>
+</li>
+<li>
+<p>Why network isolation?</p>
+<div class="ulist">
+<ul>
+<li>
+<p>It is common to run a process as a webserver.</p>
+</li>
+<li>
+<p>In such cases, it is necessary to choose a network interface with a port number.</p>
+</li>
+<li>
+<p>Two processes cannot listen to the same port.</p>
+</li>
+<li>
+<p>New processes can show up at any time and it is not possible to know which port number they are using for communication.</p>
+</li>
+<li>
+<p>To get around this, a seperate virtual network interface is provided for each container.</p>
+</li>
+<li>
+<p>This way, a process in a container can choose any port it wants.</p>
+</li>
+<li>
+<p>It will be listening on a network interface that is separate from a process in a separate container.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="isolated-storage"><a class="anchor" href="#isolated-storage"></a><a class="link" href="#isolated-storage">Isolated Storage</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>A running container has its own filesystem. Two running containers built from the same image have their own filesystem. This is made possible by the <em>overlay filesystem</em>.</p>
+</li>
+<li>
+<p>An overlay file system has 3 parts:-</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The lower directory is where the "base" layer exists.</p>
+</li>
+<li>
+<p>The upper directory has the "overlay" layer.</p>
+</li>
+<li>
+<p>The mount directory is where the unified filesystem is made available for use.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Overlay filesystems are provided by a linux kernel module, enabling very high performance.</p>
+</li>
+<li>
+<p>Practical Image Building Advice</p>
+<div class="ulist">
+<ul>
+<li>
+<p>An overlay filesystem can have multiple lower directories.</p>
+</li>
+<li>
+<p>Merging these directories is performant.</p>
+</li>
+<li>
+<p>Breaking container image into multiple layers causes very little performance penalty.</p>
+</li>
+<li>
+<p>Enable reuse of layers.</p>
+</li>
+<li>
+<p>In general, you should assume that every line of Dockerfile makes a new layer.</p>
+</li>
+<li>
+<p>You should also assume that information about every command executed is stored in the image metadata. As a result:-</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Perform multiple steps in a single <code>RUN</code> line, and make sure every run command cleans up after itself.</p>
+</li>
+<li>
+<p>Don&#8217;t use <code>COPY</code> to transfer large files or secrets into the image, even if you clean them up in a later <code>RUN</code> step.</p>
+</li>
+<li>
+<p>Don&#8217;t use <code>ENV</code> to store secrets, because the resulting values become part of the image metadata.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cross-cutting-concerns"><a class="anchor" href="#cross-cutting-concerns"></a><a class="link" href="#cross-cutting-concerns">Cross Cutting Concerns</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>All container orchestration software, kubernetes included, have to account for the following:-</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Dynamic Scheduling</p>
+</li>
+<li>
+<p>Distributed State</p>
+</li>
+<li>
+<p>Multitenancy</p>
+</li>
+<li>
+<p>Hardware Isolation</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Dynamic Scheduling means that new containers must be allocated to a server, and allocations can change due to configuration changes or failures.</p>
+</li>
+<li>
+<p>Distributed State means the entire cluster must keep information about what containers are running and where, even during hardware and network failures.</p>
+</li>
+<li>
+<p>Multitenancy means that multiple applications should be able to run in a single cluster, with isolation for security and reliability.</p>
+</li>
+<li>
+<p>Hardware Isolation means clusters must be able to run in cloud environments and on regular servers.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="container-deployments-to-kubernetes"><a class="anchor" href="#container-deployments-to-kubernetes"></a><a class="link" href="#container-deployments-to-kubernetes">Container Deployments to Kubernetes</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Kubernetes runs containers on a set of worker machines called <em>nodes</em>.</p>
+</li>
+<li>
+<p>Each node runs a <em>kubelet</em> service that interfaces with the underlying container runtime to start and monitor containers.</p>
+</li>
+<li>
+<p>Kubernetes has a set of software components that manage worker nodes and their containers. They are deployed separately from the worker nodes. Together they are referred to as the <em>control plane</em>.</p>
+</li>
+<li>
+<p>This seperation allows customization of each kubernetes cluster.</p>
+</li>
+<li>
+<p>The <em>Api server</em> is a critical component of the kubernetes control plane. It provides an interface for cluster control and monitoring that other cluster users and control plane components use.</p>
+</li>
+<li>
+<p>3 control plane nodes is the smallest number required to run a highly available cluster.</p>
+</li>
+<li>
+<p><code>kubectl describe secret -n kube-system microk8s-dashboard-token</code></p>
+</li>
+<li>
+<p><code>kubectl get all --all-namespaces</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="pods"><a class="anchor" href="#pods"></a><a class="link" href="#pods">Pods</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>A pod is the most basic resource in kubernetes and is how we run containers.</p>
+</li>
+<li>
+<p>Each pod can have one or more containers within it.</p>
+</li>
+<li>
+<p>The pod is used to provide process isolation.</p>
+</li>
+<li>
+<p>Linux kernel namespaces are used at the Pod and the container level.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>mnt</code> - Mount points: Each container has its own root filesystem; other mounts are available to all containers in the Pod.</p>
+</li>
+<li>
+<p><code>uts</code> Unix time sharing: isolated at the Pod level.</p>
+</li>
+<li>
+<p><code>ipc</code> Interprocess communication: isolated at the Pod</p>
+</li>
+<li>
+<p><code>pid</code> Process identifiers: isolated at the container level</p>
+</li>
+<li>
+<p><code>net</code> Network: isolated at pod level</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The advantage of this approach is that multiple containers can act like processes on the same virtual host, using <code>localhost</code> address to communicate, while still being based on separate container images.</p>
+</li>
+<li>
+<p>Following is an example of a yaml file to create a pod running NGINX.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">v1</span>
+<span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Pod</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">containers</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Specifying <em>Pod</em> as the <em>kind</em> tells Kubernetes exactly what resource we&#8217;re creating.</p>
+</li>
+<li>
+<p>The <em>namespace</em> is not specified in the metadata, so by default this pod will be deployed in the <em>default</em> namespace.</p>
+</li>
+<li>
+<p><code>kubectl apply -f /opt/nginx-pod.yaml</code> - adds a pod to the cluster.</p>
+</li>
+<li>
+<p><code>kubectl get pods -o wide</code> - gives the status of the pods that have been deployed. <code>-o wide</code> shows the IP address and the node assignment of the pod.</p>
+</li>
+<li>
+<p><code>kubectl describe pod nginx</code> - helps see the status and event log for a cluster node. Since no namespace is specified, the default namespace will be used.</p>
+</li>
+<li>
+<p>The event log is the first place to look for issues when there are problems starting a container.</p>
+</li>
+<li>
+<p><code>kubectl logs nginx</code> - displays the logs. This command always refers to a Pod because  Pods are the basic resource used to run containers.</p>
+</li>
+<li>
+<p><code>kubectl logs</code> is the place to look if a container is pulled and started successfully but then crashes.</p>
+</li>
+<li>
+<p><code>kubectl delete -f nginx-pod.yml</code> - will delete the pod.</p>
+</li>
+<li>
+<p>If there are multiple resources defined in the yml, <code>kubectl</code> will delete all the resources. It uses the resource name to perform the delete.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="deployments"><a class="anchor" href="#deployments"></a><a class="link" href="#deployments">Deployments</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Creating a pod directly does not provide the scalability and failover benefits that Kubernetes offers.</p>
+</li>
+<li>
+<p>The pod gets allocated to a node only on creation, with no-reallocation in case the node fails.</p>
+</li>
+<li>
+<p>To get scalability and failover, we need to create a controller to manage the Pod for us.</p>
+</li>
+<li>
+<p>The most common controller is the <code>Deployment</code>.</p>
+</li>
+<li>
+<p>To create a deployment, we provide a Pod template.</p>
+</li>
+<li>
+<p>The deployment creates the pods matching the template with the help of a <code>ReplicaSet</code>.</p>
+</li>
+<li>
+<p><code>ReplicaSets</code> are responsible for basic Pod management, including monitoring Pod status and performing failover.</p>
+</li>
+<li>
+<p>Deployments are responsible for tracking changes to the Pod template caused by configuration changes or container image updates.</p>
+</li>
+<li>
+<p>Deployments create ReplicaSets so we only need to interact with Deployments and not ReplicaSets.</p>
+</li>
+<li>
+<p>Following is a sample deployment yaml file:-</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Deployment</span>
+<span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">apps/v1</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">replicas</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">3</span>
+<span class="tok-w">  </span><span class="tok-nt">selector</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">matchLabels</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">app</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">  </span><span class="tok-nt">template</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">labels</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">app</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">    </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">containers</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">      </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">        </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">resources</span><span class="tok-p tok-p-Indicator">:</span>
+<span class="tok-w">        </span><span class="tok-nt">requests</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">cpu</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;100m&quot;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>We must provide a unique name for this deployment.</p>
+</li>
+<li>
+<p>The <em>replicas</em> field tells kubernetes how many identical instances of the Pod we want running.</p>
+</li>
+<li>
+<p>The <em>selector</em> is used to enable the Deployment to find its Pods.</p>
+</li>
+<li>
+<p>The content of <em>matchLabels</em> must exactly match the content in the <em>template.metadata.labels</em> field or kubernetes will reject the Deployment.</p>
+</li>
+<li>
+<p>The content of <em>template.spec</em> will be used as the spec for any Pods created by this Deployment.</p>
+</li>
+<li>
+<p>We add a CPU resource request so that we can configure autoscaling later on.</p>
+</li>
+<li>
+<p><code>kubectl apply -f nginx-deploy.yml</code> creates the deployment.</p>
+</li>
+<li>
+<p><code>kubectl get deployment nginx</code> - tracks the status of the deployment.</p>
+</li>
+<li>
+<p>When the deployment is complete, 3 nginx pods will be ready and available and managed by this deployment.</p>
+</li>
+<li>
+<p>The name of each Pod begins with the name of the Deployment, followed by a few random characters that represent the ReplicaSet, followed by a few random characters that identify the pod.</p>
+</li>
+<li>
+<p><code>kubectl get replicasets</code> - displays the replicasets created.</p>
+</li>
+<li>
+<p>The deployment does not use the names of the pods to match itself to the pods, it uses its selector to match the labels on the pod.</p>
+</li>
+<li>
+<p><code>kubectl get all -l app=ngnix</code> displays all the resources whose label matches <em>app=nginx</em>.</p>
+</li>
+<li>
+<p>This design helps kubernetes to be self-healing.</p>
+</li>
+<li>
+<p>In case of a failure or a network split, Kubernetes must be able to look at the current state of the pods and determine how to achieve the desired state. This means that if any additional pods are created by the deployment needs to be shut down or a new pod needs to be started to maintain the replica set. Using a selector avoids the need for the Deployment to remember all the Pods it has created, even Pods on failed nodes.</p>
+</li>
+<li>
+<p>The Deployment is monitoring the pods and will maintain the correct number of replicas, if we delete a pod, it will be automatically re-created.</p>
+</li>
+<li>
+<p><code>kubectl delete pod &lt;podname&gt;</code> deletes a pod.</p>
+</li>
+<li>
+<p>If we change the number of replicas for the deployment, pods are automatically updated.</p>
+</li>
+<li>
+<p><code>kubectl scale --replicas=4 deployment nginx</code> updates the number of replicas in a deployment named nginx.</p>
+</li>
+<li>
+<p>Instead of manually scaling, we can also configure auto scaling based on the load using <em>HorizontalPodAutoscaler</em>.</p>
+</li>
+<li>
+<p>To configure autoscaling, we create a new resource with a reference to our deployment.</p>
+</li>
+<li>
+<p>The cluster then monitors resources used by the Pods and reconfigures the Deployment as needed.</p>
+</li>
+<li>
+<p><code>kubectl autoscale</code> command can be used to configure autoscaling.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">autoscaling/v2</span>
+<span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">HorizontalPodAutoscaler</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">  </span><span class="tok-nt">labels</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">app</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">scaleTargetRef</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">apps/v1</span>
+<span class="tok-w">  </span><span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Deployment</span>
+<span class="tok-w">  </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">nginx</span>
+<span class="tok-w">  </span><span class="tok-nt">minReplicas</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">1</span>
+<span class="tok-w tok-w-Error"> </span><span class="tok-nt">maxReplicas</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">10</span>
+<span class="tok-w"> </span><span class="tok-nt">metrics</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">type</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Resource</span>
+<span class="tok-w">    </span><span class="tok-nt">resource</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">cpu</span>
+<span class="tok-w">      </span><span class="tok-nt">target</span><span class="tok-p">:</span>
+<span class="tok-w">       </span><span class="tok-nt">type</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Utilization</span>
+<span class="tok-w">       </span><span class="tok-nt">averageUtilization</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">50</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Here also in the metadata section we add the label <em>app:nginx</em>.</p>
+</li>
+<li>
+<p>This style of tagging the components of an application with consistent metadata is a good practice to help others understand what resources go together and to make debugging easier.</p>
+</li>
+<li>
+<p>This configuration uses version 2 of the autoscaler configuration.</p>
+</li>
+<li>
+<p>Version 2 of the autoscaler supports multiple resources.</p>
+</li>
+<li>
+<p>Each resources is used to calculate a vote on the desired number of Pods, and the largest number wins.</p>
+</li>
+<li>
+<p>The target for the autoscaler is specified using its Api resource group, kind, and name, which is enough to uniquely identify any resource in a kubernetes cluster.</p>
+</li>
+<li>
+<p>We then tell the autoscaler to monitor the CPU utilization of the Pods that belong to the Deployment.</p>
+</li>
+<li>
+<p>The autoscaler will work to keep the cpu utilization at 50 percent over the long run, scaling up or down as required.</p>
+</li>
+<li>
+<p>However, the replicas will never be more than 10 and will never be less than 1.</p>
+</li>
+<li>
+<p><code>kubectl apply -f nginx-scaler.yml</code> deploys the autoscaler</p>
+</li>
+<li>
+<p><code>kubectl get hpa</code> displays the autoscaler&#8217;s target reference, the current and desired resource utilization, and the maximum, minimum, and current number of replicas. hpa is an abbrev for <em>horizontalpodautoscaler</em>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="jobs-and-cronjobs"><a class="anchor" href="#jobs-and-cronjobs"></a><a class="link" href="#jobs-and-cronjobs">Jobs and CronJobs</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>For cases where we need to run a command once or on schedule, we can use a Job.</p>
+</li>
+<li>
+<p>A Deployment ensures that any container that stops running is restarted.</p>
+</li>
+<li>
+<p>A Job can check the exit code of the main process and restart only if the exit code is non-zero, indicating failure.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">batch/v1</span>
+<span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Job</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">template</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">   </span><span class="tok-nt">containers</span><span class="tok-p">:</span>
+<span class="tok-w">   </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-w">     </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">busybox</span>
+<span class="tok-w">     </span><span class="tok-nt">command</span><span class="tok-p">:</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;/bin/sleep&quot;</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;30&quot;</span>
+<span class="tok-w">     </span><span class="tok-nt">restartPolicy</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">OnFailure</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>The <em>restartPolicy</em> can be set <em>OnFailure</em> or <em>Never</em> in which case it does not restart regardless of the exit code.</p>
+</li>
+<li>
+<p><code>kubectl apply -f sleep-job.yml</code> deploys the job.</p>
+</li>
+<li>
+<p><code>kubectl get job</code> displays the job.</p>
+</li>
+<li>
+<p><code>kubectl get pods</code> displays the pod that the job created.</p>
+</li>
+<li>
+<p>A CronJob is a controller that creates Jobs on schedule.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">batch/v1</span>
+<span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">CronJob</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">schedule</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;0</span><span class="tok-nv"> </span><span class="tok-s">3</span><span class="tok-nv"> </span><span class="tok-s">*</span><span class="tok-nv"> </span><span class="tok-s">*</span><span class="tok-nv"> </span><span class="tok-s">*&quot;</span>
+<span class="tok-w"> </span><span class="tok-nt">jobTemplate</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">template</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">   </span><span class="tok-nt">containers</span><span class="tok-p">:</span>
+<span class="tok-w">   </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-w">     </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">busybox</span>
+<span class="tok-w">     </span><span class="tok-nt">command</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;/bin/sleep&quot;</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;30&quot;</span>
+<span class="tok-w">     </span><span class="tok-nt">restartPolicy</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">OnFailure</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><code>kubectl apply -f sleep-cronjob.yml</code>  will create the cron job.</p>
+</li>
+<li>
+<p>The cronjob now exists in the cluster, but it does not immediately create a Job or a Pod.</p>
+</li>
+<li>
+<p>Instead, it will create a new Job each time its schedule is triggered.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="statefulsets"><a class="anchor" href="#statefulsets"></a><a class="link" href="#statefulsets">StatefulSets</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>In cases where we may need to attach a pod to a specific persistent storage everytime is starts or restarts, a <em>StatefulSet</em> can be used.</p>
+</li>
+<li>
+<p>A <em>StatefulSet</em> identifies each Pod with a number, starting at zero, and each Pod receives matching persistent storage.</p>
+</li>
+<li>
+<p>When a Pod must be replaced, the new pod is assigned the same numeric identifier and is attached to the same storage.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">apiVersion</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">apps/v1</span>
+<span class="tok-nt">kind</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">StatefulSet</span>
+<span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">serviceName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-w tok-w-Error"> </span><span class="tok-nt">replicas</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">2</span>
+<span class="tok-w"> </span><span class="tok-nt">selector</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">matchLabels</span><span class="tok-p">:</span>
+<span class="tok-w">   </span><span class="tok-nt">app</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-nt">template</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-nt">labels</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">app</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-w"> </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">containers</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">busybox</span>
+<span class="tok-w">    </span><span class="tok-nt">command</span><span class="tok-p">:</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;/bin/sleep&quot;</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;3600&quot;</span>
+<span class="tok-w">     </span><span class="tok-nt">volumeMounts</span><span class="tok-p">:</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep-volume</span>
+<span class="tok-w">       </span><span class="tok-nt">mountPath</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">/storagedir</span>
+<span class="tok-w"> </span><span class="tok-nt">volumeClaimTemplates</span><span class="tok-p">:</span>
+<span class="tok-w"> </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">metadata</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sleep-volume</span>
+<span class="tok-w">   </span><span class="tok-nt">spec</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">storageClassName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">longhorn</span>
+<span class="tok-w">    </span><span class="tok-nt">accessModes</span><span class="tok-p">:</span>
+<span class="tok-w">     </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ReadWriteOnce</span>
+<span class="tok-w">    </span><span class="tok-nt">resources</span><span class="tok-p">:</span>
+<span class="tok-w">     </span><span class="tok-nt">requests</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">storage</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">10Mi</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>First we declare a <em>serviceName</em> to tie this StatefulSet to a Kubernetes Service.</p>
+</li>
+<li>
+<p>This connection is used to create a Domain Name Service (DNS) entry for each Pod.</p>
+</li>
+<li>
+<p>A template is provided for the StatefulSet to request persistent storage using <em>volumeClaimTemplates</em>.</p>
+</li>
+<li>
+<p>We also tell  Kubernetes where to mount that storage in our container using <em>mountPath</em>.</p>
+</li>
+<li>
+<p><code>kubectl apply -f sleep-set.yaml</code> deploys the StatefulSet.</p>
+</li>
+<li>
+<p><code>kubectl get statefulsets</code> displays the statefulsets.</p>
+</li>
+<li>
+<p><code>kubectl get pods</code> - displays two pods.</p>
+</li>
+<li>
+<p>The persistent storage for each Pod is brand new, so it starts empty.</p>
+</li>
+<li>
+<p><code>kubectl exec</code> allows us to run commands inside a container.works no matter what host the container is on.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="daemon-sets"><a class="anchor" href="#daemon-sets"></a><a class="link" href="#daemon-sets">Daemon Sets</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The <em>DaemonSet</em> controller is like a StatefulSet in that the DaemonSet also runs a specific number of Pods, each with a unique identity.</p>
+</li>
+<li>
+<p>However, it runs exactly one pod per node, which is useful for control plane and add-on components for a cluster, such as a network or storage plug-in.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references"><a class="anchor" href="#references"></a><a class="link" href="#references">References</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/multi-container-applications-docker-compose" target="_blank" rel="noopener">Defining your multi-container application with docker-compose.yml</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/docker/building-net-docker-images?view=aspnetcore-9.0" target="_blank" rel="noopener">Run an ASP.NET Core app in Docker containers</a></p>
+</li>
+<li>
+<p><a href="https://www.youtube.com/watch?v=pg19Z8LL06w" target="_blank" rel="noopener">Youtube - Docker Crash Course for Absolute Beginners</a></p>
+</li>
+<li>
+<p><a href="https://www.youtube.com/watch?v=b0HMimUb4f0" target="_blank" rel="noopener">Youtube - Docker Tutorial for Beginners</a></p>
+</li>
+<li>
+<p><a href="https://www.youtube.com/watch?v=SXwC9fSwct8" target="_blank" rel="noopener">Youtube - Ultimate Docker Compose Tutorial</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/08/14/fintech-engineering-mistakes/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Fintech Engineering Mistakes | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Fintech Engineering Mistakes" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Combined notes on the article 9 fintech engineering mistakes by Jon Christensen and the subsequent discussion on Hacker News." />
+<meta property="og:description" content="Combined notes on the article 9 fintech engineering mistakes by Jon Christensen and the subsequent discussion on Hacker News." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-14T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Fintech Engineering Mistakes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-08-14T00:00:00+00:00","datePublished":"2023-08-14T00:00:00+00:00","description":"Combined notes on the article 9 fintech engineering mistakes by Jon Christensen and the subsequent discussion on Hacker News.","headline":"Fintech Engineering Mistakes","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/08/14/fintech-engineering-mistakes/"},"url":"/2023/08/14/fintech-engineering-mistakes/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/08/14/fintech-engineering-mistakes/">Fintech Engineering Mistakes</a></h1><time datetime="2023-08-14T00:00:00+00:00">August 14, 2023</time>
+    <div>
+      
+      <a href="/topics/#best-practices" class="topic" target="_blank">best-practices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Using floating point data types</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use integers to represent money and count pennies.</p>
+</li>
+<li>
+<p>If money needs to be divided, and the division isn’t even, the extra pennies should be apportioned according to well-understood business rules.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Updating transactions</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Build transaction tracking systems.</p>
+</li>
+<li>
+<p>Every transaction and updates to transactions should be new records.</p>
+</li>
+<li>
+<p>Store checksums of the transaction data to make sure that the data is not modified.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Transaction Ordering</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Financial transactions often need to be processed in the order they were initiated.</p>
+</li>
+<li>
+<p>This is especially crucial in high-frequency trading where trades are often made in milliseconds or microseconds.</p>
+</li>
+<li>
+<p>A small difference in timing could potentially lead to substantial financial gains or losses.</p>
+</li>
+<li>
+<p>Therefore, accurate time synchronization ensures fairness and order in the execution of these transactions.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Audit Trails and Dispute Resolution</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Timestamping transactions can help create a precise audit trail, which is critical for detecting and investigating fraudulent activities.</p>
+</li>
+<li>
+<p>In case of any dispute, a detailed and accurate transaction history backed by synchronized time can help resolve the issue.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Timekeeping and Clocks and Distributed Systems</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In distributed systems, time synchronization is important to ensure data consistency.</p>
+</li>
+<li>
+<p>Many financial systems are distributed over different geographical locations, and transactions need to be coordinated between these systems in an orderly fashion.</p>
+</li>
+<li>
+<p>This requires all servers to have their clocks synchronized.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Store money with the currency and the timestamp</p>
+<div class="ulist">
+<ul>
+<li>
+<p>You don&#8217;t represent money as (currency, amount), you may want to store it as (currency, amount, timestamp) to be able to apply the correct exchange rate post-facto, and not have to deduce from the transaction history.</p>
+</li>
+<li>
+<p>Start recording the currency of the transactions as early as possible. It can be a separate column in your table.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Use TIMESTAMPTZ</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use <a href="https://stackoverflow.com/questions/50498039/timestamp-vs-timestamptz-correct-value-when-taking-time-difference#50498348" target="_blank" rel="noopener">TIMESTAMPTZ</a>. Always.</p>
+</li>
+<li>
+<p>When you’re using JSON to pass around datetime data, Use ISO8601 date and time with offset info, always. e.g. "transactionDate": "2023‐06‐28T15:55:22.511Z"</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references">References</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://news.ycombinator.com/item?id=36506782" target="_blank" rel="noopener">Hacker News</a></p>
+</li>
+<li>
+<p><a href="https://startupwin.kelsus.com/p/9-fintech-engineering-mistakes" target="_blank" rel="noopener">9 Fintech Engineering Mistakes</a></p>
+</li>
+<li>
+<p><a href="https://stackoverflow.com/questions/50498039/timestamp-vs-timestamptz-correct-value-when-taking-time-difference#50498348" target="_blank" rel="noopener">TIMESTAMPZ</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/03/24/oAuth2-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>oAuth2 One-Pager | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="oAuth2 One-Pager" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the important points of oAuth2." />
+<meta property="og:description" content="A one-pager capturing the important points of oAuth2." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-24T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="oAuth2 One-Pager" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-03-24T00:00:00+00:00","datePublished":"2023-03-24T00:00:00+00:00","description":"A one-pager capturing the important points of oAuth2.","headline":"oAuth2 One-Pager","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/03/24/oAuth2-one-pager/"},"url":"/2023/03/24/oAuth2-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/03/24/oAuth2-one-pager/">oAuth2 One-Pager</a></h1><time datetime="2023-03-24T00:00:00+00:00">March 24, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+      <a href="/topics/#oauth2" class="topic" target="_blank">oauth2 </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#authorization-code-flow">Authorization Code Flow</a>
+<ul class="sectlevel2">
+<li><a href="#workflow-steps">Workflow Steps</a></li>
+<li><a href="#flowchart">Flowchart</a></li>
+<li><a href="#benefits">Benefits</a></li>
+</ul>
+</li>
+<li><a href="#authorization-code-flow-with-proof-key-for-code-exchange-pkce">Authorization Code Flow with Proof Key for Code Exchange (PKCE)</a>
+<ul class="sectlevel2">
+<li><a href="#workflow-steps-2">Workflow Steps</a></li>
+<li><a href="#flowchart-2">Flowchart</a></li>
+<li><a href="#things-to-remember">Things to remember</a></li>
+</ul>
+</li>
+<li><a href="#client-credentials-flow">Client Credentials Flow</a>
+<ul class="sectlevel2">
+<li><a href="#workflow-steps-3">Workflow Steps</a></li>
+</ul>
+</li>
+<li><a href="#implicit-flow">Implicit Flow</a>
+<ul class="sectlevel2">
+<li><a href="#workflow-steps-4">Workflow Steps</a></li>
+<li><a href="#things-to-remember-2">Things to remember</a></li>
+</ul>
+</li>
+<li><a href="#device-grant-type-flow">Device Grant Type Flow</a>
+<ul class="sectlevel2">
+<li><a href="#workflow-steps-5">Workflow Steps</a></li>
+<li><a href="#things-to-remember-3">Things to remember</a></li>
+<li><a href="#jwt-tokens">JWT Tokens</a></li>
+</ul>
+</li>
+<li><a href="#id-tokens">Id Tokens</a></li>
+<li><a href="#opaque-tokens">Opaque Tokens</a></li>
+<li><a href="#refresh-tokens">Refresh Tokens</a></li>
+<li><a href="#scopes">Scopes</a></li>
+<li><a href="#validating-jwt-tokens">Validating JWT tokens</a></li>
+<li><a href="#oauth2-endpoints">oAuth2 Endpoints</a>
+<ul class="sectlevel2">
+<li><a href="#mandatory-endpoints">Mandatory Endpoints</a></li>
+<li><a href="#possible-endpoints">Possible Endpoints</a></li>
+<li><a href="#things-to-remember-4">Things to remember</a></li>
+</ul>
+</li>
+<li><a href="#samples-repository">Samples Repository</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="authorization-code-flow"><a class="anchor" href="#authorization-code-flow"></a><a class="link" href="#authorization-code-flow">Authorization Code Flow</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Authorization Code Flow is the most secure authorization option but only useful when the application has a backend component like a server.</p>
+</li>
+<li>
+<p>The client id and client secret cannot be exposed to a user in the browser or the mobile application.</p>
+</li>
+<li>
+<p>The authorization happens through a backchannel between the identity provider and the web server.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="workflow-steps"><a class="anchor" href="#workflow-steps"></a><a class="link" href="#workflow-steps">Workflow Steps</a></h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The user requests to login.</p>
+</li>
+<li>
+<p>The web application sends the user to an identity provider that both trusts.</p>
+</li>
+<li>
+<p>The user performs the authentication by entering the username/password and grants the web application the permissions (scopes) requested.</p>
+</li>
+<li>
+<p>The browser gets back an auth code.</p>
+</li>
+<li>
+<p>The browser sends the auth code to the web application server.</p>
+</li>
+<li>
+<p>The web application server sends the auth code, its client id and its client secret to the identity provider.</p>
+</li>
+<li>
+<p>The identity provider validates the 3 inputs and if they are valid, it sends back the id token and an access token for the requested resource to the web application server.</p>
+</li>
+<li>
+<p>The web application server then uses this access token to gain access to the resource on the user&#8217;s behalf.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flowchart"><a class="anchor" href="#flowchart"></a><a class="link" href="#flowchart">Flowchart</a></h3>
+<div class="literalblock">
+<div class="content">
+<pre>sequenceDiagram
+    participant U as User
+    participant M as MvcWebApp
+    participant I as IdentityProvider
+    participant S as ServiceApi
+    U-&gt;&gt;M: Requests for access to the service
+    activate M
+    M-&gt;&gt;M : Checks if user is logged in
+    M-&gt;&gt;I: Request for login screen
+    deactivate M
+    activate I
+    I--&gt;&gt;U: Login Screen
+    deactivate I
+    U-&gt;&gt;I: Submission of email id and password
+    activate I
+    I -&gt;&gt;I: Validate User Details
+    I --&gt;&gt;M: Receives auth_code
+    deactivate I
+    activate M
+    M -&gt;&gt;I: Sends auth_code, client_id and client_secret
+    activate I
+    I -&gt;&gt;I: Validates the inputs
+    I --&gt;&gt;M: Sends access token
+    deactivate I
+    M -&gt;&gt;S: Sends access token
+    activate S
+    S -&gt;&gt;S: Checks the access token and verifies the scope
+    S --&gt;&gt;M: sends response
+    deactivate S
+    M --&gt;&gt;U: User receives access to service</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="benefits"><a class="anchor" href="#benefits"></a><a class="link" href="#benefits">Benefits</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The auth code is one time use-only.</p>
+</li>
+<li>
+<p>The application never sees the user&#8217;s credentials.</p>
+</li>
+<li>
+<p>The user in the browser never sees the access or refresh tokens.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="authorization-code-flow-with-proof-key-for-code-exchange-pkce"><a class="anchor" href="#authorization-code-flow-with-proof-key-for-code-exchange-pkce"></a><a class="link" href="#authorization-code-flow-with-proof-key-for-code-exchange-pkce">Authorization Code Flow with Proof Key for Code Exchange (PKCE)</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Authorization Code Flow with Pkce is an option in case the client cannot keep a secret like an SPA application where there is no backend server component.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="workflow-steps-2"><a class="anchor" href="#workflow-steps-2"></a><a class="link" href="#workflow-steps-2">Workflow Steps</a></h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The user navigates to the app and requests to login.</p>
+</li>
+<li>
+<p>The client app redirects the user to an identity provider that both trust.</p>
+</li>
+<li>
+<p>The client app generates a code_verifier which is a random url safe string of at least 43 characters.</p>
+</li>
+<li>
+<p>Then it creates a code_challenge which is a base64 encoded SHA 256 hash of the code_verifier.</p>
+</li>
+<li>
+<p>When the user makes the login request, the client app sends the code_challenge to the identity provider keeping the code_verifier with itself a secret.</p>
+</li>
+<li>
+<p>Assuming the authentication was successful, the identity provider returns with the auth code to the client.</p>
+</li>
+<li>
+<p>The client app sends the auth code and the code_verifier to the identity provider.</p>
+</li>
+<li>
+<p>The identity provider hashes and encodes the code verifier and compares it to the code challenge sent before.</p>
+</li>
+<li>
+<p>As the code verifier was never sent before and since the code challenge and the code verifier are sent seperately, the identity provider can safely assume that the original authorized application is the one still making the request.</p>
+</li>
+<li>
+<p>The authorization server then sends the tokens to the application.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flowchart-2"><a class="anchor" href="#flowchart-2"></a><a class="link" href="#flowchart-2">Flowchart</a></h3>
+<div class="literalblock">
+<div class="content">
+<pre>sequenceDiagram
+    participant U as User
+    participant C as Client Application
+    participant I as IdentityProvider
+    participant S as ServiceApi
+    U-&gt;&gt;C: Requests for access to the service
+    activate C
+    C-&gt;&gt;C : Generates code_verifier and code_challenge
+    C-&gt;&gt;I: auth_code request and code_challenge sent to /authorize
+    deactivate C
+    activate I
+    I--&gt;&gt;U: Login Screen
+    deactivate I
+    U-&gt;&gt;I: Submission of email id and password
+    activate I
+    I -&gt;&gt;I: Validate User Details
+    I --&gt;&gt;C: Receives auth_code
+    deactivate I
+    activate C
+    C -&gt;&gt;I: Sends auth_code and code_verifier to /oauth/token
+    activate I
+    I -&gt;&gt;I: Validates the code_verifier and the code_challenge
+    I --&gt;&gt;C: Sends the id_token and the access_token
+    deactivate I
+    C -&gt;&gt;S: Sends access token
+    activate S
+    S -&gt;&gt;S: Checks the access token and verifies the scope
+    S --&gt;&gt;C: sends response
+    deactivate S
+    C --&gt;&gt;U: User receives access to service</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="things-to-remember"><a class="anchor" href="#things-to-remember"></a><a class="link" href="#things-to-remember">Things to remember</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>No refresh tokens can be used as it cannot be kept a secret.</p>
+</li>
+<li>
+<p>Protect your redirect_uri. This is where the identity server provider sends the auth code after authentication is complete.</p>
+</li>
+<li>
+<p>Most identity providers ask you to whitelist redirect uri&#8217;s so that it won&#8217;t send the auth code to a random uri.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="client-credentials-flow"><a class="anchor" href="#client-credentials-flow"></a><a class="link" href="#client-credentials-flow">Client Credentials Flow</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Client Credentials flow is useful when you have no user involved. For example, batch programs, windows services.</p>
+</li>
+<li>
+<p>If these programs require access to a service, you can use the client credentials flow to authorize them.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="workflow-steps-3"><a class="anchor" href="#workflow-steps-3"></a><a class="link" href="#workflow-steps-3">Workflow Steps</a></h3>
+<div class="paragraph">
+<p>The client sends its id and secret which is effectively its username and password to the authorization server which generates an access token and returns it to the client.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="implicit-flow"><a class="anchor" href="#implicit-flow"></a><a class="link" href="#implicit-flow">Implicit Flow</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Use this when the client cannot keep a secret like a browser or a mobile app. However, prefer PKCE Implementation.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="workflow-steps-4"><a class="anchor" href="#workflow-steps-4"></a><a class="link" href="#workflow-steps-4">Workflow Steps</a></h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>You navigate to the app and request to login.</p>
+</li>
+<li>
+<p>The client app sends you to an identity provider or an authorization server that you both trust.</p>
+</li>
+<li>
+<p>Once authenticated, the authorization server sends the token back to the client for use.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="things-to-remember-2"><a class="anchor" href="#things-to-remember-2"></a><a class="link" href="#things-to-remember-2">Things to remember</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It is hard to secure because the token is visible in the redirect url, so an attacker might be able to use it.</p>
+</li>
+<li>
+<p>If your authorization server supports CORS then a form post can be used to get the access token.</p>
+</li>
+<li>
+<p>However, if the authorization server supports CORS, then just use the PKCE implementation.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="device-grant-type-flow"><a class="anchor" href="#device-grant-type-flow"></a><a class="link" href="#device-grant-type-flow">Device Grant Type Flow</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>It was deviced to specifically handle internet connected devices.</p>
+</li>
+<li>
+<p>This isnt for mobile or iot.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="workflow-steps-5"><a class="anchor" href="#workflow-steps-5"></a><a class="link" href="#workflow-steps-5">Workflow Steps</a></h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The user identifies that they want to authenticate.</p>
+</li>
+<li>
+<p>The device calls the authorization server and identifies itself with a device id.</p>
+</li>
+<li>
+<p>The auth server generates a device code, an end user code and a verification URI for the end user.</p>
+</li>
+<li>
+<p>The device presents the end user with the verification URI for them to visit.</p>
+</li>
+<li>
+<p>The user visits the URI and authenticates itself according to the requirements.</p>
+</li>
+<li>
+<p>After authentication, the end user presents their end user code to the auth server.</p>
+</li>
+<li>
+<p>Now their session is logically connected to the device which originated the request.</p>
+</li>
+<li>
+<p>The device in the back end is constantly polling the auth server to determine if the user has completed the authentication.</p>
+</li>
+<li>
+<p>Once the user is authenticated and authorized the client device, this polling retrieves the access token.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="things-to-remember-3"><a class="anchor" href="#things-to-remember-3"></a><a class="link" href="#things-to-remember-3">Things to remember</a></h3>
+<div class="paragraph">
+<p>Requirements for Grant Type:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The device is already connected to the internet.</p>
+</li>
+<li>
+<p>The device can make HTTPS requests.</p>
+</li>
+<li>
+<p>The device can communicate a URI to the end user.</p>
+</li>
+<li>
+<p>The user has to have a device available to use the URI.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="jwt-tokens"><a class="anchor" href="#jwt-tokens"></a><a class="link" href="#jwt-tokens">JWT Tokens</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>JWT or JSON Web Tokens.</p>
+</li>
+<li>
+<p>It is encoded not encrypted JSON data.</p>
+</li>
+<li>
+<p>It includes fields like the iss(issuer), (iat)issued at, sub(subject), aud(audience), and exp(expiration).</p>
+</li>
+<li>
+<p>Issuer is the issuer auth server.</p>
+</li>
+<li>
+<p>iat is the issued at time.</p>
+</li>
+<li>
+<p>sub indicates who the token is about.</p>
+</li>
+<li>
+<p>aud indicates who should use it.</p>
+</li>
+<li>
+<p>exp indicates the maximum time you can use or trust this token.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="id-tokens"><a class="anchor" href="#id-tokens"></a><a class="link" href="#id-tokens">Id Tokens</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The id token comes from oidc and is always a jwt token.</p>
+</li>
+<li>
+<p>Id tokens are highly structured and defined.</p>
+</li>
+<li>
+<p>It depends on which scopes the application requests.</p>
+</li>
+<li>
+<p>There is the profile scope, the email scope, the address scope and the phone scope.</p>
+</li>
+<li>
+<p>The names and structure of the scopes are highly defined and structured.</p>
+</li>
+<li>
+<p>So it is consistent across vendor implementations.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="opaque-tokens"><a class="anchor" href="#opaque-tokens"></a><a class="link" href="#opaque-tokens">Opaque Tokens</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Opaque tokens mostly represent a database id.</p>
+</li>
+<li>
+<p>It is mostly used by the authorization server which references that id to get more details about the token.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="refresh-tokens"><a class="anchor" href="#refresh-tokens"></a><a class="link" href="#refresh-tokens">Refresh Tokens</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A refresh token gives you a new token, once the original expires.</p>
+</li>
+<li>
+<p>You take the refresh token back to the authorization server and request a new access token.</p>
+</li>
+<li>
+<p>The authorization server can grant or deny that based on your permissions.</p>
+</li>
+<li>
+<p>Refresh tokens are Opaque Tokens.</p>
+</li>
+<li>
+<p>It means they are not JWT that we can inspect or verify.</p>
+</li>
+<li>
+<p>It can be used only at the token endpoint of the authorization server.</p>
+</li>
+<li>
+<p>The authorization server can take the refresh token, make sure it is active and publish a new access and refresh token.</p>
+</li>
+<li>
+<p>It needs to be protected as an attacker can then use the refresh token to keep getting new access tokens.</p>
+</li>
+<li>
+<p>It is maybe why a revocation api is required.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="scopes"><a class="anchor" href="#scopes"></a><a class="link" href="#scopes">Scopes</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A scope is a permission the client can request.</p>
+</li>
+<li>
+<p>Its like when you check in a hotel you get permission(scope) to use your room, gym or pool.</p>
+</li>
+<li>
+<p>When you are granted a set of scopes(permissions) you receive an access token.</p>
+</li>
+<li>
+<p>It is like a hotel key card. You get access to your room, gym or pool with it for a set period.</p>
+</li>
+<li>
+<p>Scope names can be any simple string.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="validating-jwt-tokens"><a class="anchor" href="#validating-jwt-tokens"></a><a class="link" href="#validating-jwt-tokens">Validating JWT tokens</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>JWT tokens generally contain the full authorization and profile data that downstream systems can use without consulting the authorization server.</p>
+</li>
+<li>
+<p>Validating JWTs is important as that is how we establish trust.</p>
+</li>
+<li>
+<p>Only access and id tokens are validated.</p>
+</li>
+<li>
+<p>First you have to retrieve the keys document which represent the public key with which the token is signed with.</p>
+</li>
+<li>
+<p>Generally these keys are available by a url from the authorization server.</p>
+</li>
+<li>
+<p>A JWT token consists of the header, the payload and the signature.</p>
+</li>
+<li>
+<p>They are seperated by a dot or period.</p>
+</li>
+<li>
+<p>The base64 decoded header is a JSON document.</p>
+</li>
+<li>
+<p>What we need here is the value of the key 'kid' short for 'the key id'.</p>
+</li>
+<li>
+<p>Use the key to sign the payload and compare the signature with the signature in the token.</p>
+</li>
+<li>
+<p>If they don&#8217;t match then the token has been tampered with or is not for you.</p>
+</li>
+<li>
+<p>The decoded body of the token should be validated.</p>
+</li>
+<li>
+<p>The iss should match the authorization server.</p>
+</li>
+<li>
+<p>The aud should match the audience claim set in the authorization server. This confirms who the token is destined for.</p>
+</li>
+<li>
+<p>The cid or the client id should match the client id that requested the token.</p>
+</li>
+<li>
+<p>The exp should be in the future.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oauth2-endpoints"><a class="anchor" href="#oauth2-endpoints"></a><a class="link" href="#oauth2-endpoints">oAuth2 Endpoints</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="mandatory-endpoints"><a class="anchor" href="#mandatory-endpoints"></a><a class="link" href="#mandatory-endpoints">Mandatory Endpoints</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>/authorize</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>It is used to interact with the user to confirm their identity.</p>
+</li>
+<li>
+<p>It is used for any user facing grant types such as the Authorization Code Flow or Implicit Flow.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>/token</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>It is used once the user is confirmed or if there is no user at all.</p>
+</li>
+<li>
+<p>It is used to retrieve the token.</p>
+</li>
+<li>
+<p>The Client Credential Flow and Resource owner password will use this directly.</p>
+</li>
+<li>
+<p>Authorization Code Flow will use this after /authorize</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="possible-endpoints"><a class="anchor" href="#possible-endpoints"></a><a class="link" href="#possible-endpoints">Possible Endpoints</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>/introspect</code> - Allows you to analyse and decode a token.</p>
+</li>
+<li>
+<p><code>/revoke</code> - Allows to invalidate an access token or a refresh token.</p>
+</li>
+<li>
+<p><code>/userinfo</code> - from the oidc spec. It publishes user profile data.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="things-to-remember-4"><a class="anchor" href="#things-to-remember-4"></a><a class="link" href="#things-to-remember-4">Things to remember</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>With the exception of <code>/userinfo</code>, the others can be called anything they want.</p>
+</li>
+<li>
+<p>So when you connect to an oAuth provider you need to figure out how it structures urls. It can be difficult and messy.</p>
+</li>
+<li>
+<p>Luckily, to mitigate that struggle there is a well known endpoint. <code>/.wellknown/oauth-authorization-server</code>.</p>
+</li>
+<li>
+<p>Also known as the outh authorization server metadata document or more simply the oAuth discovery document.</p>
+</li>
+<li>
+<p>This document lists all the url patterns for all the offered endpoints.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="samples-repository"><a class="anchor" href="#samples-repository"></a><a class="link" href="#samples-repository">Samples Repository</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/DuendeSoftware/Samples/tree/main/IdentityServer/v6" target="_blank" rel="noopener">IdentityServer Samples</a></p>
+</li>
+<li>
+<p><a href="https://github.com/DuendeSoftware/BFF" target="_blank" rel="noopener">IdentityServer Samples for Spa and BlazorWasm</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

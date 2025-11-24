@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/04/17/microservices-developer-documentation/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Developer Reference Document for eShopOnContainers | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Developer Reference Document for eShopOnContainers" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="This post is a reference document for developers getting started with eShopOnContainers. This post is part of the microservices architecture series." />
+<meta property="og:description" content="This post is a reference document for developers getting started with eShopOnContainers. This post is part of the microservices architecture series." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-04-17T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Developer Reference Document for eShopOnContainers" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-04-17T00:00:00+00:00","datePublished":"2023-04-17T00:00:00+00:00","description":"This post is a reference document for developers getting started with eShopOnContainers. This post is part of the microservices architecture series.","headline":"Developer Reference Document for eShopOnContainers","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/04/17/microservices-developer-documentation/"},"url":"/2023/04/17/microservices-developer-documentation/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/04/17/microservices-developer-documentation/">Developer Reference Document for eShopOnContainers</a></h1><time datetime="2023-04-17T00:00:00+00:00">April 17, 2023</time>
+    <div>
+      
+      <a href="/topics/#microservices" class="topic" target="_blank">microservices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#authentication">Authentication</a></li>
+<li><a href="#authorization">Authorization</a></li>
+<li><a href="#swagger">Swagger</a></li>
+<li><a href="#cors">Cors</a></li>
+<li><a href="#httpclient">HttpClient</a></li>
+<li><a href="#controllers">Controllers</a></li>
+<li><a href="#grpc">Grpc</a></li>
+<li><a href="#logging">Logging</a></li>
+<li><a href="#exception-handling">Exception Handling</a></li>
+<li><a href="#testing">Testing</a>
+<ul class="sectlevel2">
+<li><a href="#unit-testing">Unit Testing</a></li>
+<li><a href="#functional-testing">Functional Testing</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This post is a reference for developers to understand how the code has been implemented.</p>
+</div>
+<div class="paragraph">
+<p>The idea is that once you walkthrough this document with the developers, the important questions of how the code is setup, how it works and how the developer can go about making changes to the code are understood.</p>
+</div>
+<div class="paragraph">
+<p>The reference code can be downloaded from <a href="https://github.com/tremorscript/eShopOnContainers" target="_blank" rel="noopener">here</a>.</p>
+</div>
+<div class="paragraph">
+<p>This post is part of the <a href="/series/#microservices-architecture-series" target="_blank" rel="noopener">microservices architecture series</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuration"><a class="anchor" href="#configuration"></a><a class="link" href="#configuration">Configuration</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The configuration for all the projects in the solution can be found in <code>appsettings.json</code>, <code>appsettings.Development.json</code>, <code>appsettings.localhost.json</code> and <code>launchSettings.json</code>.</p>
+</div>
+<div class="paragraph">
+<p>When executing with <code>docker-compose</code>, the configuration is read from the <code>docker-compose.override.yaml</code> files and the <code>ENV</code> file.</p>
+</div>
+<div class="paragraph">
+<p>Following is the code from the <code>Startup</code> class of one of the Bff projects where <code>appsettings.localhost.json</code> is explicitly added to the configuration.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-p">.</span><span class="tok-n">ConfigureAppConfiguration</span><span class="tok-p">(</span><span class="tok-n">cb</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">sources</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">cb</span><span class="tok-p">.</span><span class="tok-n">Sources</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-n">sources</span><span class="tok-p">.</span><span class="tok-n">Insert</span><span class="tok-p">(</span><span class="tok-m">3</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Microsoft</span><span class="tok-p">.</span><span class="tok-n">Extensions</span><span class="tok-p">.</span><span class="tok-n">Configuration</span><span class="tok-p">.</span><span class="tok-n">Json</span><span class="tok-p">.</span><span class="tok-n">JsonConfigurationSource</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">Optional</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">Path</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;appsettings.localhost.json&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">ReloadOnChange</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+<span class="tok-p">})</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The following code adds custom configuration in one of the Bff projects.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomConfiguration</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">IConfiguration</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddOptions</span><span class="tok-p">();</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">Configure</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">configuration</span><span class="tok-p">.</span><span class="tok-n">GetSection</span><span class="tok-p">(</span><span class="tok-s">&quot;urls&quot;</span><span class="tok-p">));</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Add services for using <code>IOptions</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Registers a <code>UrlsConfig</code> object to bind to the urls section of the configuration.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The following code shows how <code>IOptions</code> can be used to read configuration values.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">basketApi</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">GetRequiredService</span><span class="tok-o">&lt;</span><span class="tok-n">IOptions</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;&gt;</span><span class="tok-p">().</span><span class="tok-n">Value</span><span class="tok-p">.</span><span class="tok-n">GrpcBasket</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">OrderApiClient</span><span class="tok-p">(</span><span class="tok-n">HttpClient</span><span class="tok-w"> </span><span class="tok-n">httpClient</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">OrderApiClient</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">IOptions</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">config</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">_urls</span><span class="tok-p">.</span><span class="tok-n">Orders</span><span class="tok-w"> </span><span class="tok-o">+</span><span class="tok-w"> </span><span class="tok-n">config</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">.</span><span class="tok-n">GrpcBasket</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Ask the service directly for an instance using <code>GetRequiredService</code> and read the configuration values Or</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Use the DI framework to inject it into the class And</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Read the configuration values</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The following code is from one of the API projects:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddConfiguration</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">IConfigurationBuilder</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddOptions</span><span class="tok-p">();</span>
+<span class="tok-w">  </span><span class="tok-n">configuration</span><span class="tok-p">.</span><span class="tok-n">SetBasePath</span><span class="tok-p">(</span><span class="tok-n">Directory</span><span class="tok-p">.</span><span class="tok-n">GetCurrentDirectory</span><span class="tok-p">());</span>
+<span class="tok-w">  </span><span class="tok-n">configuration</span><span class="tok-p">.</span><span class="tok-n">AddJsonFile</span><span class="tok-p">(</span><span class="tok-s">&quot;appsettings.json&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">optional</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">reloadOnChange</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">  </span><span class="tok-n">configuration</span><span class="tok-p">.</span><span class="tok-n">AddEnvironmentVariables</span><span class="tok-p">();</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">  </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Adds appsettings.json</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Reads the environment variables from launchsettings.json</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The configuration object can also be directly accessed using DI:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">HomeController</span><span class="tok-p">(</span><span class="tok-n">IConfiguration</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">_configuration</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When executing with <code>docker-compose</code>, the environment variables and any overlapping configuration values are overwritten by the values from the <code>docker-compose.override.yml</code> files.</p>
+</div>
+<div class="paragraph">
+<p>It is preferable to use the <code>IOptions</code> method for reading configuration values because this way you do not depend on magic string keys to read configuration values.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="authentication"><a class="anchor" href="#authentication"></a><a class="link" href="#authentication">Authentication</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the <code>IdentityServer.API</code> project, the <code>Config.cs</code> class is where all the scopes, resources and configuration of the clients are defined.</p>
+</div>
+<div class="paragraph">
+<p>All the projects have Authentication configured in their <code>ServiceCollectionExtensions.cs</code> file as follows:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomAuthentication</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">IConfiguration</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">JwtSecurityTokenHandler</span><span class="tok-p">.</span><span class="tok-n">DefaultInboundClaimTypeMap</span><span class="tok-p">.</span><span class="tok-n">Remove</span><span class="tok-p">(</span><span class="tok-s">&quot;sub&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">identityUrl</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">.</span><span class="tok-n">GetValue</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;urls:identity&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddAuthentication</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">DefaultAuthenticateScheme</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">JwtBearerDefaults</span><span class="tok-p">.</span><span class="tok-n">AuthenticationScheme</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">DefaultChallengeScheme</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">JwtBearerDefaults</span><span class="tok-p">.</span><span class="tok-n">AuthenticationScheme</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-p">})</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddJwtBearer</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Authority</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">identityUrl</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">RequireHttpsMetadata</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Audience</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;mobileshoppingagg&quot;</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">TokenValidationParameters</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">TokenValidationParameters</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">ValidateAudience</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span>
+<span class="tok-w">        </span><span class="tok-p">};</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The audience value changes for each project.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="authorization"><a class="anchor" href="#authorization"></a><a class="link" href="#authorization">Authorization</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the <code>IdentityServer.API</code> project, the <code>Config.cs</code> class is where all the scopes, resources and configuration of the client is defined.</p>
+</div>
+<div class="paragraph">
+<p>All the projects have Authorization configured in their <code>ServiceCollectionExtensions.cs</code> file as follows:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomAuthorization</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IConfiguration</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddAuthorization</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">AddPolicy</span><span class="tok-p">(</span><span class="tok-s">&quot;ApiScope&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">policy</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">policy</span><span class="tok-p">.</span><span class="tok-n">RequireAuthenticatedUser</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-n">policy</span><span class="tok-p">.</span><span class="tok-n">RequireClaim</span><span class="tok-p">(</span><span class="tok-s">&quot;scope&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;mobileshoppingagg&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">        </span><span class="tok-p">});</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The scope changes based on what is required by the Api.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The web projects and the Bff projects have a handler that adds the authorization code whenever they are communicating with an API.
+The handler is called <code>HttpClientAuthorizationDelegatingHandler</code>:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">HttpClientAuthorizationDelegatingHandler</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">DelegatingHandler</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">IHttpContextAccessor</span><span class="tok-w"> </span><span class="tok-n">_httpContextAccessor</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">_logger</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">HttpClientAuthorizationDelegatingHandler</span><span class="tok-p">(</span><span class="tok-n">IHttpContextAccessor</span><span class="tok-w"> </span><span class="tok-n">httpContextAccessor</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">_httpContextAccessor</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">httpContextAccessor</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">_logger</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-o">&lt;</span><span class="tok-n">HttpResponseMessage</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SendAsync</span><span class="tok-p">(</span><span class="tok-n">HttpRequestMessage</span><span class="tok-w"> </span><span class="tok-n">request</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">CancellationToken</span><span class="tok-w"> </span><span class="tok-n">cancellationToken</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">request</span><span class="tok-p">.</span><span class="tok-n">Version</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">System</span><span class="tok-p">.</span><span class="tok-n">Version</span><span class="tok-p">(</span><span class="tok-m">2</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">request</span><span class="tok-p">.</span><span class="tok-n">Method</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">HttpMethod</span><span class="tok-p">.</span><span class="tok-n">Get</span><span class="tok-p">;</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">authorizationHeader</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">_httpContextAccessor</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">Request</span><span class="tok-p">.</span><span class="tok-n">Headers</span><span class="tok-p">[</span><span class="tok-s">&quot;Authorization&quot;</span><span class="tok-p">];</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">IsNullOrEmpty</span><span class="tok-p">(</span><span class="tok-n">authorizationHeader</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">request</span><span class="tok-p">.</span><span class="tok-n">Headers</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;Authorization&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">List</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">authorizationHeader</span><span class="tok-w"> </span><span class="tok-p">});</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">token</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">GetToken</span><span class="tok-p">();</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">token</span><span class="tok-w"> </span><span class="tok-o">!=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">request</span><span class="tok-p">.</span><span class="tok-n">Headers</span><span class="tok-p">.</span><span class="tok-n">Authorization</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">AuthenticationHeaderValue</span><span class="tok-p">(</span><span class="tok-s">&quot;Bearer&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">token</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-k">base</span><span class="tok-p">.</span><span class="tok-n">SendAsync</span><span class="tok-p">(</span><span class="tok-n">request</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">cancellationToken</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">GetToken</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">const</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">ACCESS_TOKEN</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;access_token&quot;</span><span class="tok-p">;</span>
+
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">_httpContextAccessor</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">GetTokenAsync</span><span class="tok-p">(</span><span class="tok-n">ACCESS_TOKEN</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The <code>SendAsync</code> method is overridden and this gets called everytime a <code>SendAsync</code> request is sent to the Api&#8217;s.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The following code shows how and where it can be configured:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddHttpServices</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c1">//register delegating handlers</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddTransient</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddSingleton</span><span class="tok-o">&lt;</span><span class="tok-n">IHttpContextAccessor</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">HttpContextAccessor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-c1">//register http services</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddHttpClient</span><span class="tok-o">&lt;</span><span class="tok-n">IOrderApiClient</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">OrderApiClient</span><span class="tok-o">&gt;</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AddHttpMessageHandler</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-p">();</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Everytime a call is made to the <code>OrderApi</code>, the authorization code is added to the request by the handler.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="swagger"><a class="anchor" href="#swagger"></a><a class="link" href="#swagger">Swagger</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Swagger allows you to describe the structure of your APIs so that machines can read them.</p>
+</div>
+<div class="paragraph">
+<p>Swagger is accessible using the <code>/swagger</code> endpoint.</p>
+</div>
+<div class="paragraph">
+<p>In case the api requires authentication and authorization, then the swagger url and the UI must be setup in a way that it can authorize itself.</p>
+</div>
+<div class="paragraph">
+<p>This needs to be done so that you can test your api&#8217;s using the Swagger UI otherwise the api&#8217;s will always return NotAuthorized.</p>
+</div>
+<div class="paragraph">
+<p>This <a href="https://lurumad.github.io/swagger-ui-with-pkce-using-swashbuckle-asp-net-core" target="_blank" rel="noopener">blog post</a> gives a good summary of the problem and its solution.</p>
+</div>
+<div class="paragraph">
+<p>Swagger is setup as follows in all the projects:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomSwagger</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IConfiguration</span><span class="tok-w"> </span><span class="tok-n">configuration</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddSwaggerGen</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-c1">//options.DescribeAllEnumsAsStrings();</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">SwaggerDoc</span><span class="tok-p">(</span><span class="tok-s">&quot;v1&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">OpenApiInfo</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">Title</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Shopping Aggregator for Mobile Clients&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">Version</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;v1&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">Description</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Shopping Aggregator for Mobile Clients&quot;</span>
+<span class="tok-w">        </span><span class="tok-p">});</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">AddSecurityDefinition</span><span class="tok-p">(</span><span class="tok-s">&quot;oauth2&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">OpenApiSecurityScheme</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">Type</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">SecuritySchemeType</span><span class="tok-p">.</span><span class="tok-n">OAuth2</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">Flows</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">OpenApiOAuthFlows</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">Implicit</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">OpenApiOAuthFlow</span><span class="tok-p">()</span>
+<span class="tok-w">                </span><span class="tok-p">{</span>
+<span class="tok-w">                    </span><span class="tok-n">AuthorizationUrl</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Uri</span><span class="tok-p">(</span><span class="tok-s">$&quot;{configuration.GetValue&lt;string&gt;(&quot;</span><span class="tok-n">IdentityUrlExternal</span><span class="tok-s">&quot;)}/connect/authorize&quot;</span><span class="tok-p">),</span>
+<span class="tok-w">                    </span><span class="tok-n">TokenUrl</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Uri</span><span class="tok-p">(</span><span class="tok-s">$&quot;{configuration.GetValue&lt;string&gt;(&quot;</span><span class="tok-n">IdentityUrlExternal</span><span class="tok-s">&quot;)}/connect/token&quot;</span><span class="tok-p">),</span>
+
+<span class="tok-w">                    </span><span class="tok-n">Scopes</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Dictionary</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">()</span>
+<span class="tok-w">                    </span><span class="tok-p">{</span>
+<span class="tok-w">                        </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-s">&quot;mobileshoppingagg&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;Shopping Aggregator for Mobile Clients&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">                    </span><span class="tok-p">}</span>
+<span class="tok-w">                </span><span class="tok-p">}</span>
+<span class="tok-w">            </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-p">});</span>
+
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">OperationFilter</span><span class="tok-o">&lt;</span><span class="tok-n">AuthorizeCheckOperationFilter</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">app</span><span class="tok-p">.</span><span class="tok-n">UseSwagger</span><span class="tok-p">().</span><span class="tok-n">UseSwaggerUI</span><span class="tok-p">(</span><span class="tok-n">c</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">c</span><span class="tok-p">.</span><span class="tok-n">SwaggerEndpoint</span><span class="tok-p">(</span><span class="tok-s">$&quot;{ (!string.IsNullOrEmpty(pathBase) ? pathBase : string.Empty) }/swagger/v1/swagger.json&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;Purchase BFF V1&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-n">c</span><span class="tok-p">.</span><span class="tok-n">OAuthClientId</span><span class="tok-p">(</span><span class="tok-s">&quot;webshoppingaggswaggerui&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">    </span><span class="tok-n">c</span><span class="tok-p">.</span><span class="tok-n">OAuthClientSecret</span><span class="tok-p">(</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">Empty</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-n">c</span><span class="tok-p">.</span><span class="tok-n">OAuthRealm</span><span class="tok-p">(</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">Empty</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-n">c</span><span class="tok-p">.</span><span class="tok-n">OAuthAppName</span><span class="tok-p">(</span><span class="tok-s">&quot;web shopping bff Swagger UI&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">});</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The swagger ui client needs to be setup in the <code>Config.cs</code> file of the <code>Identity.Api</code> project.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="cors"><a class="anchor" href="#cors"></a><a class="link" href="#cors">Cors</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Cors is setup for all the projects as follows:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomCors</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddCors</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">AddPolicy</span><span class="tok-p">(</span><span class="tok-s">&quot;CorsPolicy&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">builder</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">builder</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AllowAnyMethod</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AllowAnyHeader</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">SetIsOriginAllowed</span><span class="tok-p">((</span><span class="tok-n">host</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">)</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AllowCredentials</span><span class="tok-p">());</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httpclient"><a class="anchor" href="#httpclient"></a><a class="link" href="#httpclient">HttpClient</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In case you need to call an API or a service using the HttpClient, this is where it needs to be setup in the project:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddHttpServices</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c1">//register delegating handlers</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddTransient</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddSingleton</span><span class="tok-o">&lt;</span><span class="tok-n">IHttpContextAccessor</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">HttpContextAccessor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-c1">//register http services</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddHttpClient</span><span class="tok-o">&lt;</span><span class="tok-n">IOrderApiClient</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">OrderApiClient</span><span class="tok-o">&gt;</span><span class="tok-p">()</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AddHttpMessageHandler</span><span class="tok-o">&lt;</span><span class="tok-n">HttpClientAuthorizationDelegatingHandler</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A typed HttpClient is created for OrderApi. This can be directly injected into any controller or service.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="controllers"><a class="anchor" href="#controllers"></a><a class="link" href="#controllers">Controllers</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For web and bff projects, the controller setup is quite simple:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomControllers</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddControllers</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">AddJsonOptions</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">JsonSerializerOptions</span><span class="tok-p">.</span><span class="tok-n">WriteIndented</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For Api projects, there are two filters that modify the response in case of a business domain exception or a validation exception.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomControllers</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddControllers</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Filters</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">HttpGlobalExceptionFilter</span><span class="tok-p">));</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Filters</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">ValidateModelStateFilter</span><span class="tok-p">));</span>
+
+<span class="tok-w">    </span><span class="tok-p">})</span>
+<span class="tok-w">    </span><span class="tok-c1">// Added for functional tests</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddApplicationPart</span><span class="tok-p">(</span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">BasketController</span><span class="tok-p">).</span><span class="tok-n">Assembly</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">.</span><span class="tok-n">AddJsonOptions</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">JsonSerializerOptions</span><span class="tok-p">.</span><span class="tok-n">WriteIndented</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">);</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="grpc"><a class="anchor" href="#grpc"></a><a class="link" href="#grpc">Grpc</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the case of Api projects, only Grpc services are exposed, there are no clients, so the setup is quite simple.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddCustomGrpc</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddGrpc</span><span class="tok-p">(</span><span class="tok-n">options</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">EnableDetailedErrors</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">});</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the case of the Bff projects, we connect to other Grpc Services so it acts as a client.
+There is also a <code>GrpcExceptionInterceptor</code> that cleans up the response in case of any exception thrown by the service.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-nf">AddGrpcServices</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">IServiceCollection</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddTransient</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddScoped</span><span class="tok-o">&lt;</span><span class="tok-n">IBasketService</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">BasketService</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddGrpcClient</span><span class="tok-o">&lt;</span><span class="tok-n">Basket</span><span class="tok-p">.</span><span class="tok-n">BasketClient</span><span class="tok-o">&gt;</span><span class="tok-p">((</span><span class="tok-n">services</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">basketApi</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">GetRequiredService</span><span class="tok-o">&lt;</span><span class="tok-n">IOptions</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;&gt;</span><span class="tok-p">().</span><span class="tok-n">Value</span><span class="tok-p">.</span><span class="tok-n">GrpcBasket</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Uri</span><span class="tok-p">(</span><span class="tok-n">basketApi</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}).</span><span class="tok-n">AddInterceptor</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddScoped</span><span class="tok-o">&lt;</span><span class="tok-n">ICatalogService</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">CatalogService</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddGrpcClient</span><span class="tok-o">&lt;</span><span class="tok-n">Catalog</span><span class="tok-p">.</span><span class="tok-n">CatalogClient</span><span class="tok-o">&gt;</span><span class="tok-p">((</span><span class="tok-n">services</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">catalogApi</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">GetRequiredService</span><span class="tok-o">&lt;</span><span class="tok-n">IOptions</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;&gt;</span><span class="tok-p">().</span><span class="tok-n">Value</span><span class="tok-p">.</span><span class="tok-n">GrpcCatalog</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Uri</span><span class="tok-p">(</span><span class="tok-n">catalogApi</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}).</span><span class="tok-n">AddInterceptor</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddScoped</span><span class="tok-o">&lt;</span><span class="tok-n">IOrderingService</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">OrderingService</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddGrpcClient</span><span class="tok-o">&lt;</span><span class="tok-n">OrderingGrpc</span><span class="tok-p">.</span><span class="tok-n">OrderingGrpcClient</span><span class="tok-o">&gt;</span><span class="tok-p">((</span><span class="tok-n">services</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">options</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">orderingApi</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">GetRequiredService</span><span class="tok-o">&lt;</span><span class="tok-n">IOptions</span><span class="tok-o">&lt;</span><span class="tok-n">UrlsConfig</span><span class="tok-o">&gt;&gt;</span><span class="tok-p">().</span><span class="tok-n">Value</span><span class="tok-p">.</span><span class="tok-n">GrpcOrdering</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">options</span><span class="tok-p">.</span><span class="tok-n">Address</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Uri</span><span class="tok-p">(</span><span class="tok-n">orderingApi</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}).</span><span class="tok-n">AddInterceptor</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">services</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="logging"><a class="anchor" href="#logging"></a><a class="link" href="#logging">Logging</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Logging is handled using Serilog</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-p">.</span><span class="tok-n">UseSerilog</span><span class="tok-p">((</span><span class="tok-n">builderContext</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">config</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">config</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">MinimumLevel</span><span class="tok-p">.</span><span class="tok-n">Information</span><span class="tok-p">()</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">Enrich</span><span class="tok-p">.</span><span class="tok-n">FromLogContext</span><span class="tok-p">()</span>
+<span class="tok-w">        </span><span class="tok-p">.</span><span class="tok-n">WriteTo</span><span class="tok-p">.</span><span class="tok-n">Console</span><span class="tok-p">();</span>
+<span class="tok-p">})</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="json"><span></span><span class="tok-w">  </span><span class="tok-nt">&quot;Logging&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;IncludeScopes&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">false</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;Debug&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">      </span><span class="tok-nt">&quot;LogLevel&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;Default&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Debug&quot;</span>
+<span class="tok-w">      </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">},</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;Console&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">      </span><span class="tok-nt">&quot;LogLevel&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;Default&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Debug&quot;</span>
+<span class="tok-w">      </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-w">  </span><span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="exception-handling"><a class="anchor" href="#exception-handling"></a><a class="link" href="#exception-handling">Exception Handling</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are 3 global exception handlers configured in the application.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>GrpcExceptionInterceptor</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This is setup when configuring Grpc clients. It cleans up the response in case the service throws an exception.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">GrpcExceptionInterceptor</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">Interceptor</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">_logger</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">GrpcExceptionInterceptor</span><span class="tok-p">(</span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">GrpcExceptionInterceptor</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">_logger</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-n">AsyncUnaryCall</span><span class="tok-o">&lt;</span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">AsyncUnaryCall</span><span class="tok-o">&lt;</span><span class="tok-n">TRequest</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-p">(</span>
+<span class="tok-w">        </span><span class="tok-n">TRequest</span><span class="tok-w"> </span><span class="tok-n">request</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">ClientInterceptorContext</span><span class="tok-o">&lt;</span><span class="tok-n">TRequest</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">AsyncUnaryCallContinuation</span><span class="tok-o">&lt;</span><span class="tok-n">TRequest</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">continuation</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">call</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">continuation</span><span class="tok-p">(</span><span class="tok-n">request</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">);</span>
+
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">AsyncUnaryCall</span><span class="tok-o">&lt;</span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">HandleResponse</span><span class="tok-p">(</span><span class="tok-n">call</span><span class="tok-p">.</span><span class="tok-n">ResponseAsync</span><span class="tok-p">),</span><span class="tok-w"> </span><span class="tok-n">call</span><span class="tok-p">.</span><span class="tok-n">ResponseHeadersAsync</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">call</span><span class="tok-p">.</span><span class="tok-n">GetStatus</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">call</span><span class="tok-p">.</span><span class="tok-n">GetTrailers</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">call</span><span class="tok-p">.</span><span class="tok-n">Dispose</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-o">&lt;</span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">HandleResponse</span><span class="tok-o">&lt;</span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">Task</span><span class="tok-o">&lt;</span><span class="tok-n">TResponse</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">t</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">try</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">response</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">t</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">response</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-k">catch</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">RpcException</span><span class="tok-w"> </span><span class="tok-n">e</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">_logger</span><span class="tok-p">.</span><span class="tok-n">LogError</span><span class="tok-p">(</span><span class="tok-s">&quot;Error calling via grpc: {Status} - {Message}&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">e</span><span class="tok-p">.</span><span class="tok-n">Status</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">e</span><span class="tok-p">.</span><span class="tok-n">Message</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>HttpGlobalExceptionFilter</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This is setup when configuring the controllers for the web and api projects. It cleans up the response when there is an exception.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">HttpGlobalExceptionFilter</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">IExceptionFilter</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">IWebHostEnvironment</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpGlobalExceptionFilter</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">HttpGlobalExceptionFilter</span><span class="tok-p">(</span><span class="tok-n">IWebHostEnvironment</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpGlobalExceptionFilter</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">env</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">logger</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">OnException</span><span class="tok-p">(</span><span class="tok-n">ExceptionContext</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">logger</span><span class="tok-p">.</span><span class="tok-n">LogError</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">EventId</span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">HResult</span><span class="tok-p">),</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">Message</span><span class="tok-p">);</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">GetType</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">CatalogDomainException</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">problemDetails</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ValidationProblemDetails</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">Instance</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Request</span><span class="tok-p">.</span><span class="tok-n">Path</span><span class="tok-p">,</span>
+<span class="tok-w">                </span><span class="tok-n">Status</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">StatusCodes</span><span class="tok-p">.</span><span class="tok-n">Status400BadRequest</span><span class="tok-p">,</span>
+<span class="tok-w">                </span><span class="tok-n">Detail</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Please refer to the errors property for additional details.&quot;</span>
+<span class="tok-w">            </span><span class="tok-p">};</span>
+
+<span class="tok-w">            </span><span class="tok-n">problemDetails</span><span class="tok-p">.</span><span class="tok-n">Errors</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;DomainValidations&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">Message</span><span class="tok-p">.</span><span class="tok-n">ToString</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-p">});</span>
+
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">BadRequestObjectResult</span><span class="tok-p">(</span><span class="tok-n">problemDetails</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Response</span><span class="tok-p">.</span><span class="tok-n">StatusCode</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-p">)</span><span class="tok-n">HttpStatusCode</span><span class="tok-p">.</span><span class="tok-n">BadRequest</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-k">else</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">json</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">JsonErrorResponse</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">Messages</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-s">&quot;An error ocurred.&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">            </span><span class="tok-p">};</span>
+
+<span class="tok-w">            </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">env</span><span class="tok-p">.</span><span class="tok-n">IsDevelopment</span><span class="tok-p">())</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">json</span><span class="tok-p">.</span><span class="tok-n">DeveloperMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-p">}</span>
+
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">InternalServerErrorObjectResult</span><span class="tok-p">(</span><span class="tok-n">json</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Response</span><span class="tok-p">.</span><span class="tok-n">StatusCode</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-p">)</span><span class="tok-n">HttpStatusCode</span><span class="tok-p">.</span><span class="tok-n">InternalServerError</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">ExceptionHandled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">JsonErrorResponse</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-n">Messages</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">object</span><span class="tok-w"> </span><span class="tok-n">DeveloperMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>ValidateModelStateFilter</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This validates the model sent to the controller and gracefully handles any failure if the model is invalid.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">HttpGlobalExceptionFilter</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">IExceptionFilter</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">IWebHostEnvironment</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpGlobalExceptionFilter</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">HttpGlobalExceptionFilter</span><span class="tok-p">(</span><span class="tok-n">IWebHostEnvironment</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">HttpGlobalExceptionFilter</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">env</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">env</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">logger</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">logger</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">OnException</span><span class="tok-p">(</span><span class="tok-n">ExceptionContext</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">logger</span><span class="tok-p">.</span><span class="tok-n">LogError</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">EventId</span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">HResult</span><span class="tok-p">),</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">Message</span><span class="tok-p">);</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">GetType</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">CatalogDomainException</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">problemDetails</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ValidationProblemDetails</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">Instance</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Request</span><span class="tok-p">.</span><span class="tok-n">Path</span><span class="tok-p">,</span>
+<span class="tok-w">                </span><span class="tok-n">Status</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">StatusCodes</span><span class="tok-p">.</span><span class="tok-n">Status400BadRequest</span><span class="tok-p">,</span>
+<span class="tok-w">                </span><span class="tok-n">Detail</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Please refer to the errors property for additional details.&quot;</span>
+<span class="tok-w">            </span><span class="tok-p">};</span>
+
+<span class="tok-w">            </span><span class="tok-n">problemDetails</span><span class="tok-p">.</span><span class="tok-n">Errors</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;DomainValidations&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">.</span><span class="tok-n">Message</span><span class="tok-p">.</span><span class="tok-n">ToString</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-p">});</span>
+
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">BadRequestObjectResult</span><span class="tok-p">(</span><span class="tok-n">problemDetails</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Response</span><span class="tok-p">.</span><span class="tok-n">StatusCode</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-p">)</span><span class="tok-n">HttpStatusCode</span><span class="tok-p">.</span><span class="tok-n">BadRequest</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-k">else</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">json</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">JsonErrorResponse</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">Messages</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-s">&quot;An error ocurred.&quot;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">            </span><span class="tok-p">};</span>
+
+<span class="tok-w">            </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">env</span><span class="tok-p">.</span><span class="tok-n">IsDevelopment</span><span class="tok-p">())</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">json</span><span class="tok-p">.</span><span class="tok-n">DeveloperMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Exception</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-p">}</span>
+
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">InternalServerErrorObjectResult</span><span class="tok-p">(</span><span class="tok-n">json</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Response</span><span class="tok-p">.</span><span class="tok-n">StatusCode</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-p">)</span><span class="tok-n">HttpStatusCode</span><span class="tok-p">.</span><span class="tok-n">InternalServerError</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">ExceptionHandled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">JsonErrorResponse</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-n">Messages</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">object</span><span class="tok-w"> </span><span class="tok-n">DeveloperMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="testing"><a class="anchor" href="#testing"></a><a class="link" href="#testing">Testing</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="unit-testing"><a class="anchor" href="#unit-testing"></a><a class="link" href="#unit-testing">Unit Testing</a></h3>
+<div class="paragraph">
+<p>Unit testing projects are straightforward. <code>xUnit</code> and <code>Moq</code> are the frameworks used for testing and creating mocks.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="functional-testing"><a class="anchor" href="#functional-testing"></a><a class="link" href="#functional-testing">Functional Testing</a></h3>
+<div class="paragraph">
+<p>To perform functional testing of the api&#8217;s,</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a base class sets up the TestServer.</p>
+</li>
+<li>
+<p>an authorization middleware simulates an authorized request.</p>
+</li>
+<li>
+<p>an HttpClient extension to simulates idempotent requests.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>xUnit</code> and <code>Moq</code> are the frameworks used for testing and creating mocks.</p>
+</div>
+<div class="paragraph">
+<p><code>Microsoft.AspNetCore.TestHost</code> is the package that contains the TestServer that is used.</p>
+</div>
+<div class="listingblock">
+<div class="title">AutoAuthorizeMiddleware.cs</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">AutoAuthorizeMiddleware</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">const</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">IDENTITY_ID</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;9e3163b9-1ae6-4652-9dc6-7898ab7b7a00&quot;</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">RequestDelegate</span><span class="tok-w"> </span><span class="tok-n">_next</span><span class="tok-p">;</span>
+
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">AutoAuthorizeMiddleware</span><span class="tok-p">(</span><span class="tok-n">RequestDelegate</span><span class="tok-w"> </span><span class="tok-n">rd</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">_next</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rd</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">Invoke</span><span class="tok-p">(</span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-n">httpContext</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">identity</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ClaimsIdentity</span><span class="tok-p">(</span><span class="tok-s">&quot;cookies&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-w">        </span><span class="tok-n">identity</span><span class="tok-p">.</span><span class="tok-n">AddClaim</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;sub&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IDENTITY_ID</span><span class="tok-p">));</span>
+<span class="tok-w">        </span><span class="tok-n">identity</span><span class="tok-p">.</span><span class="tok-n">AddClaim</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;unique_name&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IDENTITY_ID</span><span class="tok-p">));</span>
+<span class="tok-w">        </span><span class="tok-n">identity</span><span class="tok-p">.</span><span class="tok-n">AddClaim</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-n">ClaimTypes</span><span class="tok-p">.</span><span class="tok-n">Name</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">IDENTITY_ID</span><span class="tok-p">));</span>
+
+<span class="tok-w">        </span><span class="tok-n">httpContext</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">.</span><span class="tok-n">AddIdentity</span><span class="tok-p">(</span><span class="tok-n">identity</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">_next</span><span class="tok-p">.</span><span class="tok-n">Invoke</span><span class="tok-p">(</span><span class="tok-n">httpContext</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">HttpClientExtensions.cs</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">HttpClientExtensions</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">HttpClient</span><span class="tok-w"> </span><span class="tok-nf">CreateIdempotentClient</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">TestServer</span><span class="tok-w"> </span><span class="tok-n">server</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">client</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">server</span><span class="tok-p">.</span><span class="tok-n">CreateClient</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-n">client</span><span class="tok-p">.</span><span class="tok-n">DefaultRequestHeaders</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;x-requestid&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Guid</span><span class="tok-p">.</span><span class="tok-n">NewGuid</span><span class="tok-p">().</span><span class="tok-n">ToString</span><span class="tok-p">());</span>
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">client</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">BasketScenarioBase.cs</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">BasketScenariosBase</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">const</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">ApiUrlBase</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;api/v1/basket&quot;</span><span class="tok-p">;</span>
+
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">TestServer</span><span class="tok-w"> </span><span class="tok-nf">CreateServer</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">path</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Assembly</span><span class="tok-p">.</span><span class="tok-n">GetAssembly</span><span class="tok-p">(</span><span class="tok-k">typeof</span><span class="tok-p">(</span><span class="tok-n">BasketScenariosBase</span><span class="tok-p">))</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">Location</span><span class="tok-p">;</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">hostBuilder</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">WebHostBuilder</span><span class="tok-p">()</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">UseContentRoot</span><span class="tok-p">(</span><span class="tok-n">Path</span><span class="tok-p">.</span><span class="tok-n">GetDirectoryName</span><span class="tok-p">(</span><span class="tok-n">path</span><span class="tok-p">))</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">ConfigureAppConfiguration</span><span class="tok-p">(</span><span class="tok-n">cb</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span>
+<span class="tok-w">            </span><span class="tok-p">{</span>
+<span class="tok-w">                </span><span class="tok-n">cb</span><span class="tok-p">.</span><span class="tok-n">AddJsonFile</span><span class="tok-p">(</span><span class="tok-s">&quot;Services/Basket/appsettings.json&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">optional</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">)</span>
+<span class="tok-w">                </span><span class="tok-p">.</span><span class="tok-n">AddEnvironmentVariables</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-p">});</span>
+
+<span class="tok-w">        </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">TestServer</span><span class="tok-p">(</span><span class="tok-n">hostBuilder</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">Get</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-nf">GetBasket</span><span class="tok-p">(</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">id</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-s">$&quot;{ApiUrlBase}/{id}&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-nf">GetBasketByCustomer</span><span class="tok-p">(</span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">customerId</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-s">$&quot;{ApiUrlBase}/{customerId}&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">Post</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">CreateBasket</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">$&quot;{ApiUrlBase}/&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">CheckoutOrder</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">$&quot;{ApiUrlBase}/checkout&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

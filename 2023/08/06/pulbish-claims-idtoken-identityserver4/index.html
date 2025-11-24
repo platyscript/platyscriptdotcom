@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/08/06/pulbish-claims-idtoken-identityserver4/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Publish Claims in the IdToken in IdentityServer4 | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Publish Claims in the IdToken in IdentityServer4" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="By default, claims are published in the access token. However, there may be some claims that you may wish to publish in the Id Token." />
+<meta property="og:description" content="By default, claims are published in the access token. However, there may be some claims that you may wish to publish in the Id Token." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-06T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Publish Claims in the IdToken in IdentityServer4" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-08-06T00:00:00+00:00","datePublished":"2023-08-06T00:00:00+00:00","description":"By default, claims are published in the access token. However, there may be some claims that you may wish to publish in the Id Token.","headline":"Publish Claims in the IdToken in IdentityServer4","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/08/06/pulbish-claims-idtoken-identityserver4/"},"url":"/2023/08/06/pulbish-claims-idtoken-identityserver4/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/08/06/pulbish-claims-idtoken-identityserver4/">Publish Claims in the IdToken in IdentityServer4</a></h1><time datetime="2023-08-06T00:00:00+00:00">August 06, 2023</time>
+    <div>
+      
+      <a href="/topics/#general" class="topic" target="_blank">general</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+      <a href="/topics/#oauth2" class="topic" target="_blank">oauth2 </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>By default, claims are published in the access token. However, there may be some claims that you may wish to publish in the Id Token.</p>
+</div>
+<div class="paragraph">
+<p>1 - Create an IProfileService</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">IdentityProfileService</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">IProfileService</span>
+<span class="tok-p">{</span>
+
+<span class="tok-w">  </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">IUserClaimsPrincipalFactory</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">_claimsFactory</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">readonly</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">_userManager</span><span class="tok-p">;</span>
+
+<span class="tok-w">  </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-nf">IdentityProfileService</span><span class="tok-p">(</span><span class="tok-n">IUserClaimsPrincipalFactory</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">claimsFactory</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">userManager</span><span class="tok-p">)</span>
+<span class="tok-w">  </span><span class="tok-p">{</span>
+<span class="tok-w">      </span><span class="tok-n">_claimsFactory</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">claimsFactory</span><span class="tok-p">;</span>
+<span class="tok-w">      </span><span class="tok-n">_userManager</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">userManager</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">	</span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">GetProfileDataAsync</span><span class="tok-p">(</span><span class="tok-n">ProfileDataRequestContext</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">)</span>
+<span class="tok-w">	</span><span class="tok-p">{</span>
+<span class="tok-w">	    </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">AddRequestedClaims</span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Subject</span><span class="tok-p">.</span><span class="tok-n">Claims</span><span class="tok-p">);</span>
+
+<span class="tok-w">	    </span><span class="tok-c1">// Add claims to access token</span>
+<span class="tok-w">	    </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Caller</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-s">&quot;ClaimsProviderAccessToken&quot;</span><span class="tok-p">)</span>
+<span class="tok-w">	    </span><span class="tok-p">{</span>
+<span class="tok-w">	        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IssuedClaims</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">));</span>
+<span class="tok-w">	    </span><span class="tok-p">}</span>
+
+<span class="tok-w">	    </span><span class="tok-c1">// Add identity token claims</span>
+<span class="tok-w">	    </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Caller</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-s">&quot;ClaimsProviderIdentityToken&quot;</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">	    </span><span class="tok-p">{</span>
+<span class="tok-w">	        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IssuedClaims</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">));</span>
+
+<span class="tok-w">	        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IssuedClaims</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;custom2&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;custom2&quot;</span><span class="tok-p">));</span>
+<span class="tok-w">	    </span><span class="tok-p">}</span>
+
+<span class="tok-w">	    </span><span class="tok-c1">// Add userinfo endpoint claims</span>
+<span class="tok-w">	    </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Caller</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-s">&quot;UserInfoEndpoint&quot;</span><span class="tok-p">)</span>
+<span class="tok-w">	    </span><span class="tok-p">{</span>
+<span class="tok-w">	        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IssuedClaims</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;custom1&quot;</span><span class="tok-p">));</span>
+
+<span class="tok-w">	        </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IssuedClaims</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Claim</span><span class="tok-p">(</span><span class="tok-s">&quot;custom2&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s">&quot;custom2&quot;</span><span class="tok-p">));</span>
+<span class="tok-w">	    </span><span class="tok-p">}</span>
+
+<span class="tok-w">	    </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-p">.</span><span class="tok-n">CompletedTask</span><span class="tok-p">;</span>
+<span class="tok-w">	</span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">IsActiveAsync</span><span class="tok-p">(</span><span class="tok-n">IsActiveContext</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">)</span>
+<span class="tok-w">  </span><span class="tok-p">{</span>
+<span class="tok-w">      </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">sub</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">Subject</span><span class="tok-p">.</span><span class="tok-n">GetSubjectId</span><span class="tok-p">();</span>
+<span class="tok-w">      </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">_userManager</span><span class="tok-p">.</span><span class="tok-n">FindByIdAsync</span><span class="tok-p">(</span><span class="tok-n">sub</span><span class="tok-p">);</span>
+<span class="tok-w">      </span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">IsActive</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">!=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The <code>GetProfileDataAsync</code> method gets called multiple times for each type of <code>context.caller</code> - "ClaimsProviderAccessToken", "ClaimsProviderIdentityToken", and "UserInfoEndpoint". Here we add a claim when the caller is "ClaimsProviderIdentityToken" and these claims show up in the IdToken.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>2 - In Startup.cs, add the IProfileService to the services collection.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">services</span><span class="tok-p">.</span><span class="tok-n">AddIdentityServer</span><span class="tok-p">()</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddTemporarySigningCredential</span><span class="tok-p">()</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddInMemoryIdentityResources</span><span class="tok-p">(</span><span class="tok-n">Configs</span><span class="tok-p">.</span><span class="tok-n">IdentityServerConfig</span><span class="tok-p">.</span><span class="tok-n">GetIdentityResources</span><span class="tok-p">())</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddInMemoryApiResources</span><span class="tok-p">(</span><span class="tok-n">Configs</span><span class="tok-p">.</span><span class="tok-n">IdentityServerConfig</span><span class="tok-p">.</span><span class="tok-n">GetApiResources</span><span class="tok-p">())</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddInMemoryClients</span><span class="tok-p">(</span><span class="tok-n">Configs</span><span class="tok-p">.</span><span class="tok-n">IdentityServerConfig</span><span class="tok-p">.</span><span class="tok-n">GetClients</span><span class="tok-p">())</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddAspNetIdentity</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-p">()</span>
+<span class="tok-w">       </span><span class="tok-p">.</span><span class="tok-n">AddProfileService</span><span class="tok-o">&lt;</span><span class="tok-n">IdentityProfileService</span><span class="tok-o">&gt;</span><span class="tok-p">()</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Add the <code>IdentityProfileService</code> to the services collection.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>3 The client should have <code>AlwaysIncludeUserClaimsInIdToken = true</code> set</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-w"> </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-n">Client</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">GetClients</span><span class="tok-p">()</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c1">//Create clients list like webui, console applications and...</span>
+<span class="tok-w">  </span><span class="tok-n">List</span><span class="tok-o">&lt;</span><span class="tok-n">Client</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">clients</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">List</span><span class="tok-o">&lt;</span><span class="tok-n">Client</span><span class="tok-o">&gt;</span><span class="tok-p">();</span>
+
+<span class="tok-w">  </span><span class="tok-c1">//Add WebUI client</span>
+<span class="tok-w">  </span><span class="tok-n">Client</span><span class="tok-w"> </span><span class="tok-n">webUi</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Client</span><span class="tok-p">();</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">ClientId</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;U2EQlBHfcbuxUo&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">ClientSecrets</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Secret</span><span class="tok-p">(</span><span class="tok-s">&quot;TbXuRy7SSF5wzH&quot;</span><span class="tok-p">.</span><span class="tok-n">Sha256</span><span class="tok-p">()));</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">ClientName</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;WebUI&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedGrantTypes</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">GrantTypes</span><span class="tok-p">.</span><span class="tok-n">HybridAndClientCredentials</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">RequireConsent</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowOfflineAccess</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AlwaysSendClientClaims</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AlwaysIncludeUserClaimsInIdToken</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedScopes</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-n">IdentityServerConstants</span><span class="tok-p">.</span><span class="tok-n">StandardScopes</span><span class="tok-p">.</span><span class="tok-n">OpenId</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedScopes</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-n">IdentityServerConstants</span><span class="tok-p">.</span><span class="tok-n">StandardScopes</span><span class="tok-p">.</span><span class="tok-n">Profile</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedScopes</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;ApplicationApi&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedScopes</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;DefinitionApi&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">AllowedScopes</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;FFAPI&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">ClientUri</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;http://localhost:5003&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">RedirectUris</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;http://localhost:5003/signin-oidc&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">webUi</span><span class="tok-p">.</span><span class="tok-n">PostLogoutRedirectUris</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-s">&quot;http://localhost:5003/signout-callback-oidc&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-n">clients</span><span class="tok-p">.</span><span class="tok-n">Add</span><span class="tok-p">(</span><span class="tok-n">webUi</span><span class="tok-p">);</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td><code>AlwaysIncludeUserClaimsInIdToken</code> is set to <code>true</code>.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references">References</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://stackoverflow.com/questions/44392817/customizing-asp-net-identity" target="_blank" rel="noopener">Customizing AspNetIdentity</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://stackoverflow.com/questions/60525083/how-to-include-claims-only-in-id-token-but-not-in-access-token-identityserver4" target="_blank" rel="noopener">How to include claims in id token but not in access token in IdentityServer4</a></p>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2025/01/10/notes-on-LazyVim/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Notes on Lazyvim | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Notes on Lazyvim" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Personal notes on lazyvim" />
+<meta property="og:description" content="Personal notes on lazyvim" />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-01-10T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Notes on Lazyvim" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2025-01-10T00:00:00+00:00","datePublished":"2025-01-10T00:00:00+00:00","description":"Personal notes on lazyvim","headline":"Notes on Lazyvim","mainEntityOfPage":{"@type":"WebPage","@id":"/2025/01/10/notes-on-LazyVim/"},"url":"/2025/01/10/notes-on-LazyVim/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2025/01/10/notes-on-LazyVim/">Notes on Lazyvim</a></h1><time datetime="2025-01-10T00:00:00+00:00">January 10, 2025</time>
+    <div>
+      
+      <a href="/topics/#text-editors" class="topic" target="_blank">text-editors</a>
+      
+      
+      <a href="/topics/#lazyvim" class="topic" target="_blank">lazyvim </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#custom-plugin-edits">Custom Plugin Edits:</a></li>
+</ul>
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>To setup lazyvim for development:- <a href="https://lazyvim-ambitious-devs.phillips.codes/">Lazy Vim for Ambitious developers</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="custom-plugin-edits">Custom Plugin Edits:</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="options-lua">options.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-n">vim</span><span class="tok-p">.</span><span class="tok-n">opt</span><span class="tok-p">.</span><span class="tok-n">clipboard</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;unnamedplus&quot;</span>
+<span class="tok-n">vim</span><span class="tok-p">.</span><span class="tok-n">opt</span><span class="tok-p">.</span><span class="tok-n">relativenumber</span> <span class="tok-o">=</span> <span class="tok-kc">false</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="colorscheme-lua">colorscheme.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-c1">-- Configure LazyVim to load gruvbox</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;LazyVim/LazyVim&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+      <span class="tok-n">colorscheme</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;catppuccin-frappe&quot;</span><span class="tok-p">,</span>
+    <span class="tok-p">},</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fzf-lua">fzf.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;ibhagwan/fzf-lua&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-kr">function</span><span class="tok-p">(</span><span class="tok-n">_</span><span class="tok-p">,</span> <span class="tok-n">_</span><span class="tok-p">)</span>
+      <span class="tok-kr">return</span> <span class="tok-p">{</span>
+        <span class="tok-n">defaults</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+          <span class="tok-n">formatter</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;path.filename_first&quot;</span><span class="tok-p">,</span>
+        <span class="tok-p">},</span>
+      <span class="tok-p">}</span>
+    <span class="tok-kr">end</span><span class="tok-p">,</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ionide-lua">ionide.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;ionide/Ionide-vim&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">lazy</span> <span class="tok-o">=</span> <span class="tok-kc">true</span><span class="tok-p">,</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="mini-files-lua">mini-files.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;echasnovski/mini.files&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+      <span class="tok-n">windows</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+        <span class="tok-c1">-- Width of preview window</span>
+        <span class="tok-n">width_preview</span> <span class="tok-o">=</span> <span class="tok-mi">100</span><span class="tok-p">,</span>
+      <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="neogen-lua">neogen.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;danymat/neogen&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+      <span class="tok-n">languages</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+        <span class="tok-n">cs</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+          <span class="tok-n">template</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+            <span class="tok-n">annotation_convention</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;xmldoc&quot;</span><span class="tok-p">,</span> <span class="tok-c1">-- for a full list of annotation_conventions, see supported-languages below,</span>
+          <span class="tok-p">},</span>
+        <span class="tok-p">},</span>
+      <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="nvim-spider-lua">nvim-spider.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-p">{</span>
+    <span class="tok-s2">&quot;chrisgrieser/nvim-spider&quot;</span><span class="tok-p">,</span>
+    <span class="tok-n">lazy</span> <span class="tok-o">=</span> <span class="tok-kc">true</span><span class="tok-p">,</span>
+    <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-p">{},</span>
+    <span class="tok-n">keys</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+      <span class="tok-p">{</span>
+        <span class="tok-s2">&quot;w&quot;</span><span class="tok-p">,</span>
+        <span class="tok-s2">&quot;&lt;cmd&gt;lua require(&#39;spider&#39;).motion(&#39;w&#39;)&lt;CR&gt;&quot;</span><span class="tok-p">,</span>
+        <span class="tok-n">mode</span> <span class="tok-o">=</span> <span class="tok-p">{</span> <span class="tok-s2">&quot;n&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;o&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;x&quot;</span> <span class="tok-p">},</span>
+        <span class="tok-n">desc</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;Move to start of next of word&quot;</span><span class="tok-p">,</span>
+      <span class="tok-p">},</span>
+      <span class="tok-p">{</span>
+        <span class="tok-s2">&quot;e&quot;</span><span class="tok-p">,</span>
+        <span class="tok-s2">&quot;&lt;cmd&gt;lua require(&#39;spider&#39;).motion(&#39;e&#39;)&lt;CR&gt;&quot;</span><span class="tok-p">,</span>
+        <span class="tok-n">mode</span> <span class="tok-o">=</span> <span class="tok-p">{</span> <span class="tok-s2">&quot;n&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;o&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;x&quot;</span> <span class="tok-p">},</span>
+        <span class="tok-n">desc</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;Move to end of word&quot;</span><span class="tok-p">,</span>
+      <span class="tok-p">},</span>
+      <span class="tok-p">{</span>
+        <span class="tok-s2">&quot;b&quot;</span><span class="tok-p">,</span>
+        <span class="tok-s2">&quot;&lt;cmd&gt;lua require(&#39;spider&#39;).motion(&#39;b&#39;)&lt;CR&gt;&quot;</span><span class="tok-p">,</span>
+        <span class="tok-n">mode</span> <span class="tok-o">=</span> <span class="tok-p">{</span> <span class="tok-s2">&quot;n&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;o&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;x&quot;</span> <span class="tok-p">},</span>
+        <span class="tok-n">desc</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;Move to start of previous word&quot;</span><span class="tok-p">,</span>
+      <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rip-substitue-lua">rip-substitue.lua</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
+  <span class="tok-s2">&quot;chrisgrieser/nvim-rip-substitute&quot;</span><span class="tok-p">,</span>
+  <span class="tok-n">keys</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+    <span class="tok-p">{</span>
+      <span class="tok-s2">&quot;g/&quot;</span><span class="tok-p">,</span>
+      <span class="tok-kr">function</span><span class="tok-p">()</span>
+        <span class="tok-nb">require</span><span class="tok-p">(</span><span class="tok-s2">&quot;rip-substitute&quot;</span><span class="tok-p">).</span><span class="tok-n">sub</span><span class="tok-p">()</span>
+      <span class="tok-kr">end</span><span class="tok-p">,</span>
+      <span class="tok-n">mode</span> <span class="tok-o">=</span> <span class="tok-p">{</span> <span class="tok-s2">&quot;n&quot;</span><span class="tok-p">,</span> <span class="tok-s2">&quot;x&quot;</span> <span class="tok-p">},</span>
+      <span class="tok-n">desc</span> <span class="tok-o">=</span> <span class="tok-s2">&quot;Rip Substitute&quot;</span><span class="tok-p">,</span>
+    <span class="tok-p">},</span>
+  <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="csharp-json">csharp.json</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="json"><span></span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-nt">&quot;Boilerplate Class With Namespace&quot;</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;prefix&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;tcsn&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;description&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;A default class with namespace&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;body&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">[</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;namespace $1;&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;${2:public} ${3:static} ${4:class} ${5:class_name} {&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;${6}&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">]</span>
+<span class="tok-w">  </span><span class="tok-p">},</span>
+<span class="tok-nt">&quot;Boilerplate Class&quot;</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;prefix&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;tclass&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;description&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;A default class&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;body&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">[</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;${1:public} ${2:static} ${3:class} ${4:class_name} {&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;${5}&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-s2">&quot;}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">]</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/03/20/microservices-adding-masstransit-and-rabbitmq/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Adding RabbitMq and MassTransit | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Adding RabbitMq and MassTransit" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, we will add rabbitmq to the sample application and use the MassTransit library to make a sample request/response call. This is the fourth post in the microservices architecture series." />
+<meta property="og:description" content="In this post, we will add rabbitmq to the sample application and use the MassTransit library to make a sample request/response call. This is the fourth post in the microservices architecture series." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-20T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Adding RabbitMq and MassTransit" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-03-20T00:00:00+00:00","datePublished":"2023-03-20T00:00:00+00:00","description":"In this post, we will add rabbitmq to the sample application and use the MassTransit library to make a sample request/response call. This is the fourth post in the microservices architecture series.","headline":"Adding RabbitMq and MassTransit","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/03/20/microservices-adding-masstransit-and-rabbitmq/"},"url":"/2023/03/20/microservices-adding-masstransit-and-rabbitmq/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/03/20/microservices-adding-masstransit-and-rabbitmq/">Adding RabbitMq and MassTransit</a></h1><time datetime="2023-03-20T00:00:00+00:00">March 20, 2023</time>
+    <div>
+      
+      <a href="/topics/#microservices" class="topic" target="_blank">microservices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the fourth post in the <a href="/series/#microservices-architecture-series" target="_blank" rel="noopener">microservices architecture series</a>.</p>
+</div>
+<div class="paragraph">
+<p>The goal of this post is to use the MassTransit library to publish a message to RabbitMq and have that message consumed by an Api.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sample-application">Sample Application</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Download the sample app from <a href="https://github.com/tremorscript/MicroservicesArchitectureSamples/tree/main/4_AddingRabbitMq" target="_blank" rel="noopener">here</a> and walkthrough the changes in the next section.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="source-code-changes">Source Code Changes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="sampleapi1">SampleApi1</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>SampleApi1.csproj</strong> - Added <code>MassTransit</code>, <code>MassTransit.RabbitMq</code> and <code>AspNetCore.HealthChecks.RabbitMq</code>.</p>
+</li>
+<li>
+<p><strong>SubmitOrderConsumer.cs</strong> - The class that consumes the message once it is published on the queue.</p>
+</li>
+<li>
+<p><strong>Program.cs</strong> - <code>AddMassTransit</code> is configured. The endpoint <code>order-service</code> is configured and bound to the exchange <code>customer-order</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sampleapi2">SampleApi2</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>SampleApi2.csproj</strong> - Added <code>MassTransit</code>, <code>MassTransit.RabbitMq</code> and <code>AspNetCore.HealthChecks.RabbitMq</code>.</p>
+</li>
+<li>
+<p><strong>Program.cs</strong> - <code>AddMassTransit</code> is configured. A request client is bound to the exchange <code>customer-order</code>.</p>
+</li>
+<li>
+<p><strong>SubmitOrderController.cs</strong> - It has a post method that publishes a <code>SubmitOrder</code> request.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="verification">Verification</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>F5</code> should start debugging the docker compose file.</p>
+</li>
+<li>
+<p>Test the <code>SubmitOrderController</code>.</p>
+</li>
+<li>
+<p>It is better to add a breakpoint to the <code>Post</code> method of <code>SubmitOrderController</code> and the <code>Consume</code> method of <code>SubmitOrderConsumer</code> to see the flow.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

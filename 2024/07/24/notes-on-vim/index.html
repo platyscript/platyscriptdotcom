@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2024/07/24/notes-on-vim/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Notes on Neovim | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Notes on Neovim" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="This post is a collection of things that I learn on the way towards understanding neovim." />
+<meta property="og:description" content="This post is a collection of things that I learn on the way towards understanding neovim." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-07-24T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Notes on Neovim" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2024-07-24T00:00:00+00:00","datePublished":"2024-07-24T00:00:00+00:00","description":"This post is a collection of things that I learn on the way towards understanding neovim.","headline":"Notes on Neovim","mainEntityOfPage":{"@type":"WebPage","@id":"/2024/07/24/notes-on-vim/"},"url":"/2024/07/24/notes-on-vim/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2024/07/24/notes-on-vim/">Notes on Neovim</a></h1><time datetime="2024-07-24T00:00:00+00:00">July 24, 2024</time>
+    <div>
+      
+      <a href="/topics/#text-editors" class="topic" target="_blank">text-editors</a>
+      
+      
+      <a href="/topics/#neovim" class="topic" target="_blank">neovim </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#windows-environment-setup">Windows Environment Setup</a></li>
+</ul>
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>As I continue using neovim as my daily driver, this post is a collection of things that I learn on the way towards understanding neovim.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="windows-environment-setup">Windows Environment Setup</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="install-neovim">Install Neovim</h3>
+<div class="paragraph">
+<p>Install neovim on windows by following this <a href="https://github.com/neovim/neovim/wiki/Installing-Neovim/921fe8c40c34dd1f3fb35d5b48c484db1b8ae94b#windows" target="_blank" rel="noopener">github link</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="install-lazyvim">Install Lazyvim</h3>
+<div class="paragraph">
+<p>Installing lazyvim on window by following this <a href="https://www.lazyvim.org/installation" target="_blank" rel="noopener">link</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="config-paths">Config Paths</h3>
+<div class="paragraph">
+<p>When you run neovim for the first time, all the plugins and configs are downloaded at <code>%LOCALAPPDATA%\nvim-data</code>.</p>
+</div>
+<div class="paragraph">
+<p>The Lazyvim related configs and keymaps are stored at <code>%LOCALAPPDATA%\nvim-data\lazy\LazyVim\lua\lazyvim\config</code>.</p>
+</div>
+<div class="paragraph">
+<p>Custom changes to plugins, keymaps etc can be made at <code>%LOCALAPPDATA%\nvim\lua\config</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="theme-changes">Theme changes</h3>
+<div class="paragraph">
+<p>Permanently set theme to dark mode - <code>:set background=dark</code>.</p>
+</div>
+<div class="paragraph">
+<p>In the lazy.lua file, change the colorscheme to <code>catppuccin-latte</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="keymap-changes">Keymap changes</h3>
+<div class="paragraph">
+<p>Add one local keymap change to <code>%LOCALAPPDATA%\nvim\lua\config\keymaps.lua</code>.</p>
+</div>
+<div class="paragraph">
+<p>In insert mode typing the keys <code>jk</code> in quick succession escapes out of insert mode.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>local map1 = vim.keymap.set
+map1("i", "jk", "&lt;esc&gt;")</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="change-the-terminal-to-powershell">Change the terminal to powershell</h3>
+<div class="paragraph">
+<p>Add this to the <code>%LOCALAPPDATA%\nvim\lua\config\options.lua</code> file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>-- Check if 'pwsh' is executable and set the shell accordingly
+if vim.fn.executable("pwsh") == 1 then
+  vim.o.shell = "pwsh"
+else
+  vim.o.shell = "powershell"
+end
+
+-- Setting shell command flags
+vim.o.shellcmdflag =
+  "-NoLogo -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues['Out-File:Encoding']='utf8';"
+
+-- Setting shell redirection
+vim.o.shellredir = '2&gt;&amp;1 | %{ "$_" } | Out-File %s; exit $LastExitCode'
+
+-- Setting shell pipe
+vim.o.shellpipe = '2&gt;&amp;1 | %{ "$_" } | Tee-Object %s; exit $LastExitCode'
+
+-- Setting shell quote options
+vim.o.shellquote = ""
+vim.o.shellxquote = ""</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

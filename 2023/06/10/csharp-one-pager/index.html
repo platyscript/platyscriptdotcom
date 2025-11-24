@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/06/10/csharp-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>C# One-Pager | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="C# One-Pager" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the important points of the C&lt;/mark&gt; language." />
+<meta property="og:description" content="A one-pager capturing the important points of the C&lt;/mark&gt; language." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-10T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="C# One-Pager" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-06-10T00:00:00+00:00","datePublished":"2023-06-10T00:00:00+00:00","description":"A one-pager capturing the important points of the C&lt;/mark&gt; language.","headline":"C# One-Pager","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/06/10/csharp-one-pager/"},"url":"/2023/06/10/csharp-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/06/10/csharp-one-pager/">C# One-Pager</a></h1><time datetime="2023-06-10T00:00:00+00:00">June 10, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#memory-management">Memory Management</a></li>
+<li><a href="#nullability">Nullability</a></li>
+<li><a href="#value-types">Value Types</a></li>
+<li><a href="#updates">Updates</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is in a question-answer format.</p>
+</div>
+<div class="paragraph">
+<p>If you use a spaced repetition learning software like <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>, you can enter them into it or import them:- <a href="/downloads/csharp/2023-06-11-csharp.apkg" target="_blank" rel="noopener">Anki package(apkg)</a> and <a href="/downloads/csharp/2023-06-11-csharp.txt" target="_blank" rel="noopener">Anki package(txt)</a></p>
+</div>
+<div class="paragraph">
+<p>This post will constantly be updated. Check the latest updates in the <a href="#updates">Updates</a> section.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="memory-management"><a class="anchor" href="#memory-management"></a><a class="link" href="#memory-management">Memory Management</a></h2>
+<div class="sectionbody">
+<div class="qlist qanda">
+<ol>
+<li>
+<p><em>What are the problems with a Mark and Sweep Garbage Collector?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A mark and sweep GC has to mark all live objects on the heap during each collection cycle.</p>
+</li>
+<li>
+<p>This can lead to long program freezes while the collection is running</p>
+</li>
+<li>
+<p>Also: repeatedly marking the same objects over and over in each cycle is very inefficient.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>How does a Generational Garbage Collector help reduce the problems of a Mark and Sweep Garbage Collector?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Generations help to reduce the number of objects in gen 0.</p>
+</li>
+<li>
+<p>Gen 1 and Gen 2 are collected much less frequently.</p>
+</li>
+<li>
+<p>The GC assumes that any object that reaches gen2 must be a long living object that does not need to be checked very often.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>What are the Implicit assumptions that the garbage collector operates on?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Objects are either short-lived or long-lived.</p>
+</li>
+<li>
+<p>Short-lived objects will be allocated and discarded within a single collection cycle.</p>
+</li>
+<li>
+<p>Objects that survive two collection cycles are long-lived.</p>
+</li>
+<li>
+<p>90% of all small objects are short-lived.</p>
+</li>
+<li>
+<p>All large objects (85K+) are long-lived.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Which objects remain in the Gen0 list after every garbage collection cycle?</em></p>
+<p>Gen0 is completely cleared i.e. empty.</p>
+</li>
+<li>
+<p><em>When optimizing code for GC, what are the two considerations you must look for with regards to object size and lifetime?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Avoid large short-lived objects</p>
+</li>
+<li>
+<p>Avoid small long-lived objects</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>If you have a large short-lived object, what is the one optimization you can try?</em></p>
+<p>If you have a large object like say a db connection and for some reason it is short-lived then one optimization that you can use to convert it to a long-lived object is to to pool it in an object pool and reuse it the next time.</p>
+</li>
+<li>
+<p><em>Should a finalizer process other referenced objects?</em></p>
+<p>A finalizer must only process its own object and never other referenced objects.</p>
+</li>
+<li>
+<p><em>You have some referenced objects in your class, will you process them in a finalizer?</em></p>
+<p>No. A finalizer must only process its own object and never other referenced objects.</p>
+</li>
+<li>
+<p><em>In what order are objects finalized?</em></p>
+<p>You cannot make any assumptions about the order in which your objects will be finalized.</p>
+</li>
+<li>
+<p><em>Why must you never use a referenced object in finalizer?</em></p>
+<p>You should never try to use a referenced object in your finalizer, because it might already be finalized.</p>
+</li>
+<li>
+<p><em>In which generation are finalizers always executed?</em></p>
+<p>Finalizers always execute in gen1. So, the lifetime of your object will span 2 generations i.e 2 collection cycles.</p>
+</li>
+<li>
+<p><em>Are finalizers guaranteed to be called?</em></p>
+<p>Finalizers are not guaranteed to be called.</p>
+</li>
+<li>
+<p><em>What happens to objects that have not been finalized yet when the host process exits?</em></p>
+<p>If the host process exits, anything remaining in the finalization queue after 4 seconds is discarded.</p>
+</li>
+<li>
+<p><em>What are finalizers?</em></p>
+<p>Finalizers are class methods that are called when objects are about to be cleaned up by the garbage collector.</p>
+</li>
+<li>
+<p><em>Why is it bad to have many short-lived objects with finalizers?</em></p>
+<p>Many small short-lived objects with finalizers are bad, because the finalizer extends their lifetime into gen1.</p>
+</li>
+<li>
+<p><em>Is it a good idea to release scarce resources in a finalizer?</em></p>
+<p>No because the time interval between the object creation and the finalizer running could be used.
+The resource could be kept allocated for a long time.
+Finalizer only runs in gen1. Dispose disposes in gen 0.</p>
+</li>
+<li>
+<p><em>Why is it better to use the Dispose method instead of a finalizer to discard scarce resources?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>The time interval between the object creation and the finalizer running could be used.</p>
+</li>
+<li>
+<p>Finalizer only runs in gen1. Dispose disposes in gen 0.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>What does the dispose pattern provide?</em></p>
+<p>The dispose pattern provides a method for explicitly releasing scarce resources.</p>
+</li>
+<li>
+<p><em>Things to keep in mind while optimizing your code</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Avoid boxing and unboxing.</p>
+</li>
+<li>
+<p>Do not concatenate strings</p>
+</li>
+<li>
+<p>Use structs instead of classes.</p>
+</li>
+<li>
+<p>Always pre-size collections.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>What is boxing and unboxing?</em></p>
+<p>Boxing and Unboxing is a process that lets you use value types and reference types interchangeably in your code.</p>
+</li>
+<li>
+<p><em>What does a boxing operation do?</em></p>
+<p>It converts a value type to a reference type.</p>
+</li>
+<li>
+<p><em>Where is the output object of a boxing operation stored - stack or heap?</em></p>
+<p>Each boxing operation creates one new object on the heap.</p>
+</li>
+<li>
+<p><em>Which object is greater in size - a boxed object or its original value type?</em></p>
+<p>A boxed object occupies more memory than the original value type.</p>
+</li>
+<li>
+<p><em>Why is it advisable to always pre-size collections?</em></p>
+<p>Every collection and list in .NET starts out with a certain default capacity, and when it runs out of space it will create a new list of twice the size and copy everything over.</p>
+</li>
+<li>
+<p><em>What are the three standard rules of object disposal?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>After an object has been disposed, it cannot be reactivated.</p>
+</li>
+<li>
+<p>Calling an object&#8217;s Dispose method repeatedly causes no error.</p>
+</li>
+<li>
+<p>A container object automatically disposes its child objects.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Into how many generation does a GC divy its objects?</em></p>
+<p>The GC divides objects into three generations.</p>
+</li>
+<li>
+<p><em>What type of objects does the GC collect more frequently?</em></p>
+<p>Gen0 and Gen1</p>
+</li>
+<li>
+<p><em>What is a root?</em></p>
+<p>A root is something that keeps an object alive.</p>
+</li>
+<li>
+<p><em>When is an object eligible for garbage collection?</em></p>
+<p>When an object is not directly or indirectly referenced by a root, it is eligible for garbage collection.</p>
+</li>
+<li>
+<p><em>What are the three types of roots?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A local variable/parameter in an executing method.</p>
+</li>
+<li>
+<p>A static variable.</p>
+</li>
+<li>
+<p>An object on the queue that stores objects ready for finalization.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>When does a finalizer execute?</em></p>
+<p>Just before an object is released from memory.</p>
+</li>
+<li>
+<p><em>What are the various phases of a garbage collector?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Objects without finalizers are immediately deleted.</p>
+</li>
+<li>
+<p>Objects with pending finalizers are put on a queue.</p>
+</li>
+<li>
+<p>Garbage collection is complete and the program continues executing.</p>
+</li>
+<li>
+<p>A finalizer thread starts running in parallel.</p>
+</li>
+<li>
+<p>The finalizer methods of the objects in the finalizer queue are executed.</p>
+</li>
+<li>
+<p>The objects are then dequeued.</p>
+</li>
+<li>
+<p>The dequeued objects will be deleted in the next collection.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>What sort of GC does the standard CLR use?</em></p>
+<p>It uses a generational mark and compact GC.</p>
+</li>
+<li>
+<p><em>When does the CLR initiate a garbage collection?</em></p>
+<p>When the new keyword is called and a memory threshold has been reached.</p>
+</li>
+<li>
+<p><em>Can you manually initiate a Garbage Collection?</em></p>
+<p>Yes by calling System.GC.Collect.</p>
+</li>
+<li>
+<p><em>Can all threads be frozen during a GC?</em></p>
+<p>Yes all threads can be frozen.</p>
+</li>
+<li>
+<p><em>What does the GC do in the marking step?</em></p>
+<p>It marks all objects that can be reached from the root.</p>
+</li>
+<li>
+<p><em>What does the GC do in the compact phase?</em></p>
+<p>The remaining objects are shifted to the start of the heap(compacted).</p>
+</li>
+<li>
+<p><em>What is the purpose of the compaction phase?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>New objects can easily be allocated at the end of the heap.</p>
+</li>
+<li>
+<p>It prevents memory fragmentation.</p>
+</li>
+<li>
+<p>New objects can easily be allocated at the end of the heap.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Why should we keep large objects on the LOH and not in Gen0 or Gen1 or Gen2 collections?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>As these are large objects, compacting them is an expensive operation making Gen0, Gen1 and Gen2 collections slower.</p>
+</li>
+<li>
+<p>Also as they are large objects, they fill up the memory threshold faster making the GC collect more often.</p>
+</li>
+<li>
+<p>For these reasons, it is better to move them to another heap like the LOH.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Why is LOH not subject to compaction?</em></p>
+<p>Because moving large objects during garbage collection would be expensive.</p>
+</li>
+<li>
+<p><em>What are the implications of an LOH not being compacted?</em></p>
+<p>Slower Allocation and Fragmentation</p>
+</li>
+<li>
+<p><em>How can you manually instruct the GC to compact the LOH?</em></p>
+<p><code>GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;</code></p>
+</li>
+<li>
+<p><em>In what generation of the GC is the LOH stored?</em></p>
+<p>The LOH is non generational.</p>
+</li>
+<li>
+<p><em>What are the 2 garbage collection modes provided by the .NET CLR?</em></p>
+<p>Workstation and server are the two garbage collection modes provided by the .NET CLR.</p>
+</li>
+<li>
+<p><em>How can you switch to Server GC mode?</em></p>
+<p><code>&lt;PropertyGroup&gt;&lt;ServerGarbageCollection&gt;true&lt;/ServerGarbageCollection&gt;&lt;/PropertyGroup&gt;</code></p>
+</li>
+<li>
+<p><em>What is the difference between the Server GC and the Workstation GC?</em></p>
+<p>Server GC - allocates a separate heap and a separate GC to each core.</p>
+</li>
+<li>
+<p><em>In what type of systems is a Server GC only available on?</em></p>
+<p>On multicore systems.</p>
+</li>
+<li>
+<p><em>What is the background GC feature offered by the CLR?</em></p>
+<p>The GC must freeze execution threads during a collection. A background gc minimizes these freezes.</p>
+</li>
+<li>
+<p><em>How can you enable Background collection?</em></p>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="xml"><span></span><span class="tok-nt">&lt;PropertyGroup&gt;</span>
+<span class="tok-w">	</span><span class="tok-nt">&lt;ConcurrentGarbageCollection&gt;</span>false<span class="tok-nt">&lt;/ConcurrentGarbageCollection&gt;</span>
+<span class="tok-nt">&lt;/PropertyGroup&gt;</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><em>Can you manually start garbage collections for only a specific generation?</em></p>
+<p>Yes you pass an int value to <code>GC.Collect</code> representing the generation to collect.</p>
+</li>
+<li>
+<p><em>What is the most common reason for memory leaks in a managed language?</em></p>
+<p>Event Handlers.</p>
+</li>
+<li>
+<p><em>What is the other most common reason for memory leaks in a managed language?</em></p>
+<p><code>System.Timers</code></p>
+</li>
+<li>
+<p><em>How can you manually obtain the current memory consumption of a program&#8217;s objects?</em></p>
+<p><code>GC.GetTotalMemory(true)</code>. It returns a 'long'.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="nullability"><a class="anchor" href="#nullability"></a><a class="link" href="#nullability">Nullability</a></h2>
+<div class="sectionbody">
+<div class="qlist qanda">
+<ol>
+<li>
+<p><em>What are the three operators in C# that operate on null references?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Null-Coalescing Operator (??)</p>
+</li>
+<li>
+<p>Null-Coalescing Assignment Operator (??=)</p>
+</li>
+<li>
+<p>Null-Conditional Operator (?.)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Explain how the null-coalescing(??) operator works?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>If the lefthand expression is non-null, then the righthand expression is never evaluated.</p>
+</li>
+<li>
+<p>If the lefthand expression is null, then the righthand expression is evaluated.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>How does the Null-Coalescing Assignment Operator(??=) work?</em></p>
+<p>If the operand to the left is null, the right operand is assigned to the left operand.</p>
+</li>
+<li>
+<p><em>What feature does the Null-Conditional operator(?.) provide?</em></p>
+<p>If the operator on the left is null, the expression evaluates to null instead of throwing a NullReferenceException.</p>
+</li>
+<li>
+<p><em>Does null-conditional operator also work with indexers?</em></p>
+<p>Yes.</p>
+</li>
+<li>
+<p><em>Explain the feature Nullable Reference Types?</em></p>
+<p>Nullable Reference Types make reference types non-nullable.
+By default, Reference types are nullable.</p>
+</li>
+<li>
+<p><em>How can you enable the Nullable Reference Type feature in a C# project?</em></p>
+<p>You can enable this feature by adding <code>&lt;Nullable&gt;enable&lt;Nullable&gt;</code> to the .csproj file.</p>
+</li>
+<li>
+<p><em>What happens when you enable the Nullable Reference Type feature?</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>All reference types are treated as nullable.</p>
+</li>
+<li>
+<p>The compiler generates a warning if a line of code risks throwing a NullReferenceException.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>When would you use a null-forgiving operator(!)?</em></p>
+<p>If you know for sure that an object cannot be null, you can use the null forgiving(!) operator at the end of the object to remove the nullable reference type warning.</p>
+</li>
+<li>
+<p><em>Explain the term - nullable annotation context?</em></p>
+<p>All reference types are treated as non-nullable.</p>
+</li>
+<li>
+<p><em>How do you enable nullable annotation context in a C# file?</em></p>
+<p><code>#nullable enable annotations</code></p>
+</li>
+<li>
+<p><em>What does enabling the nullable warning context do?</em></p>
+<p>Generates a warning when a line of code risks throwing a <code>NullReference​Excep⁠tion</code>.</p>
+</li>
+<li>
+<p><em>How do you enable nullable warning context in a <code>C#`</code> file?</em></p>
+<p><code>#nullable enable warnings</code></p>
+</li>
+<li>
+<p><em>Why would you enable only the Nullable Annotation Context?</em></p>
+<p>It is a good first step towards introducing nullable reference types to a legacy codebase.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="value-types"><a class="anchor" href="#value-types"></a><a class="link" href="#value-types">Value Types</a></h2>
+<div class="sectionbody">
+<div class="qlist qanda">
+<ol>
+<li>
+<p><em>What are structs?</em></p>
+<p>Structs are value types</p>
+</li>
+<li>
+<p><em>Things to remember about structs:-</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Assigning structs copies the value of all internal fields.</p>
+</li>
+<li>
+<p>Structs can implement interfaces but cannot inherit.</p>
+</li>
+<li>
+<p>Structs cannot have instance field intializers.</p>
+</li>
+<li>
+<p>Structs cannot have a parameterless constructor.</p>
+</li>
+<li>
+<p>Structs cannot have finalizers.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><em>Use cases for structs:-</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use structs when the data you are storing represents a single value.</p>
+</li>
+<li>
+<p>Use structs if your data size is very small (24 bytes or less) and you are going to create thousands or millions of instances.</p>
+</li>
+<li>
+<p>Use structs if your data is immutable.</p>
+</li>
+<li>
+<p>Use structs if your data will not have to be boxed frequently</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="updates"><a class="anchor" href="#updates"></a><a class="link" href="#updates">Updates</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>11-Jun-2023 - Added Nullability section, Value Types section and new questions to the Memory Management Section. <a href="/downloads/csharp/2023-06-11-csharp.apkg" target="_blank" rel="noopener">Anki package(apkg)</a> and <a href="/downloads/csharp/2023-06-11-csharp.txt" target="_blank" rel="noopener">Anki package(txt)</a></p>
+</li>
+<li>
+<p>10-Jun-2023 - Added the first post <a href="/downloads/csharp/2023-06-10-csharp.apkg" target="_blank" rel="noopener">Anki package(apkg)</a> and <a href="/downloads/csharp/2023-06-10-csharp.txt" target="_blank" rel="noopener">Anki package(txt)</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

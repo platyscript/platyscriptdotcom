@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2024/07/25/notes-on-csharp/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Notes on C# | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Notes on C#" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="This post is a general collection of things I learn about C#." />
+<meta property="og:description" content="This post is a general collection of things I learn about C#." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-07-25T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Notes on C#" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2024-07-25T00:00:00+00:00","datePublished":"2024-07-25T00:00:00+00:00","description":"This post is a general collection of things I learn about C#.","headline":"Notes on C#","mainEntityOfPage":{"@type":"WebPage","@id":"/2024/07/25/notes-on-csharp/"},"url":"/2024/07/25/notes-on-csharp/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2024/07/25/notes-on-csharp/">Notes on C#</a></h1><time datetime="2024-07-25T00:00:00+00:00">July 25, 2024</time>
+    <div>
+      
+      <a href="/topics/#language-features" class="topic" target="_blank">language-features</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#configureawaitfalse">ConfigureAwait(false)</a></li>
+<li><a href="#configureawaitconfigureawaitoptions">ConfigureAwait(ConfigureAwaitOptions)</a></li>
+<li><a href="#elevating-privileges">Elevating Privileges</a></li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="configureawaitfalse">ConfigureAwait(false)</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-is-the-deal-with-configureawaitfalse">What is the deal with ConfigureAwait(false)?</h3>
+<div class="paragraph">
+<p>It determines the thread on which the code continues to execute after the await statement returns.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-does-it-look-line">What does it look line?</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">MyMethodAsync</span><span class="tok-p">()</span>
+<span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-c1">// Code here runs in the original context.</span>
+<span class="tok-w">  </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-p">.</span><span class="tok-n">Delay</span><span class="tok-p">(</span><span class="tok-m">1000</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-c1">// Code here runs in the original context.</span>
+<span class="tok-w">  </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-p">.</span><span class="tok-n">Delay</span><span class="tok-p">(</span><span class="tok-m">1000</span><span class="tok-p">).</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span>
+<span class="tok-w">    </span><span class="tok-n">continueOnCapturedContext</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-c1">// Code here runs without the original</span>
+<span class="tok-w">  </span><span class="tok-c1">// context (in this case, on the thread pool).</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="when-should-we-use-it">When should we use it?</h3>
+<div class="paragraph">
+<p>The recommendation is to always use it in library code and not in UI/GUI code.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="why-is-it-recommended-to-use-in-library-code">Why is it recommended to use in library code?</h3>
+<div class="paragraph">
+<p>Because it is assumed that the library code will be used in different types of applications and capturing the original thread context is not important.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="why-is-it-recommended-to-not-use-it-in-gui-applications">Why is it recommended to not use it in GUI applications?</h3>
+<div class="paragraph">
+<p>Because capturing the SynchronizationContext is very important in GUI apps.</p>
+</div>
+<div class="paragraph">
+<p>You do not want to do this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">button1_Click</span><span class="tok-p">(</span><span class="tok-kt">object</span><span class="tok-w"> </span><span class="tok-n">sender</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">EventArgs</span><span class="tok-w"> </span><span class="tok-n">e</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-n">button1</span><span class="tok-p">.</span><span class="tok-n">Enabled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">try</span>
+<span class="tok-w">  </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c1">// Can&#39;t use ConfigureAwait here ...</span>
+<span class="tok-w">    </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-p">.</span><span class="tok-n">Delay</span><span class="tok-p">(</span><span class="tok-m">1000</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-w">  </span><span class="tok-k">finally</span>
+<span class="tok-w">  </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c1">// Because we need the context here.</span>
+<span class="tok-w">    </span><span class="tok-n">button1</span><span class="tok-p">.</span><span class="tok-n">Enabled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="any-other-weird-detail">Any other weird detail?</h3>
+<div class="paragraph">
+<p>ConfigureAwait configures the await not the task.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="continue-reading">Continue Reading</h3>
+<div class="paragraph">
+<p><a href="https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html" target="_blank" rel="noopener">https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configureawaitconfigureawaitoptions">ConfigureAwait(ConfigureAwaitOptions)</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="what-is-it">What is it?</h3>
+<div class="paragraph">
+<p>It is a new flag enum.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">namespace</span><span class="tok-w"> </span><span class="tok-nn">System.Threading.Tasks</span><span class="tok-p">;</span>
+<span class="tok-na">[Flags]</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">enum</span><span class="tok-w"> </span><span class="tok-n">ConfigureAwaitOptions</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">None</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-n">x0</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">ContinueOnCapturedContext</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-n">x1</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">SuppressThrowing</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-n">x2</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-n">ForceYielding</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-n">x4</span><span class="tok-p">,</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="explain-using-a-short-example">Explain using a short example:</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-c1">// These all do the same thing</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">;</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">continueOnCapturedContext</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">);</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">ConfigureAwaitOptions</span><span class="tok-p">.</span><span class="tok-n">ContinueOnCapturedContext</span><span class="tok-p">);</span>
+
+
+<span class="tok-c1">// These do the same thing</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">continueOnCapturedContext</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">);</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">ConfigureAwaitOptions</span><span class="tok-p">.</span><span class="tok-n">None</span><span class="tok-p">);</span>
+
+<span class="tok-c1">// Default behavior (no ConfigureAwait): continue on the captured context.</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">;</span>
+
+<span class="tok-c1">// Default flag option (None): do not continue on the captured context.</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">ConfigureAwaitOptions</span><span class="tok-p">.</span><span class="tok-n">None</span><span class="tok-p">);</span>
+
+<span class="tok-c1">// These do the same thing</span>
+<span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-n">ConfigureAwaitOptions</span><span class="tok-p">.</span><span class="tok-n">SuppressThrowing</span><span class="tok-p">);</span>
+<span class="tok-k">try</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">task</span><span class="tok-p">.</span><span class="tok-n">ConfigureAwait</span><span class="tok-p">(</span><span class="tok-k">false</span><span class="tok-p">);</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-k">catch</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="what-is-forceyielding">What is ForceYielding?</h3>
+<div class="paragraph">
+<p>The normal behavior for await is to check if the awaitable is complete, and if it is, then continue executing synchronously; ForceYielding prevents that synchronous behavior, forcing the await to behave asynchronously.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="continue-reading-2">Continue Reading</h3>
+<div class="paragraph">
+<p><a href="https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html" class="bare">https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="elevating-privileges">Elevating Privileges</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">isElevated</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">WindowsPrincipal</span><span class="tok-p">(</span><span class="tok-n">WindowsIdentity</span><span class="tok-p">.</span><span class="tok-n">GetCurrent</span><span class="tok-p">()).</span><span class="tok-n">IsInRole</span><span class="tok-p">(</span><span class="tok-n">WindowsBuiltInRole</span><span class="tok-p">.</span><span class="tok-n">Administrator</span><span class="tok-p">);</span>
+
+<span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">isElevated</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-n">Debug</span><span class="tok-p">.</span><span class="tok-n">WriteLine</span><span class="tok-p">(</span><span class="tok-s">&quot;Elevating Privelege&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">currentProcessPath</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Environment</span><span class="tok-p">.</span><span class="tok-n">ProcessPath</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-c1">// In case of console application</span>
+<span class="tok-w">    </span><span class="tok-c1">// var currentProcessPath = Path.ChangeExtension(typeof(Program).Assembly.Location, &quot;exe&quot;);</span>
+<span class="tok-w">    </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">processStartInfo</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">ProcessStartInfo</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">UseShellExecute</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">Verb</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;runas&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-n">FileName</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">currentProcessPath</span><span class="tok-p">,</span>
+
+<span class="tok-w">    </span><span class="tok-p">};</span>
+<span class="tok-w">    </span><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">var</span><span class="tok-w"> </span><span class="tok-n">process</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Process</span><span class="tok-p">.</span><span class="tok-n">Start</span><span class="tok-p">(</span><span class="tok-n">processStartInfo</span><span class="tok-p">)</span>
+<span class="tok-w">          </span><span class="tok-o">??</span><span class="tok-w"> </span><span class="tok-k">throw</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">InvalidOperationException</span><span class="tok-p">(</span><span class="tok-s">&quot;Could not start process.&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

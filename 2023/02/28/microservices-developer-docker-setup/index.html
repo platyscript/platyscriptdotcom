@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/02/28/microservices-developer-docker-setup/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Development Environment Setup | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Development Environment Setup" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, we explore the intial setup of the sample application on the developer&#8217;s machine. We will use this sample application as the starting point and add layers to it as we progress with the microservices architecture series." />
+<meta property="og:description" content="In this post, we explore the intial setup of the sample application on the developer&#8217;s machine. We will use this sample application as the starting point and add layers to it as we progress with the microservices architecture series." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-02-28T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Development Environment Setup" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-02-28T00:00:00+00:00","datePublished":"2023-02-28T00:00:00+00:00","description":"In this post, we explore the intial setup of the sample application on the developer&#8217;s machine. We will use this sample application as the starting point and add layers to it as we progress with the microservices architecture series.","headline":"Development Environment Setup","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/02/28/microservices-developer-docker-setup/"},"url":"/2023/02/28/microservices-developer-docker-setup/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/02/28/microservices-developer-docker-setup/">Development Environment Setup</a></h1><time datetime="2023-02-28T00:00:00+00:00">February 28, 2023</time>
+    <div>
+      
+      <a href="/topics/#microservices" class="topic" target="_blank">microservices</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the first post in the <a href="/series/#microservices-architecture-series" target="_blank" rel="noopener">microservices architecture series</a>.</p>
+</div>
+<div class="paragraph">
+<p>The goal of this exercise is to make sure that we have the developer environment setup.</p>
+</div>
+<div class="paragraph">
+<p>We should be able to run and debug the skeleton application using docker.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="development-environment-for-docker-apps">Development Environment for Docker apps</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following applications should be installed:-</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://visualstudio.microsoft.com/vs/" target="_blank" rel="noopener">Visual Studio</a> or <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a></p>
+</li>
+<li>
+<p><a href="https://docs.docker.com/desktop/" target="_blank" rel="noopener">Docker Desktop</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sample-application">Sample Application</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Download the sample app from <a href="https://github.com/tremorscript/MicroservicesArchitectureSamples/tree/main/1_InitialDevSetup" target="_blank" rel="noopener">here</a>.</p>
+</div>
+<div class="paragraph">
+<p>It contains 3 sample projects:-</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>SampleApi1</p>
+</li>
+<li>
+<p>SampleApi2</p>
+</li>
+<li>
+<p>SampleWebApp</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="docker-setup">Docker Setup</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="dockerfile">Dockerfile</h3>
+<div class="paragraph">
+<p>Each of the three projects has a Dockerfile and a Dockerfile.develop.</p>
+</div>
+<div class="paragraph">
+<p>Following is the multi-stage Docker file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="dockerfile"><span></span><span class="tok-k">FROM</span><span class="tok-w"> </span><span class="tok-s">mcr.microsoft.com/dotnet/aspnet:7.0</span><span class="tok-w"> </span><span class="tok-k">AS</span><span class="tok-w"> </span><span class="tok-s">base</span>
+<span class="tok-k">WORKDIR</span><span class="tok-w"> </span><span class="tok-s">/app</span>
+<span class="tok-k">EXPOSE</span><span class="tok-w"> </span><span class="tok-s">80 % </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-k">FROM</span><span class="tok-w"> </span><span class="tok-s">mcr.microsoft.com/dotnet/sdk:7.0</span><span class="tok-w"> </span><span class="tok-k">AS</span><span class="tok-w"> </span><span class="tok-s">build</span>
+<span class="tok-k">WORKDIR</span><span class="tok-w"> </span><span class="tok-s">/src</span>
+
+<span class="tok-c"># It&#39;s important to keep lines from here down to &quot;COPY . .&quot; identical in all Dockerfiles</span>
+<span class="tok-c"># to take advantage of Docker&#39;s build cache, to speed up local container builds</span>
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-s2">&quot;InitialSetup.sln&quot;</span><span class="tok-w"> </span><span class="tok-s2">&quot;InitialSetup.sln&quot;</span>
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-o">[</span><span class="tok-s2">&quot;SampleApi1/SampleApi1.csproj&quot;</span>,<span class="tok-w"> </span><span class="tok-s2">&quot;SampleApi1/&quot;</span><span class="tok-o">]</span>
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-o">[</span><span class="tok-s2">&quot;SampleApi2/SampleApi2.csproj&quot;</span>,<span class="tok-w"> </span><span class="tok-s2">&quot;SampleApi2/&quot;</span><span class="tok-o">]</span>
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-o">[</span><span class="tok-s2">&quot;SampleWebApp/SampleWebApp.csproj&quot;</span>,<span class="tok-w"> </span><span class="tok-s2">&quot;SampleWebApp/&quot;</span><span class="tok-o">]</span>
+
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker-compose.dcproj&quot;</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker-compose.dcproj&quot;</span>
+
+<span class="tok-k">COPY</span><span class="tok-w"> </span><span class="tok-s2">&quot;NuGet.config&quot;</span><span class="tok-w"> </span><span class="tok-s2">&quot;NuGet.config&quot;</span>
+
+<span class="tok-k">RUN</span><span class="tok-w"> </span>dotnet<span class="tok-w"> </span>restore<span class="tok-w"> </span><span class="tok-s2">&quot;InitialSetup.sln&quot;</span>
+
+<span class="tok-k">COPY</span><span class="tok-w"> </span>.<span class="tok-w"> </span>.
+<span class="tok-k">WORKDIR</span><span class="tok-w"> </span><span class="tok-s">&quot;/src/SampleApi1&quot;</span>
+<span class="tok-k">RUN</span><span class="tok-w"> </span>dotnet<span class="tok-w"> </span>publish<span class="tok-w"> </span>--no-restore<span class="tok-w"> </span>-c<span class="tok-w"> </span>Release<span class="tok-w"> </span>-o<span class="tok-w"> </span>/app
+
+<span class="tok-k">FROM</span><span class="tok-w"> </span><span class="tok-s">build</span><span class="tok-w"> </span><span class="tok-k">AS</span><span class="tok-w"> </span><span class="tok-s">publish</span>
+
+<span class="tok-k">FROM</span><span class="tok-w"> </span><span class="tok-s">base</span><span class="tok-w"> </span><span class="tok-k">AS</span><span class="tok-w"> </span><span class="tok-s">final</span>
+<span class="tok-k">WORKDIR</span><span class="tok-w"> </span><span class="tok-s">/app</span>
+<span class="tok-k">COPY</span><span class="tok-w"> </span>--from<span class="tok-o">=</span>publish<span class="tok-w"> </span>/app<span class="tok-w"> </span>.
+<span class="tok-k">ENTRYPOINT</span><span class="tok-w"> </span><span class="tok-p">[</span><span class="tok-s2">&quot;dotnet&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-s2">&quot;SampleApi1.dll&quot;</span><span class="tok-p">]</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>COPY</code> commands are the same for all three projects.<br>
+This makes use of the way layering works in Docker.<br>
+This is an optimization that makes the development containers load faster as a large part of the image is cached.</p>
+</div>
+<div class="paragraph">
+<p>The docker compose file looks like to following:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">version</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;3.4&#39;</span>
+
+<span class="tok-nt">services</span><span class="tok-p">:</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sqldata</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">mcr.microsoft.com/mssql/server:2019-latest</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sample-api1</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${DOCKER_REGISTRY-}sample-api1</span>
+<span class="tok-w">    </span><span class="tok-nt">build</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">context</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">.</span>
+<span class="tok-w">      </span><span class="tok-nt">dockerfile</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SampleApi1/Dockerfile</span>
+<span class="tok-w">    </span><span class="tok-nt">depends_on</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sqldata</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sample-api2</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${DOCKER_REGISTRY-}sample-api2</span>
+<span class="tok-w">    </span><span class="tok-nt">build</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">context</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">.</span>
+<span class="tok-w">      </span><span class="tok-nt">dockerfile</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SampleApi2/Dockerfile</span>
+<span class="tok-w">    </span><span class="tok-nt">depends_on</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sqldata</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sample-webapp</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${DOCKER_REGISTRY-}sample-webapp</span>
+<span class="tok-w">    </span><span class="tok-nt">build</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">context</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">.</span>
+<span class="tok-w">      </span><span class="tok-nt">dockerfile</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SampleWebApp/Dockerfile</span>
+<span class="tok-w">    </span><span class="tok-nt">depends_on</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sample-api1</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sample-api2</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">sqldata</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The following is the docker-compose.override file for development.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">services</span><span class="tok-p">:</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sqldata</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">environment</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SA_PASSWORD=Pass@word</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ACCEPT_EULA=Y</span>
+<span class="tok-w">    </span><span class="tok-nt">ports</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;5433:1433&quot;</span>
+<span class="tok-w">    </span><span class="tok-nt">volumes</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">eshop-sqldata:/var/opt/mssql</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sample-api1</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">environment</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_ENVIRONMENT=Development</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_URLS=http://0.0.0.0:80</span>
+<span class="tok-w">    </span><span class="tok-nt">ports</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;5023:80&quot;</span>
+<span class="tok-w">    </span><span class="tok-nt">volumes</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro</span>
+<span class="tok-w">  </span><span class="tok-nt">sample-api2</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">environment</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_ENVIRONMENT=Development</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_URLS=http://0.0.0.0:80</span>
+<span class="tok-w">    </span><span class="tok-nt">ports</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;5287:80&quot;</span>
+<span class="tok-w">    </span><span class="tok-nt">volumes</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro</span>
+
+<span class="tok-w">  </span><span class="tok-nt">sample-webapp</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">environment</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_ENVIRONMENT=Development</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ASPNETCORE_URLS=http://0.0.0.0:80</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SampleApi1=http://host.docker.internal:5023</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SampleApi2=http://host.docker.internal:5287</span>
+<span class="tok-w">    </span><span class="tok-nt">ports</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-s">&quot;5122:80&quot;</span>
+<span class="tok-w">    </span><span class="tok-nt">volumes</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro</span>
+
+<span class="tok-nt">volumes</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">eshop-sqldata</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-nt">external</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">false</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Nothing special to note in these files. They are standard docker-compose files for dotnet.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="visual-studio-setup">Visual Studio Setup</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>To execute or debug the code in Visual Studio, the <em>docker-compose.dcproj</em> needs to be setup as a startup project.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="visual-studio-code-setup">Visual Studio Code Setup</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="extensions">Extensions</h3>
+<div class="paragraph">
+<p>The following extensions need to be installed:-</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>C#</em></p>
+</li>
+<li>
+<p><em>Docker</em></p>
+</li>
+<li>
+<p><em>Dev Containers</em> (Optional)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="execute-and-debug">Execute and Debug</h3>
+<div class="paragraph">
+<p>There are two files in the .vscode folder: tasks.json and launch.json which are setup to help execute and debug the project.</p>
+</div>
+<div class="listingblock">
+<div class="title">tasks.json</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="json"><span></span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;label&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;build dotnet&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;type&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;shell&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;command&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;dotnet&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;args&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">[</span>
+<span class="tok-w">        </span><span class="tok-s2">&quot;build&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">        </span><span class="tok-s2">&quot;${workspaceFolder}/InitialDevSetup.sln&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">],</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;problemMatcher&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">[</span>
+<span class="tok-w">        </span><span class="tok-s2">&quot;$msCompile&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">]</span>
+<span class="tok-p">},</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;label&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Run docker-compose up&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;type&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker-compose&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;dockerCompose&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;up&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-nt">&quot;detached&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">true</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-nt">&quot;build&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">true</span>
+<span class="tok-w">        </span><span class="tok-p">},</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;files&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">[</span>
+<span class="tok-w">            </span><span class="tok-s2">&quot;${workspaceFolder}/docker-compose.yml&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">            </span><span class="tok-s2">&quot;${workspaceFolder}/docker-compose.override.yml&quot;</span>
+<span class="tok-w">        </span><span class="tok-p">]</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <em>build dotnet</em> task can be used to build the application.</p>
+</li>
+<li>
+<p>The <em>Run docker-compose up</em> task can be used to execute the application.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To attach a debugger, there are 3 options setup in <em>launch.json</em>, one for each project.</p>
+</div>
+<div class="paragraph">
+<p>These will appear in the debug configuration list of VS Code.</p>
+</div>
+<div class="listingblock">
+<div class="title">launch.json</div>
+<div class="content">
+<pre class="pygments highlight"><code data-lang="json"><span></span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;name&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Attach SampleApi1&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;type&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;request&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;attach&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;platform&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;netCore&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;containerName&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;1_initialdevsetup-sample-api1-1&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;sourceFileMap&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;/src&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;${workspaceFolder}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">},</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;name&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Attach SampleApi2&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;type&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;request&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;attach&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;platform&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;netCore&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;containerName&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;1_initialdevsetup-sample-api2-1&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;sourceFileMap&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;/src&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;${workspaceFolder}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">},</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;name&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;Attach Sample Web App&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;type&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;docker&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;request&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;attach&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;platform&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;netCore&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;containerName&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;1_initialdevsetup-sample-webapp-1&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-nt">&quot;sourceFileMap&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-nt">&quot;/src&quot;</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s2">&quot;${workspaceFolder}&quot;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The project should now be ready to run on the developer machine.</p>
+</div>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

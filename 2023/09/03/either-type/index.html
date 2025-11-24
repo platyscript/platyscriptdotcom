@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/09/03/either-type/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Either Type | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Either Type" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Defining the Either type" />
+<meta property="og:description" content="Defining the Either type" />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-09-03T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Either Type" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-09-03T00:00:00+00:00","datePublished":"2023-09-03T00:00:00+00:00","description":"Defining the Either type","headline":"Either Type","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/09/03/either-type/"},"url":"/2023/09/03/either-type/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/09/03/either-type/">Either Type</a></h1><time datetime="2023-09-03T00:00:00+00:00">September 03, 2023</time>
+    <div>
+      
+      <a href="/topics/#functional" class="topic" target="_blank">functional</a>
+      
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Sometimes we may need to return two separate types of values from a function, one type if the function executed successfully and one type if the function encountered errors - validation or exception.</p>
+</div>
+<div class="paragraph">
+<p>The Either type can help with this.</p>
+</div>
+<div class="paragraph">
+<p>The <code>Either&lt;Left,Right&gt;</code> will return the <code>Left</code> type for errors and the <code>Right</code> type in case of no errors.</p>
+</div>
+<div class="paragraph">
+<p>Something like this: <code>Either&lt;L,R&gt; = Left(L) | Right R</code></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Left(L)</code> - It wraps a value of type <code>L</code>, capturing details about the error.</p>
+</li>
+<li>
+<p><code>Right R</code> - It wraps a value of type <code>R</code>, capturing the success value.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-left-type"><a class="anchor" href="#the-left-type"></a><a class="link" href="#the-left-type">The Left Type</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Define the <code>Left</code> type.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">Either</span>
+<span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Left</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-o">&gt;</span>
+<span class="tok-w">  </span><span class="tok-p">{</span>
+<span class="tok-w">	 </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">	 </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-nf">Left</span><span class="tok-p">(</span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">	 </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-nf">ToString</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Left({Value})&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A new <code>Left</code> value can be created:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-right-type"><a class="anchor" href="#the-right-type"></a><a class="link" href="#the-right-type">The Right Type</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Define the <code>Right</code> type in the same static class <code>Either</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Right</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">	</span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">	</span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-nf">Right</span><span class="tok-p">(</span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Value</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">value</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">	</span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-nf">ToString</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Right({Value})&quot;</span><span class="tok-p">;</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A new <code>Right</code> value can be created:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-either-lr-type"><a class="anchor" href="#the-either-lr-type"></a><a class="link" href="#the-either-lr-type">The Either &lt;L,R&gt; Type</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now that we have the <code>Left</code> and <code>Right</code> type, we can move start defining the <code>Either&lt;L,R&gt;</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">struct</span><span class="tok-w"> </span><span class="tok-nc">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-n">Left</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">IsRight</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">IsLeft</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-o">!</span><span class="tok-n">IsRight</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-nf">Either</span><span class="tok-p">(</span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">IsRight</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">false</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Left</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Right</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-p">(</span><span class="tok-n">R</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">internal</span><span class="tok-w"> </span><span class="tok-nf">Either</span><span class="tok-p">(</span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">IsRight</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Right</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Left</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-p">(</span><span class="tok-n">L</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Testing the left value:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">leftValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">leftValue</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Null</span><span class="tok-p">(</span><span class="tok-n">leftValue</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The <code>Either&lt;L,R&gt;</code> type has 2 constructors:- one for the <code>L</code> type and one for the <code>R</code> type. <code>L</code> is of <code>int</code> type, so the constructor with <code>L</code> is called.</p>
+</li>
+<li>
+<p>The <code>Left</code> value gets set to the <code>int</code> value passed which is 1.</p>
+</li>
+<li>
+<p>The <code>Right</code> value gets set to the <code>default&#174;</code> which in this case is a <code>string</code> and the default value of <code>string</code> is <code>null</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Testing the right value:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">rightValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The <code>Either&lt;L,R&gt;</code> type has 2 constructors:- one for the <code>L</code> type and one for the <code>R</code> type. <code>L</code> in this case is <code>int</code>, so the constructor with <code>R</code> is called.</p>
+</li>
+<li>
+<p>The <code>Left</code> value gets set to he <code>default(L)</code> value which in this case is an <code>int</code> and the default value of <code>int</code> is <code>0</code>.</p>
+</li>
+<li>
+<p>The <code>Right</code> value gets set to the <code>string</code> value passed which is "test".</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-implicit-operators"><a class="anchor" href="#the-implicit-operators"></a><a class="link" href="#the-implicit-operators">The Implicit Operators</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Define the implicit operators that make it convenient to convert an <code>L</code> or <code>R</code> type to an <code>Either&lt;L,R&gt;</code> type.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">left</span><span class="tok-p">);</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">right</span><span class="tok-p">);</span>
+
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">left</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">implicit</span><span class="tok-w"> </span><span class="tok-k">operator</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">right</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Testing the implicit operators:</p>
+</div>
+<div class="paragraph">
+<p>Left value tests:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">leftValue1</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-m">1</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">leftValue2</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">leftValue1</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Null</span><span class="tok-p">(</span><span class="tok-n">leftValue1</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">leftValue2</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Null</span><span class="tok-p">(</span><span class="tok-n">leftValue2</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Converts the <code>int</code> value to <code>Either&lt;int, string&gt;</code>.</p>
+</li>
+<li>
+<p>Converts the <code>Either.Left&lt;int&gt;</code> to <code>Either&lt;int,string&gt;</code> value.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Right value tests:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">rightValue1</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">rightValue2</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue1</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue1</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue2</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">rightValue2</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Converts the <code>string</code> value to <code>Either&lt;int,string&gt;</code>.</p>
+</li>
+<li>
+<p>Converts the <code>Either.Right&lt;string&gt;</code> to <code>Either&lt;int,string&gt;</code> value.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-f-static-class"><a class="anchor" href="#the-f-static-class"></a><a class="link" href="#the-f-static-class">The F static class</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>It is a bit annoying to type <code>new Either.Right&lt;string&gt;("test")</code> and <code>new Either.Left&lt;int&gt;(1)</code> to create a Left and Right type.</p>
+</div>
+<div class="paragraph">
+<p>It is better to type <code>Left(1)</code> and <code>Right("test")</code> to create the <code>Either&lt;L,R&gt;</code> type.</p>
+</div>
+<div class="paragraph">
+<p>The <code>F</code> static class can help.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">partial</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">F</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">L</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">l</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">R</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">(</span><span class="tok-n">r</span><span class="tok-p">);</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Now by importing the static class, we can use these functions as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">static</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">;</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span>
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">.</span><span class="tok-n">Value</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The <code>using</code> declaration.</p>
+</li>
+<li>
+<p>Creates an <code>Either.Left&lt;int&gt;</code> type.</p>
+</li>
+<li>
+<p>Creates an <code>Either.Right&lt;string&gt;</code> type.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-match-method"><a class="anchor" href="#the-match-method"></a><a class="link" href="#the-match-method">The Match method</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the all important <code>Match</code> method of <code>Either&lt;L,R&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>We will use this function to read the <code>Left</code> and <code>Right</code> values of the <code>Either&lt;L,R&gt;</code> type.</p>
+</div>
+<div class="paragraph">
+<p>There is no other way the caller can read the <code>Left</code> and <code>Right</code> values but through the <code>Match</code> method.</p>
+</div>
+<div class="paragraph">
+<p>This forces the caller to handle both the cases.</p>
+</div>
+<div class="paragraph">
+<p>Lets add the method to the <code>Either&lt;L,R&gt;</code> type.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">TR</span><span class="tok-w"> </span><span class="tok-n">Match</span><span class="tok-o">&lt;</span><span class="tok-n">TR</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">TR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">TR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">)</span>
+<span class="tok-w">       </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">IsLeft</span><span class="tok-w"> </span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">left</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">right</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Testing the method when the <code>Left</code> value is passed:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">leftValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Left</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-m">1</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">returnValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">leftValue</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">	</span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Value is {l}&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">	</span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Value is {r}&quot;</span>
+<span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;Value is 1&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">returnValue</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Testing the method when the <code>Right</code> value is passed:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">rightValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">returnValue</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rightValue</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">	</span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Value is {l}&quot;</span><span class="tok-p">,</span>
+<span class="tok-w">	</span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-s">$&quot;Value is {r}&quot;</span>
+<span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-s">&quot;Value is test&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">returnValue</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-mapselect-function"><a class="anchor" href="#the-mapselect-function"></a><a class="link" href="#the-mapselect-function">The Map/Select function</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now suppose we would like to transform the <code>Left</code> or <code>Right</code> value of <code>Either&lt;L,R&gt;</code> by passing it to a transform function <code>T &#8594; R</code></p>
+</div>
+<div class="paragraph">
+<p>Here is an example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">testMap</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">testMap</span>
+<span class="tok-w">				</span><span class="tok-p">.</span><span class="tok-n">Map</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">s</span><span class="tok-p">.</span><span class="tok-n">Length</span><span class="tok-p">)</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">				</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">					</span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-p">,</span>
+<span class="tok-w">					</span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">r</span>
+<span class="tok-w">				</span><span class="tok-p">);</span>
+
+<span class="tok-w">        </span><span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">4</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-p">);</span><span class="tok-w"> </span><i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Define a <code>Right</code> value as a string.</p>
+</li>
+<li>
+<p><code>s &#8658; s.Length</code> is the transformation function that converts the <code>string</code> to <code>int</code>.</p>
+</li>
+<li>
+<p>Assert the value is 4.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Note that we transform only the <code>Right</code> value and not the <code>left</code> one.</p>
+</div>
+<div class="paragraph">
+<p>This is done because we want to treat the`Left` value as the value containing the error data.</p>
+</div>
+<div class="paragraph">
+<p>We do not want to do any transformation on the error data but just pass it along straight to the <code>Match</code> function at the end.</p>
+</div>
+<div class="paragraph">
+<p>This is <a href="https://fsharpforfunandprofit.com/posts/recipe-part2/" target="_blank" rel="noopener">Railway Oriented Programming</a>.</p>
+</div>
+<div class="paragraph">
+<p>How do we write such a function:-</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">EitherExtensions</span><span class="tok-w"> </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Map</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-o">&lt;</span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;&gt;</span><span class="tok-p">(</span>
+<span class="tok-w">            </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">(</span><span class="tok-n">l</span><span class="tok-p">),</span>
+<span class="tok-w">            </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">.</span><span class="tok-n">Right</span><span class="tok-p">(</span><span class="tok-n">f</span><span class="tok-p">(</span><span class="tok-n">r</span><span class="tok-p">))</span><span class="tok-w"> </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="tok-w">        </span><span class="tok-p">);</span>
+<span class="tok-p">}</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create the <code>EitherExtensions</code> class.</p>
+</li>
+<li>
+<p>Execute the function only for the <code>Right</code> value.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In LINQ, the word used for <code>Map</code> is <code>Select</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>Select</code> can be defined in terms of <code>Map</code> as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Select</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">T</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">T</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">map</span><span class="tok-p">)</span>
+<span class="tok-w">	</span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">.</span><span class="tok-n">Map</span><span class="tok-p">(</span><span class="tok-n">map</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example rewritten using <code>Select</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">int</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">testMap</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">testMap</span>
+<span class="tok-w">	        </span><span class="tok-p">.</span><span class="tok-n">Select</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">s</span><span class="tok-p">.</span><span class="tok-n">Length</span><span class="tok-p">)</span>
+<span class="tok-w">                </span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">                    </span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-p">,</span>
+<span class="tok-w">                    </span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">r</span>
+<span class="tok-w">                </span><span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">4</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-bindselectmany-function"><a class="anchor" href="#the-bindselectmany-function"></a><a class="link" href="#the-bindselectmany-function">The Bind/SelectMany function</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now suppose we have like to transform the <code>Left</code> or <code>Right</code> value of <code>Either&lt;L,R&gt;</code> by passing it to a transform function that takes a normal value and returns an Either. <code>T &#8594; Either&lt;L,R&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Here is an example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">testMap</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">testMap</span>
+<span class="tok-w">				</span><span class="tok-p">.</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-p">.</span><span class="tok-n">Length</span><span class="tok-p">))</span>
+<span class="tok-w">				</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">					</span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-p">,</span>
+<span class="tok-w">					</span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">r</span>
+<span class="tok-w">				</span><span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">4</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Define a <code>Right</code> value as a string.</p>
+</li>
+<li>
+<p><code>s &#8658; new Either&lt;string, int&gt;(s.Length)</code> is the transformation function that converts the <code>string</code> to an <code>Either&lt;string,int&gt;</code>.</p>
+</li>
+<li>
+<p>Assert the value is 4.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Again, we do not want to process the <code>Left</code> value, just the <code>Right</code>.</p>
+</div>
+<div class="paragraph">
+<p>Here is the bind function:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Bind</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">        </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">F</span><span class="tok-p">.</span><span class="tok-n">Left</span><span class="tok-p">(</span><span class="tok-n">l</span><span class="tok-p">),</span>
+<span class="tok-w">        </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">f</span><span class="tok-p">(</span><span class="tok-n">r</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In LINQ, the word used for <code>Bind</code> is <code>SelectMany</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>SelectMany</code> can be defined in terms of <code>Bind</code> as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">static</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SelectMany</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-k">this</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">R</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Func</span><span class="tok-o">&lt;</span><span class="tok-n">R</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-n">L</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">RR</span><span class="tok-o">&gt;&gt;</span><span class="tok-w"> </span><span class="tok-n">bind</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">@this</span><span class="tok-p">.</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">bind</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example rewritten using <code>SelectMany</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="csharp"><span></span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">testMap</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Right</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-s">&quot;test&quot;</span><span class="tok-p">);</span>
+
+<span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">testMap</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">Bind</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">Either</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-o">&gt;</span><span class="tok-p">(</span><span class="tok-n">s</span><span class="tok-p">.</span><span class="tok-n">Length</span><span class="tok-p">))</span>
+<span class="tok-w">            </span><span class="tok-p">.</span><span class="tok-n">Match</span><span class="tok-p">(</span>
+<span class="tok-w">                </span><span class="tok-n">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">l</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-m">0</span><span class="tok-p">,</span>
+<span class="tok-w">                </span><span class="tok-n">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">r</span><span class="tok-w"> </span><span class="tok-o">=&gt;</span><span class="tok-w"> </span><span class="tok-n">r</span>
+<span class="tok-w">            </span><span class="tok-p">);</span>
+
+<span class="tok-n">Assert</span><span class="tok-p">.</span><span class="tok-n">Equal</span><span class="tok-p">(</span><span class="tok-m">4</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">count</span><span class="tok-p">);</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references"><a class="anchor" href="#references"></a><a class="link" href="#references">References</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.amazon.com/Functional-Programming-Second-Enrico-Buonanno/dp/1617299820/ref=zg_bs_g_132561011_sccl_94/138-3379138-4725036?psc=1" target="_blank" rel="noopener">Functional Programming in C#, Second Edition, Enrico Buonanno</a></p>
+</li>
+<li>
+<p><a href="https://blog.ploeh.dk/2022/05/09/an-either-monad/" target="_blank" rel="noopener">An either monad</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

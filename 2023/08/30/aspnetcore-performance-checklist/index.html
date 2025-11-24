@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/08/30/aspnetcore-performance-checklist/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>AspNetCore Performance Checklist | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="AspNetCore Performance Checklist" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A checklist to follow to keep an apnetcore application performant." />
+<meta property="og:description" content="A checklist to follow to keep an apnetcore application performant." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-30T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="AspNetCore Performance Checklist" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-08-30T00:00:00+00:00","datePublished":"2023-08-30T00:00:00+00:00","description":"A checklist to follow to keep an apnetcore application performant.","headline":"AspNetCore Performance Checklist","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/08/30/aspnetcore-performance-checklist/"},"url":"/2023/08/30/aspnetcore-performance-checklist/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/08/30/aspnetcore-performance-checklist/">AspNetCore Performance Checklist</a></h1><time datetime="2023-08-30T00:00:00+00:00">August 30, 2023</time>
+    <div>
+      
+      <a href="/topics/#best-practices" class="topic" target="_blank">best-practices</a>
+      
+      
+      <a href="/topics/#documentation" class="topic" target="_blank">documentation </a>
+      
+    </div>
+
+</header>
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Use Profiling tools</p>
+<div class="ulist">
+<ul>
+<li>
+<p>VS Profiler</p>
+</li>
+<li>
+<p>Jetbrains dotTrace</p>
+</li>
+<li>
+<p>PerfView</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Implement Caching</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In-memory caching or distributed caching using Memory Cache or Redis.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Database Optimization</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use proper indexing and stored procedures.</p>
+</li>
+<li>
+<p>Connection pooling to reuse database connections</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Asynchronous Programming</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For I/O bound scenarios, use async and await always.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Use EF Core wisely</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use eager loading, projections, and optimizations like compiled queries.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Memory Management</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Minimize object allocations and memory usage.</p>
+</li>
+<li>
+<p>Use value types where appropriate.</p>
+</li>
+<li>
+<p>Use the Dispose pattern for resources like database connections or FileStreams</p>
+</li>
+<li>
+<p>Keep objects small and short lived. Keep resource heavy objects like dbconnections long-lived.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Leverage HTTP Caching</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use the attribute <code>[ResponseCache(Duration = 300)</code> on action methods. Here we cache the output for 5 minutes.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Minimize Round-Trips</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Reduce the number of Http requests and database round trips.</p>
+</li>
+<li>
+<p>Combine multiple database queries into a single-query.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Content Delivery Networks (CDNs)</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Offload static assets to CDNs for faster delivery to users.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Compression</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Enable GZip compression for HTTP responses to reduce data transfer size.</p>
+</li>
+<li>
+<p>Use the <code>AddResponseCompression</code> middleware</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Logging and Tracing</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Use logging levels wisely.</p>
+</li>
+<li>
+<p>Preferably log to a queue and let another process read it and add to the logs.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Optimize Assets</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Optimize images and assets to reduce load times.</p>
+</li>
+<li>
+<p>Minimize the number of external dependencies and libraries.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Benchmarking and Load Testing</p>
+</li>
+<li>
+<p>Code Profiling and Perf Monitoring</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Continuously monitor your application&#8217;s performance in production using tools like AppInsights, New Relic etc.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="references"><a class="anchor" href="#references"></a><a class="link" href="#references">References</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.dotnetoffice.com/2023/08/best-practices-which-can-improve.html" target="_blank" rel="noopener">Best practices which can improve performance</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="TremorScript">
+<meta name="generator" content="Jekyll v4.3.3">
+<link rel="canonical" href="/2023/03/15/HttpClient-one-pager/"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>HttpClient One-Pager | PlatyScript</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="HttpClient One-Pager" />
+<meta name="author" content="TremorScript" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A one-pager capturing the important points of the HttpClient class." />
+<meta property="og:description" content="A one-pager capturing the important points of the HttpClient class." />
+<meta property="og:site_name" content="PlatyScript" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-15T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="HttpClient One-Pager" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"TremorScript"},"dateModified":"2023-03-15T00:00:00+00:00","datePublished":"2023-03-15T00:00:00+00:00","description":"A one-pager capturing the important points of the HttpClient class.","headline":"HttpClient One-Pager","mainEntityOfPage":{"@type":"WebPage","@id":"/2023/03/15/HttpClient-one-pager/"},"url":"/2023/03/15/HttpClient-one-pager/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
+<link rel="stylesheet" href="/assets/css/asciidoc.css">
+<link rel="stylesheet" href="/assets/css/asciidoc-pygments.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="PlatyScript">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="PlatyScript" /></head>
+<body><header class="site-header" role="banner">
+  <a href="/" class="title">PlatyScript</a>
+  <nav><a href="/" >Home</a><a href="/topics/" >Topics</a><a href="/search/" >Search</a><a href="/about/" >About</a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</header>
+<article>
+  <header>
+  <h1><a href="/2023/03/15/HttpClient-one-pager/">HttpClient One-Pager</a></h1><time datetime="2023-03-15T00:00:00+00:00">March 15, 2023</time>
+    <div>
+      
+      <a href="/topics/#one-pagers" class="topic" target="_blank">one-pagers</a>
+      
+      
+      <a href="/topics/#aspnetcore" class="topic" target="_blank">aspnetcore </a>
+      
+      <a href="/topics/#csharp" class="topic" target="_blank">csharp </a>
+      
+    </div>
+
+</header>
+
+  
+  <div class="toc">
+    <ul class="sectlevel1">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#httpclient">HttpClient</a></li>
+<li><a href="#httpresponsemessage">HttpResponseMessage</a></li>
+<li><a href="#httprequestexception">HttpRequestException</a></li>
+<li><a href="#httpproxy">HttpProxy</a></li>
+<li><a href="#ihttpclientfactory">IHttpClientFactory</a></li>
+<li><a href="#httpclient-lifetime-management">HttpClient lifetime Management</a></li>
+<li><a href="#socketshttphandler">SocketsHttpHandler</a></li>
+<li><a href="#use-named-clients-in-singleton-service">Use named clients in singleton service.</a></li>
+<li><a href="#message-handler-di-scope">Message Handler DI Scope</a></li>
+<li><a href="#guidelines-for-using-httpclient">Guidelines for using HttpClient</a></li>
+<li><a href="#rate-limit-an-http-handler">Rate limit an Http handler</a></li>
+<li><a href="#http3-support">Http/3 support</a></li>
+</ul>
+  </div>
+  
+  <div class="sect1">
+<h2 id="introduction"><a class="anchor" href="#introduction"></a><a class="link" href="#introduction">Introduction</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>HttpClient</code> class sends http requests and receives http responses from a Uri.</p>
+</li>
+<li>
+<p>An <code>HttpClient</code> object instance is a collection of settings that is applied to all requests.</p>
+</li>
+<li>
+<p>Each object instance uses its own connection pool, which isolates its requests from the others.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httpclient"><a class="anchor" href="#httpclient"></a><a class="link" href="#httpclient">HttpClient</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#create-an-httpclient" target="_blank" rel="noopener">Create an HttpClient with a base address</a></p>
+</li>
+<li>
+<p>The <code>HttpContent</code> type is used to represent an Http body and content headers. Use the <code>HttpContent</code> class to specify the body of the request. It also represents the response body accessible on the HttpResponseMessage.Content property. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-content" target="_blank" rel="noopener">See HttpContent</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-get" target="_blank" rel="noopener">Send an HttpGet with a string response</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-get-from-json" target="_blank" rel="noopener">Send an HttpGet with a strongly-typed response</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-post" target="_blank" rel="noopener">Send an HttpPost request with a json body formatted as a string</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-post-as-json" target="_blank" rel="noopener">Send an HttpPost request with a strongly typed object as Json</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-put" target="_blank" rel="noopener">Send an HttpPut request with a json body formatted as a string</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-put-as-json" target="_blank" rel="noopener">Send an HttpPut request with a strongly typed object as Json</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-patch" target="_blank" rel="noopener">Send an HttpPatch request with a json body formatted as a string</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-delete" target="_blank" rel="noopener">Send an HttpDelete request with a json body formatted as a string</a></p>
+</li>
+<li>
+<p>The <code>Http Head</code> request returns only the headers associated with a resource. A response to the <code>Head</code> request does not return a body. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-head" target="_blank" rel="noopener">Http Head</a></p>
+</li>
+<li>
+<p>The <code>Http Options</code> request is used to identify which Http methods a server or endpoint supports. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-options" target="_blank" rel="noopener">Http Options</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httpresponsemessage"><a class="anchor" href="#httpresponsemessage"></a><a class="link" href="#httpresponsemessage">HttpResponseMessage</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>HttpResponseMessage</code> type contains the HttpResponse.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#handle-an-http-response" target="_blank" rel="noopener">Handling an Http Response</a></p>
+</li>
+<li>
+<p>You can access the response body using the <code>Content</code> property. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-valid-content-responses" target="_blank" rel="noopener">Handling valid Http Content responses</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httprequestexception"><a class="anchor" href="#httprequestexception"></a><a class="link" href="#httprequestexception">HttpRequestException</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>HttpRequestException</code> is thrown when an HttpRequest fails. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#http-error-handling" target="_blank" rel="noopener">Handling an HttpRequestException</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httpproxy"><a class="anchor" href="#httpproxy"></a><a class="link" href="#httpproxy">HttpProxy</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A proxy can be configured in 2 ways.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A default is specified on the <code>HttpClient.DefaultProxy</code> property.</p>
+</li>
+<li>
+<p>Or you can specify the <code>HttpClientHandler.Proxy</code> property.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The <code>HttpClient.DefaultProxy</code> is a static property that determines the default proxy that all <code>HttpClient</code> instances use. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#global-default-proxy" target="_blank" rel="noopener">See Global default proxy</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient#proxy-per-client" target="_blank" rel="noopener">See Proxy per client</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ihttpclientfactory"><a class="anchor" href="#ihttpclientfactory"></a><a class="link" href="#ihttpclientfactory">IHttpClientFactory</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>IHttpClientFactory</code> serves as an abstraction that can create <code>HttpClient</code> instances with custom configurations.</p>
+</li>
+<li>
+<p>If your app uses cookies then it is better to avoid <code>IHttpClientFactory</code>.</p>
+</li>
+<li>
+<p>Use <code>IHttpClientFactory</code> for short-lived clients. Use <code>PooledConnectionLifetime</code> for long-lived clients.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#the-ihttpclientfactory-type" target="_blank" rel="noopener">See IHttpClientFactory</a></p>
+</li>
+<li>
+<p>To regiser <code>IHttpClientFactory</code>, call <code>AddHttpClient</code>. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#basic-usage" target="_blank" rel="noopener">See Basic Usage</a></p>
+</li>
+<li>
+<p>Use named clients, if your app needs to connect to multiple services. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#named-clients" target="_blank" rel="noopener">See Named Clients</a></p>
+</li>
+<li>
+<p>Typed clients are the same as named clients but without the use of strings. Probably better to use this. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#typed-clients" target="_blank" rel="noopener">See Typed Clients</a></p>
+</li>
+<li>
+<p>Get, post, put method calls are no different from <code>HttpClient</code>. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#typed-clients" target="_blank" rel="noopener">See Get, Post, Put</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="httpclient-lifetime-management"><a class="anchor" href="#httpclient-lifetime-management"></a><a class="link" href="#httpclient-lifetime-management">HttpClient lifetime Management</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>IHttpClientFactory</code> creates a new instance of <code>HttpClient</code> for every call to <code>CreateClient</code>.</p>
+</li>
+<li>
+<p>One <code>HttpClientHandler</code> is created per client name.</p>
+</li>
+<li>
+<p>The factory manages the lifetimes of the <code>HttpClientHandler</code> instances.</p>
+</li>
+<li>
+<p>To reduce resource consumption, <code>IHttpClientFactory</code> caches <code>HttpClientHandler</code> instances.</p>
+</li>
+<li>
+<p>An <code>HttpClientHandler</code> instance may be reused from the cache if its lifetime has not expired.</p>
+</li>
+<li>
+<p>Caching of handlers is desirable as each handler manages its own underlying connection pool.</p>
+</li>
+<li>
+<p>Creating more handlers may lead to socket exhaustion and connection delays.</p>
+</li>
+<li>
+<p>Some handlers may also keep the connection open indefinitely, which can prevent the handler reacting to DNS changes.</p>
+</li>
+<li>
+<p>The default handler lifetime is two minutes.</p>
+</li>
+<li>
+<p>You can change the lifetime value. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#httpclient-lifetime-management">see HttpClient Lifetime Management.</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="socketshttphandler"><a class="anchor" href="#socketshttphandler"></a><a class="link" href="#socketshttphandler">SocketsHttpHandler</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>SocketsHttpHandler</code> implementation of <code>HttpMessageHandler</code> allows <code>PooledConnectionLifetime</code> to be configured.</p>
+</li>
+<li>
+<p>This setting is used to ensure that the handler reacts to DNS changes, so using <code>SocketsHttpHandler</code> is an alternative to using <code>IHttpClientFactory</code>.</p>
+</li>
+<li>
+<p><code>IHttpClientFactory</code> and <code>SocketsHttpHandler</code> can be used together. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#using-ihttpclientfactory-together-with-socketshttphandler" target="_blank" rel="noopener">See the details</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="use-named-clients-in-singleton-service"><a class="anchor" href="#use-named-clients-in-singleton-service"></a><a class="link" href="#use-named-clients-in-singleton-service">Use named clients in singleton service.</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>With named clients, <code>IHttpClientFactory</code> is injected into services, a new <code>HttpClient</code> is created everytime <code>CreateClient</code> is called.</p>
+</li>
+<li>
+<p>Typed clients are transient objects usually injected into services. Typed clients are supposed to be short-lived. Singleton services are supposed to be long-lived. See the problem there.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#use-typed-clients-in-singleton-services" target="_blank" rel="noopener">For more information</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="message-handler-di-scope"><a class="anchor" href="#message-handler-di-scope"></a><a class="link" href="#message-handler-di-scope">Message Handler DI Scope</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>IHttpClientFactory</code> creates a seperate DI scope per each <code>HttpMessageHandler</code> instance.</p>
+</li>
+<li>
+<p>They are separate from application DI scope like aspnetcore request scope or user-created manual DI scope.</p>
+</li>
+<li>
+<p>HttpMessageHandler scopes can outlive application scopes.</p>
+</li>
+<li>
+<p>Do not cache scope related information inside HttpMessageHandler instances.</p>
+</li>
+<li>
+<p>Generally avoid such code gymnastics. Use this section more like an fyi.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#message-handler-scopes-in-ihttpclientfactory" target="_blank" rel="noopener">For more information</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="guidelines-for-using-httpclient"><a class="anchor" href="#guidelines-for-using-httpclient"></a><a class="link" href="#guidelines-for-using-httpclient">Guidelines for using HttpClient</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>If a DNS entry changes regularly, the client wont respect those updates. Limit the lifetime of the connection by setting the PooledConnectionLifetime property, so that DNS lookup is repeated when the connection is replaced. <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory#use-typed-clients-in-singleton-services" target="_blank" rel="noopener">For more information</a></p>
+</li>
+<li>
+<p>To avoid port exhaustion problems, reusing <code>HttpClient</code> instance for as many Http requests as possible is recommended. <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines#recommended-use" target="_blank" rel="noopener">Recommended usage</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rate-limit-an-http-handler"><a class="anchor" href="#rate-limit-an-http-handler"></a><a class="link" href="#rate-limit-an-http-handler">Rate limit an Http handler</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>To use rate limiting in .Net, add a reference to <code>System.Threading.RateLimiting</code> nuget package.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/http-ratelimiter#implement-a-delegatinghandler-subclass" target="_blank" rel="noopener">Here is a sample implementation</a></p>
+</li>
+<li>
+<p>There is now a rate limiting middleware option. In case there is a rate limiting requirment for your application, <a href="https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-7.0" target="_blank" rel="noopener">click here for a sample implementation of how to set it up</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="http3-support"><a class="anchor" href="#http3-support"></a><a class="link" href="#http3-support">Http/3 support</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>In case, you really want to use Http/3. I would not recommend using it at this point of time.</p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-http3" target="_blank" rel="noopener">If you are curious</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+  
+</article>
+<footer class="">
+  <div>Build it Boring and Keep it Boring</div>
+  <nav><a href="mailto:platyscript@gmail.com" ><svg aria-label="Mail" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#envelope"></use></svg></a><a href="https://github.com/platyscript" ><svg aria-label="Github" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#github"></use></svg></a><a href="/feed.xml" ><svg aria-label="Subscribe" class="icon"><use xlink:href="/assets/fontawesome/icons.svg#rss"></use></svg></a></nav>
+
+</footer>
+
+<!-- <footer class="site-footer h-card"> -->
+  <!-- <data class="u-url" href="/"></data> -->
+
+  <!-- <div class="wrapper"> -->
+
+    <!-- <h2 class="footer-heading">PlatyScript</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">{&quot;name&quot;=&gt;&quot;PlatyScript&quot;, &quot;url&quot;=&gt;&quot;https://platyscript.com&quot;, &quot;email&quot;=&gt;&quot;platyscript@gmail.com&quot;}</li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Build it Boring and Keep it Boring</p>
+      </div>
+    </div> -->
+
+  <!-- </div> -->
+
+<!-- </footer> -->
+</body>
+
+</html>
