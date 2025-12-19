@@ -1,0 +1,870 @@
+= OpenAPI One-Pager
+TremorScript
+:page-layout: post
+:page-category: one-pagers 
+:page-tags: [open-api,csharp] 
+:source-language: csharp,yaml
+:page-show-toc: true
+:toclevels: 4
+:page-excerpt: A link:/series/#one-pager-series[one-pager^] capturing the important points of the OpenAPI specification.
+:sectlinks:
+:sectanchors:
+
+== The Specification
+
+=== Basic Structure
+
+All keyword names are case-sensitive.
+[source,yaml]
+----
+openapi: 3.0.4
+info:
+  title: Sample API
+  description: Optional multiline or single-line description in [CommonMark](http://commonmark.org/help/) or HTML.
+  version: 0.1.9
+
+servers:
+  - url: http://api.example.com/v1
+    description: Optional server description, e.g. Main (production) server
+  - url: http://staging-api.example.com
+    description: Optional server description, e.g. Internal staging server for testing
+
+paths:
+  /users:
+    get:
+      summary: Returns a list of users.
+      description: Optional extended description in CommonMark or HTML.
+      responses:
+        "200": # status code
+          description: A JSON array of user names
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+----
+
+==== Metadata
+===== Version
+Every API definition must include the version of the OpenApi spec.
+[source,yaml]
+----
+openapi: 3.0.4
+----
+
+===== Info
+The `info` section contains API information: `title`, `description` (optional), `version`:
+
+==== Servers
+The `servers` section specifies the API server and the base URL.
+All API paths are relative to the server URL.
+[source,yaml]
+----
+servers:
+  - url: http://api.example.com/v1
+    description: Optional server description, e.g. Main (production) server
+  - url: http://staging-api.example.com
+    description: Optional server description, e.g. Internal staging server for testing
+----
+
+==== Paths 
+The `paths` section defines individual endpoints (paths) in your API, and the HTTP methods supported by these endpoints.
+[source,yaml]
+----
+paths:
+  /users:
+    get:
+      summary: Returns a list of users.
+      description: Optional extended description in CommonMark or HTML
+      responses:
+        "200":
+          description: A JSON array of user names
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+----
+
+=== Servers and Base Path 
+
+==== Server URL Format
+The server url defaults to `/`, if no servers are provided:
+[source,yaml]
+----
+servers:
+  - url: /
+----
+
+[source,text]
+----
+# Server url format
+scheme://host[:port][/path]
+----
+
+==== Server Templating
+Any part of the server URL can be templated using variables.
+
+Variables are indicated by curly braces in the server url. 
+
+Server variables are assumed to be strings. 
+
+They can be arbitrary values or restricted to an `enum`.
+
+A default value is required, which is used if the client does not supply any value.
+
+[source,yaml]
+----
+servers:
+  - url: https://{customerId}.saas-app.com:{port}/v2
+    variables:
+      customerId:
+        default: demo
+        description: Customer ID assigned by the service provider
+      port:
+        enum:
+          - '443'
+          - '8443'
+        default: '443'
+----
+
+===== Examples
+
+====== Https and Http
+
+[source,yaml]
+----
+codeservers:
+  - url: '{protocol}://api.example.com'
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: https
+----
+
+====== Production, Development and Staging
+
+[source,yaml]
+----
+servers:
+  - url: https://{environment}.example.com/v2
+    variables:
+      environment:
+        default: api    # Production server
+        enum:
+          - api         # Production server
+          - api.dev     # Development server
+          - api.staging # Staging server
+----
+
+====== SaaS and On-Premise
+
+[source,yaml]
+----
+servers:
+  - url: "{server}/v1"
+    variables:
+      server:
+        default: https://api.example.com # SaaS server
+----
+
+====== Regional Endpoints for Different Geographical Areas
+
+[source,yaml]
+----
+servers:
+  - url: https://{region}.api.cognitive.microsoft.com
+    variables:
+      region:
+        default: westus
+        enum:
+          - westus
+          - eastus2
+          - westcentralus
+          - westeurope
+          - southeastasia
+----
+
+==== Overriding Servers 
+The global `servers` array can be overridden on the path level or operation level.
+
+This is useful if some endpoints would like to use a different url.
+
+Common examples are:
+
+* Different base url for file upload and download operations.
+* Deprecated but still functional endpoints.
+
+[source,yaml]
+----
+servers:
+  - url: https://api.example.com/v1
+
+paths:
+  /files:
+    description: File upload and download operations
+    servers:
+      - url: https://files.example.com
+        description: Override base path for all operations with the /files path
+    ...
+
+  /ping:
+    get:
+      servers:
+        - url: https://echo.example.com
+          description: Override base path for the GET /ping operation
+----
+
+==== Relative Urls 
+The URLs in the `servers` array can be relative, such as `/v2`.
+
+[source,yaml]
+----
+servers:
+  - url: https://api.example.com
+  - url: https://sandbox-api.example.com
+
+# Relative URL to Terms of Service
+info:
+  version: 0.0.0
+  title: test
+  termsOfService: /terms-of-use
+
+# Relative URL to external documentation
+externalDocs:
+  url: /docs
+  description: Find more info here
+
+# Relative URLs to OAuth2 authorization and token URLs
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: /oauth/dialog
+          tokenUrl: /oauth/token
+----
+
+==== Media Types 
+Media type is a format of a request or response body data.
+
+The keyword `content` below the code corresponds to the response body.
+
+One or multiple media types go as child keywords of this `content` keyword.
+
+Each media type includes a `schema`, defining the data type of the message body
+
+[source,yaml]
+----
+paths:
+  /employees:
+    get:
+      summary: Returns a list of employees.
+      responses:
+        "200": # Response
+          description: OK
+          content: # Response body
+            application/json: # Media type
+              schema: # Must-have
+                type: object # Data type
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  fullTime:
+                    type: boolean
+                example: # Sample data
+                  id: 1
+                  name: Jessica Right
+                  fullTime: true
+----
+
+=== Paths and Operations
+Paths are endpoints(resources), such as `/users` or `reports/summary/`, that your API exposes, and operations are the HTTP methods used to manipulate
+these paths, such as `GET`, `POST` or `DELETE`.
+
+==== Paths
+Api paths and operations are defined in the global `paths` section of the API specification.
+
+All paths are relative to the API server URL.
+
+Global servers can also be overridden on the path level or operation level.
+
+Paths may have optional short `summary` and a longer `description` for documentation purposes.
+
+[source,yaml]
+----
+paths:
+  /users/{id}:
+    summary: Represents a user
+    description: >
+      This resource represents an individual user in the system.
+      Each user is identified by a numeric `id`.
+
+    get: ...
+    patch: ...
+    delete: ...
+----
+
+==== Path Templating
+
+Curly braces mark parts of a URL as path parameters.
+....
+/users/{id}
+/organizations/{orgId}/members/{memberId}
+/report.{format}
+....
+
+==== Operations
+
+For each path, you define operations (HTTP methods) that can be used to access that path.
+
+OpenAPI 3.0 supports `get`, `post`, `put`, `patch`, `delete`, `head`, `options`, and `trace`.
+
+Operations also support some optional elements for documentation purposes:
+
+* A short `summary` and a longer `description` of what an operation does.
+* `tags` - used to group operations logically by resources or any other qualifier.
+* `externalDocs` - used to reference an external resource that contains additional documentation. 
+
+
+Example with parameters and response schemas:
+[source,yaml]
+----
+codepaths:
+  /users/{id}:
+    get:
+      tags:
+        - Users
+      summary: Gets a user by ID.
+      description: >
+        A detailed description of the operation.
+        Use markdown for rich text representation,
+        such as **bold**, *italic*, and [links](https://swagger.io).
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          description: User ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+      externalDocs:
+        description: Learn more about user operations provided by this API.
+        url: http://api.example.com/docs/user-operations/
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+      required:
+        - id
+        - name
+----
+
+==== Operation Parameters
+
+Operation parameters can be passed via path, query string, headers and cookies.
+
+You can define the request body for operations that transmit data to the server, such as POST, PUT and PATCH.
+
+==== Query String in Paths
+
+Query string parameters must not be included in paths.
+
+Incorrect:
+[source,yaml]
+----
+paths:
+  /users?role={role}:
+----
+
+Correct:
+[source,yaml]
+----
+paths:
+  /users:
+    get:
+      parameters:
+        - in: query
+          name: role
+          schema:
+            type: string
+            enum: [user, poweruser, admin]
+          required: true
+----
+
+==== operationId
+
+operationId is an optional unique string used to identify an operation.
+
+These IDs must be unique among all operations described in your api.
+
+Common use cases for operationId are:
+
+* Some code generators use this value to name the corresponding methods in code.
+* Links can refer to the linked operations by `operationId`.
+
+[source,yaml]
+----
+/users:
+  get:
+    operationId: getUsers
+    summary: Gets all users
+    ...
+  post:
+    operationId: addUser
+    summary: Adds a new user
+    ...
+/user/{id}:
+  get:
+    operationId: getUserById
+    summary: Gets a user by user ID
+    ...
+----
+
+==== Deprecated Operations
+
+Specific operations can be marked as `deprecated` to indicate that they should be transitioned out of usage:
+[source,yaml]
+----
+/pet/findByTags:
+  get:
+    deprecated: true
+----
+
+==== Overriding Global Servers
+The global `servers` array can be overridden on the path level or operation level.
+
+Common examples are:
+
+* Different base URL for file upload and download operations
+* Deprecated but still functional endpoints 
+
+[source,yaml]
+----
+paths:
+  /files:
+    description: File upload and download operations
+    servers:
+      - url: https://files.example.com
+        description: Override base path for all operations with the /files path
+    ...
+
+/ping:
+    get:
+      servers:
+        - url: https://echo.example.com
+          description: Override base path for the GET /ping operation
+----
+
+=== Describing Parameters
+
+Parameters are defined in the `parameters` section of an operation or path.
+
+To describe a parameter, you specify its:
+
+* name - the name of the parameter
+* in - the location of the parameter
+* data type - the data type of the parameter (defined by either `schema` or `content`)
+* description - the description of the parameter
+* required - indicates if the parameter is required.
+
+Parameters is an array, so, in yaml, each parameter is definition must be listed with a dash (-) in front of it.
+
+[source,yaml]
+----
+paths:
+  /users/{userId}:
+    get:
+      summary: Get a user by ID
+      parameters:
+        - in: path
+          name: userId
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the user to get
+----
+
+=== Parameter Types
+
+The parameter types are `path`, `query`, `header` and `cookie`.
+
+The location is determined by the parameter's `in` key, for example, `in: query` or `in: path`.
+
+=== Path Parameters
+
+Path parameters are variable parts of a URL path.
+
+A path parameter is defined using the `in: path`.
+
+The parameter name must be the same as specified in the path.
+
+It is required to add `required:true`, because path parameters are always required.
+
+Path parameters containing arrays and objects can be serialized in different ways:
+
+* path-style expansion (matrix) - semicolon-prefixed, such as `/map/point;x=50;y=20`
+* lable expansion - dot-prefixed, such as `/color.R=100.G=200.B=150`
+* simple-style - comma-delimited, such as `/users/12,34,56`
+
+The serialization method is specified by the `style` and `explode` keywords.
+
+....
+GET /users/{id}
+GET /cars/{carId}/drivers/{driverId}
+GET /report.{format}
+....
+
+[source,yaml]
+----
+paths:
+  /users/{id}:
+    get:
+      parameters:
+        - in: path
+          name: id # Note the name is the same as in the path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: The user ID
+----
+
+=== Query Parameters
+
+Query parameters appear at the end of the request URL after a question mark (`?`), with different `name=value` pairs separated by ampersands (`&`).
+
+Query parameters can be required and optional.
+
+To describe API keys passed as query parameters, use `securitySchemas` and `security` instead.
+
+Query parameters can be primitive values, arrays and objects.
+
+Arrays can be serialized as:
+
+* `form` - `/products?color=blue,green,red` OR `/products?color=blue&color=green`, depending on the explode keyword.
+* `spaceDelimited` - `/products?color=blue%20green%20red` 
+* `pipeDelimited` - `/products?color=blue|green|red` 
+
+Objects can be serialized as:
+
+* `form` - `/points?color=R,100,G,200,B,150` OR `/points?R=100&G=200&B=150`, depending on the `explode` keyword.
+* `deepObject` - `/points?color[R]=100&color[G]=200&color[B]=150` 
+
+The serialization method is specified by the `style` and `explode` keywords.
+
+==== Reserved characters in Query Parameters
+
+A set of reserved characters `:/?#[]@!$&'()*+,;=` are used as URI component delimiters.
+
+When these characters need to be used literally in a query parameter value, they are usually percent-encoded.
+
+For example, `/` is encoded as `%2F`, so the parameter value `quotes/h2g2.txt` would be sent as
+
+`GET /file?path=quotes%2Fh2g2.txt`
+
+If you want query parameter that is not percent-encoded, add `allowReserved: true` to the parameter definition:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: path
+    required: true
+    schema:
+      type: string
+    allowReserved: true # <-----
+----
+
+In this case, the parameter value would be sent like so: `GET /file?path=quotes/h2g2.txt`
+
+=== Header Parameters
+
+You can define custom request headers as `in: header` parameters.
+
+You can also define custom response headers.
+
+Header parameter can be primitives, arrays and objects.
+
+Arrays and objects are serialized using the `simple` style.
+
+
+....
+GET /ping HTTP/1.1
+Host: example.com
+X-Request-ID: 77e1c83b-7bb0-437b-bc50-a7a58e5660ac
+....
+
+You would define this operation as follows:
+
+[source,yaml]
+----
+paths:
+  /ping:
+    get:
+      summary: Checks if the server is alive
+      parameters:
+        - in: header
+          name: X-Request-ID
+          schema:
+            type: string
+            format: uuid
+          required: true
+----
+
+Header parameters named `Accept`, `Content-Type` and `Authorization` are not allowed.
+
+|===
+|Header |OpenAPI keywords
+
+|`Content-Type`
+|Request content type: `requestBody.content.media.<media-type>`
+Response content type: `responses.<code>.content.<media-type>`
+
+|`Accept`
+|`responses.<code>.content.<media-type>`
+
+|`Authorization`
+|`securitySchemes`, `security`
+|===
+
+=== Cookie Parameters
+
+Operations can also pass parameters in the `Cookie` header, as `Cookie: name=value`.
+
+Multiple cookie parameters are sent in the same header, separated by a semicolon and space.
+
+Cookie parameters can be primitive values, arrays and objects.
+
+Arrays and objects are serialized using the `form` style.
+
+To define cookie authentication, use API keys instead.
+
+....
+GET /api/users
+Host: example.com
+Cookie: debug=0; csrftoken=BUSe35dohU3O1MZvDCUOJ
+....
+
+Use `in: cookie` to define cookie parameters:
+[source,yaml]
+----
+parameters:
+  - in: cookie
+    name: debug
+    schema:
+      type: integer
+      enum: [0, 1]
+      default: 0
+  - in: cookie
+    name: csrftoken
+    schema:
+      type: string
+----
+
+=== Required and Optional Parameters
+
+By default, OpenAPI treats all request parameters as optional.
+
+You can add `required: true` to mark a parameter as required.
+
+Path parameters must have `required: true`, because they are always required.
+
+[source,yaml]
+----
+parameters:
+  - in: path
+    name: userId
+    schema:
+      type: integer
+    required: true # <----------
+    description: Numeric ID of the user to get.
+----
+
+=== schema vs content
+
+To describe the parameter contents, you can use either the `schema` or `content` keyword.
+
+They are mutually exclusive and used in different scenarios.
+
+In most cases, you would use `schema`.
+
+It lets you describe primitive values, as well as simple arrays and objects serialized into a string.
+
+The serialization method for array and object parameters is defined by the `style` and `explode` keywords used in that parameter.
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: color
+    schema:
+      type: array
+      items:
+        type: string
+
+    # Serialize as color=blue,black,brown (default)
+    style: form
+    explode: false
+----
+
+`content` is used in complex serialization scenarios that are not covered by `style` and `explode`.
+
+For example, if you need to send a JSON string in the query string like so:
+`filter={"type":"t-shirt","color":"blue"}`
+
+In this case, you need to wrap the parameter `schema` into `content/<media-type>` as shown below.
+
+The `schema` defines the parameter data structure, and the media type serves as a reference to an external specification that describes the serialization format.
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: filter
+
+    # Wrap 'schema' into 'content.<media-type>'
+    content:
+      application/json: # <---- media type indicates how to serialize / deserialize the parameter content
+        schema:
+          type: object
+          properties:
+            type:
+              type: string
+            color:
+              type: string
+----
+
+=== Default Parameter Values
+
+Use the `default` keyword in the parameter schema to specify the default value for an optional parameter.
+
+The default value is the one that the server uses if the client does not supply the parameter value in the request.
+
+The value type must be the same as the parameter's data type.
+
+A typical example is paging parameters such as `offset` and `limit`:
+
+....
+GET /users
+GET /users?offset=30&limit=10
+....
+
+Assuming `offset` defaults to 0 and `limit` defaults to 20 and ranges from 0 to 100, you would define these parameters as:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: offset
+    schema:
+      type: integer
+      minimum: 0
+      default: 0
+    required: false
+    description: The number of items to skip before starting to collect the result set.
+  - in: query
+    name: limit
+    schema:
+      type: integer
+      minimum: 1
+      maximum: 100
+      default: 20
+    required: false
+    description: The number of items to return.
+----
+
+==== Common mistakes
+
+There are two common mistakes when using the `default` keyword:
+
+* Using `default` and `required` together. If a value is required, the client must always send it, and the default value is never used.
+* Using `default` to specify a sample value. This is not the intended use of `default`. Use the `example` or `examples` keyword for this purpose instead.
+
+=== Enum Parameters
+
+You can restrict a parameter to a fixed set of values by adding the `enum` parameter's schema.
+
+The enum values must be of the same type as the parameter data type.
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: status
+    schema:
+      type: string
+      enum:
+        - available
+        - pending
+        - sold
+----
+
+=== Constant Parameters
+
+You can define a constant parameter as a required parameter with only one possible value:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: rel_date
+    required: true
+    schema:
+      type: string
+      enum:
+        - now
+----
+
+The `enum` property specifies possible values.
+
+A constant parameter is not the same as the default parameter value.
+
+A constant parameter is always sent by the client, whereas the default value is something that the server uses if the parameter is not sent by the client.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
