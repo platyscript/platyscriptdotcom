@@ -507,13 +507,13 @@ paths:
           description: Numeric ID of the user to get
 ----
 
-=== Parameter Types
+==== Parameter Types
 
 The parameter types are `path`, `query`, `header` and `cookie`.
 
 The location is determined by the parameter's `in` key, for example, `in: query` or `in: path`.
 
-=== Path Parameters
+==== Path Parameters
 
 Path parameters are variable parts of a URL path.
 
@@ -552,7 +552,7 @@ paths:
           description: The user ID
 ----
 
-=== Query Parameters
+==== Query Parameters
 
 Query parameters appear at the end of the request URL after a question mark (`?`), with different `name=value` pairs separated by ampersands (`&`).
 
@@ -575,7 +575,7 @@ Objects can be serialized as:
 
 The serialization method is specified by the `style` and `explode` keywords.
 
-==== Reserved characters in Query Parameters
+===== Reserved characters in Query Parameters
 
 A set of reserved characters `:/?#[]@!$&'()*+,;=` are used as URI component delimiters.
 
@@ -600,7 +600,7 @@ parameters:
 
 In this case, the parameter value would be sent like so: `GET /file?path=quotes/h2g2.txt`
 
-=== Header Parameters
+==== Header Parameters
 
 You can define custom request headers as `in: header` parameters.
 
@@ -650,7 +650,7 @@ Response content type: `responses.<code>.content.<media-type>`
 |`securitySchemes`, `security`
 |===
 
-=== Cookie Parameters
+==== Cookie Parameters
 
 Operations can also pass parameters in the `Cookie` header, as `Cookie: name=value`.
 
@@ -684,7 +684,7 @@ parameters:
       type: string
 ----
 
-=== Required and Optional Parameters
+==== Required and Optional Parameters
 
 By default, OpenAPI treats all request parameters as optional.
 
@@ -703,7 +703,7 @@ parameters:
     description: Numeric ID of the user to get.
 ----
 
-=== schema vs content
+==== schema vs content
 
 To describe the parameter contents, you can use either the `schema` or `content` keyword.
 
@@ -757,7 +757,7 @@ parameters:
               type: string
 ----
 
-=== Default Parameter Values
+==== Default Parameter Values
 
 Use the `default` keyword in the parameter schema to specify the default value for an optional parameter.
 
@@ -796,14 +796,14 @@ parameters:
     description: The number of items to return.
 ----
 
-==== Common mistakes
+===== Common mistakes
 
 There are two common mistakes when using the `default` keyword:
 
 * Using `default` and `required` together. If a value is required, the client must always send it, and the default value is never used.
 * Using `default` to specify a sample value. This is not the intended use of `default`. Use the `example` or `examples` keyword for this purpose instead.
 
-=== Enum Parameters
+==== Enum Parameters
 
 You can restrict a parameter to a fixed set of values by adding the `enum` parameter's schema.
 
@@ -822,7 +822,7 @@ parameters:
         - sold
 ----
 
-=== Constant Parameters
+==== Constant Parameters
 
 You can define a constant parameter as a required parameter with only one possible value:
 
@@ -843,6 +843,293 @@ The `enum` property specifies possible values.
 A constant parameter is not the same as the default parameter value.
 
 A constant parameter is always sent by the client, whereas the default value is something that the server uses if the parameter is not sent by the client.
+
+
+==== Empty-Valued Parameters
+
+Query string parameters may only have a name and no value, like so:
+
+....
+GET /foo?metadata
+....
+
+Use `allowEmptyValue` to describe such parameters:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: metadata
+    schema:
+      type: boolean
+    allowEmptyValue: true # <-----
+----
+
+==== Nullable Parameters
+
+OpenAPI 3.0 also supports `nullable` in schemas, allowing operation parameters to have the `null` value.
+
+The following schema corresponds to `int?` in C#
+
+[source,yaml]
+----
+schema:
+  type: integer
+  format: int32
+  nullable: true
+----
+
+==== Parameter Examples
+
+You can specify an `example` or multiple `examples` for a parameter.
+
+The example value should match the parameter schema.
+
+Single example:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: limit
+    schema:
+      type: integer
+      minimum: 1
+    example: 20
+----
+
+Multiple named examples:
+
+[source,yaml]
+----
+parameters:
+  - in: query
+    name: ids
+    description: One or more IDs
+    required: true
+    schema:
+      type: array
+      items:
+        type: integer
+    style: form
+    explode: false
+    examples:
+      oneId:
+        summary: Example of a single ID
+        value: [5] # ?ids=5
+      multipleIds:
+        summary: Example of multiple IDs
+        value: [1, 5, 7] # ?ids=1,5,7
+----
+
+==== Deprecated Parameters
+
+Use `deprecated: true` to mark a parameter as deprecated.
+
+[source,yaml]
+----
+- in: query
+  name: format
+  required: true
+  schema:
+    type: string
+    enum: [json, xml, yaml]
+  deprecated: true
+  description: Deprecated, use the appropriate `Accept` header instead.
+----
+
+==== Common Parameters
+
+Parameters shared by all operations of a path can be defined on the path level instead of the operation level.
+
+Path-level parameters are inherited by all operations of that path.
+
+[source,yaml]
+----
+paths:
+  /user/{id}:
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+        description: The user ID
+    get:
+      summary: Gets a user by ID
+      ...
+    patch:
+      summary: Updates an existing user with the specified ID
+      ...
+    delete:
+      summary: Deletes the user with the specified ID
+      ...
+----
+
+Any extra parameters defined at the operation level are used together with path-level parameters:
+
+[source,yaml]
+----
+paths:
+  /users/{id}:
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+        description: The user ID.
+
+    # GET/users/{id}?metadata=true
+    get:
+      summary: Gets a user by ID
+      # Note we only define the query parameter, because the {id} is defined at the path level.
+      parameters:
+        - in: query
+          name: metadata
+          schema:
+            type: boolean
+          required: false
+          description: If true, the endpoint returns only the user metadata.
+      responses:
+        "200":
+          description: OK
+----
+
+Specific path-level parameters can be overridden on the operation level, but cannot be removed.
+
+[source,yaml]
+----
+paths:
+  /users/{id}:
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+        description: The user ID.
+
+    # DELETE /users/{id} - uses a single ID.
+    # Reuses the {id} parameter definition from the path level.
+    delete:
+      summary: Deletes the user with the specified ID.
+      responses:
+        "204":
+          description: User was deleted.
+
+    # GET /users/id1,id2,id3 - uses one or more user IDs.
+    # Overrides the path-level {id} parameter.
+    get:
+      summary: Gets one or more users by ID.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: A comma-separated list of user IDs.
+          schema:
+            type: array
+            items:
+              type: integer
+            minItems: 1
+          explode: false
+          style: simple
+      responses:
+        "200":
+          description: OK
+----
+
+Different API paths may have common parameters, such as pagination parameters.
+
+You can define common parameters under parameters in the global `components` section and reference them elsewhere via `$ref`.
+
+[source,yaml]
+----
+components:
+  parameters:
+    offsetParam: # <-- Arbitrary name for the definition that will be used to refer to it.
+      # Not necessarily the same as the parameter name.
+      in: query
+      name: offset
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+      description: The number of items to skip before starting to collect the result set.
+    limitParam:
+      in: query
+      name: limit
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 20
+      description: The numbers of items to return.
+
+paths:
+  /users:
+    get:
+      summary: Gets a list of users.
+      parameters:
+        - $ref: "#/components/parameters/offsetParam"
+        - $ref: "#/components/parameters/limitParam"
+      responses:
+        "200":
+          description: OK
+  /teams:
+    get:
+      summary: Gets a list of teams.
+      parameters:
+        - $ref: "#/components/parameters/offsetParam"
+        - $ref: "#/components/parameters/limitParam"
+      responses:
+        "200":
+          description: OK
+----
+
+=== Parameter Serialization
+
+OpenAPI supports arrays and objects in operation parameters (path, query, header, and cookie) and lets you specify how these parameters should be serialized.
+
+The serialization method is defined by `style` and `explode` keywords:
+
+* `style` defines how multiple values are delimited. Possible styles depend on parameter location - path, query, header or cookie.
+* `explode` (true/false) specifies whether arrays and objects should generate separate parameters for each array item or object property.
+
+==== Path Parameters
+
+Path parameters support the following `style` values:
+
+* **simple** - (default) comma-separated values. Corresponds to `{param_name}` URI template.
+* **label** - dot-prefixed values, also known as label expansion. Corresponds to the `.{param_name}` URI template.
+* **matrix** - semicolon-prefixed values, also known as path-style expansion. Corresponds to the `{;param_name}` URI template.
+
+The default serialization method is `style: simple` and `explode: false`.
+
+Given the path, `/users/{id}`, the path parameter `id` is serialized as follows:
+
+|===
+|style |explode |URI template| Primitive value id=5 | Array id = [3,4,5] | Object id = {“role”: “admin”, “firstName”: “Alex”
+
+|simple
+|false
+| `/users/{id}`
+| `/users/5`
+| `/users/3,4,5`
+| `/users/role,admin,firstName,Alex`
+|===
+
+
+
+
+
+
+
+
+
+
+
 
 
 
