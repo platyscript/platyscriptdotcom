@@ -14,6 +14,27 @@ TremorScript
 
 A dump of links, concepts and tools that I have come across while working with OpenApi.
 
-== The Specification
+== Specifications and DSLs
 
-A link to the specification https://swagger.io/docs/specification/v3_0/about/[The Specification] 
+* https://swagger.io/docs/specification/v3_0/about/[The OpenApi Specification^] 
+* https://spec.openapis.org/arazzo/v1.0.1.html[The Arazzo Specification^]
+* https://swagger.io/blog/the-arazzo-specification-a-deep-dive/[The Arazzo Specification - A Deep Dive^]
+* https://github.com/microsoft/typespec/[TypeSpec - A DSL for Api Design^].
+It is useful if you follow the Design-first philosophy where you design the Api first and then use the tools to generate the server and client side sdks and code.
+
+
+== Tools
+
+* https://github.com/Azure/data-api-builder[Data Api Builder^] - Data API builder (DAB) is an open-source, no-code tool that creates secure, full-featured REST and GraphQL endpoints for your database.
+* https://github.com/dotnet/dev-proxy[Dev Proxy^] - Dev Proxy is an API simulator that helps you effortlessly test your app beyond the happy path.
++
+.Features
+--
+* See how your app responds to API errors, without changing your app’s code, so that you can build more robust apps and don't lose customers' data.
+* Verify how your app handles API rate limits, so that you can avoid getting throttled and improve the user experience for your customers.
+* See how your app handles slow APIs, so that you can implement the necessary affordances, and make your app more user-friendly.
+* Quickly stand-up mock APIs without writing a line of code, so that you can focus on building your app instead of writing code you won't be shipping.
+* Improve your app with contextual guidance on how you use APIs, to make your app even better.
+--
+* https://github.com/OzzyCzech/mock-to-openapi[mock-to-openapi^] - Cli tool (and library) for converting JSON mock objects to OpenAPI schemas.
+* https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] - Plugin for converting OpenAPI 3.0 specs to the Postman Collection (v2) format  
