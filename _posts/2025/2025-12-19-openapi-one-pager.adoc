@@ -38,3 +38,8 @@ It is useful if you follow the Design-first philosophy where you design the Api 
 --
 * https://github.com/OzzyCzech/mock-to-openapi[mock-to-openapi^] - Cli tool (and library) for converting JSON mock objects to OpenAPI schemas.
 * https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] - Plugin for converting OpenAPI 3.0 specs to the Postman Collection (v2) format  
+
+== Published Open-Source Api's
+
+* https://github.com/OpenBankProject/OBP-API[OpenBankingProject^] 
+* https://github.com/openEHR/specifications-ITS-REST[OpenEHR^]
