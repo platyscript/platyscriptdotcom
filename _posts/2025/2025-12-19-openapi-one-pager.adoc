@@ -37,7 +37,10 @@ It is useful if you follow the Design-first philosophy where you design the Api 
 * Improve your app with contextual guidance on how you use APIs, to make your app even better.
 --
 * https://github.com/OzzyCzech/mock-to-openapi[mock-to-openapi^] - Cli tool (and library) for converting JSON mock objects to OpenAPI schemas.
-* https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] - Plugin for converting OpenAPI 3.0 specs to the Postman Collection (v2) format  
+* https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] - Plugin for converting OpenAPI 3.0 specs to the Postman Collection (v2) format.
+* https://github.com/danielgtaylor/apisprout[apisprout^] - Lightweight, blazing fast, cross-platform OpenAPI 3 mock server with validation.
+* https://github.com/stoplightio/prism[Prism^] - Turn any OpenAPI2/3 and Postman Collection file into an API server with mocking, transformations and validations.
+* https://github.com/Redocly/redocly-cli[Redocly*] - Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.
 
 == Published Open-Source Api's
 
