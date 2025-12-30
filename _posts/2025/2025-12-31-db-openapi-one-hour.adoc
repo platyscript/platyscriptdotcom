@@ -1,0 +1,17 @@
+= Expose your database as OpenApi/RestApi endpoints under an hour
+TremorScript
+:page-layout: post
+:page-category: general
+:page-tags: [open-api,csharp] 
+:source-language: csharp,yaml
+:page-show-toc: true
+:toclevels: 4
+:page-excerpt: A series of steps and tools that you can use to quickly expose your data as a RestApi/OpenApi endpoint.
+:sectlinks:
+:sectanchors:
+
+== Introduction
+
+This article details a list of steps and tools that can be use to quickly expose your data as a RestApi/OpenApi endpoint.
+
+== Specifications and DSLs
