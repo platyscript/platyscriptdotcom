@@ -40,7 +40,8 @@ It is useful if you follow the Design-first philosophy where you design the Api 
 * https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] - Plugin for converting OpenAPI 3.0 specs to the Postman Collection (v2) format.
 * https://github.com/danielgtaylor/apisprout[apisprout^] - Lightweight, blazing fast, cross-platform OpenAPI 3 mock server with validation.
 * https://github.com/stoplightio/prism[Prism^] - Turn any OpenAPI2/3 and Postman Collection file into an API server with mocking, transformations and validations.
-* https://github.com/Redocly/redocly-cli[Redocly*] - Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.
+* https://github.com/Redocly/redocly-cli[Redocly^] - Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.
+* https://github.com/microsoft/kiota[Kiota^] - Generate C# clients using openapi yaml/json files.
 
 == Published Open-Source Api's
 
