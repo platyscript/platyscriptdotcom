@@ -147,7 +147,7 @@ Execute the cmd file which will generate the `dab-config.json` file
 
 == Use Kiota to generate a C# API client
 
-` kiota generate -l CSharp -c AdventureWorksApiClient -n KiotaClient.AdventureWorks.Api -d ../openapi.yaml -o ./Client`
+`kiota generate -l CSharp -c AdventureWorksApiClient -n KiotaClient.AdventureWorks.Api -d ../openapi.yaml -o ./Client`
 
 == Source Code
 
