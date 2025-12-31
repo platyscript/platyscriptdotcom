@@ -1,17 +1,154 @@
-= Expose your database as OpenApi/RestApi endpoints under an hour
+= Generate OpenApi/RestApi endpoints for your database in under an hour
 TremorScript
 :page-layout: post
 :page-category: general
 :page-tags: [open-api,csharp] 
 :source-language: csharp,yaml
-:page-show-toc: true
-:toclevels: 4
 :page-excerpt: A series of steps and tools that you can use to quickly expose your data as a RestApi/OpenApi endpoint.
-:sectlinks:
-:sectanchors:
 
 == Introduction
 
-This article details a list of steps and tools that can be use to quickly expose your data as a RestApi/OpenApi endpoint.
+This article details a list of steps and tools that can be used to quickly expose your data as a RestApi/OpenApi endpoint.
 
-== Specifications and DSLs
+The following are the steps:-
+
+. Select a database. I am going to use the https://github.com/chriseaton/docker-adventureworks[AdventureWorks database^].
+. Use https://github.com/loresoft/EntityFrameworkCore.Generator[EntityFrameworkCore.Generator^] to generate the https://github.com/Azure/data-api-builder[Data Api Builder^] command file. Something like this:- https://github.com/Azure/data-api-builder/blob/main/samples/aspire/dab-config.cmd[data-config.cmd^].
+. Download the dotnet tool https://github.com/Azure/data-api-builder#2-install-the-dab-command-line[microsoft.dataapibuilder^].
+. Generate the https://github.com/Azure/data-api-builder/blob/main/samples/aspire/dab-config.json[dab-config.json^] from the cmd file.
+. Run the https://github.com/Azure/data-api-builder#7-run-data-api-builder[Data API Builder^].
+. Access the open-api yaml file using https://github.com/Azure/data-api-builder#8-access-your-data[http://localhost:5000/swagger]
+. Validate the generated yaml file using https://github.com/Redocly/redocly-cli[redocly^]. Sample command:- `redocly lint openapi.yaml`
+. Generate documentation - `redocly build-docs openapi.yaml`
+. Validate the generated yaml file again with https://github.com/danielgtaylor/apisprout[apisprout^]. Sample command:- `apisprout --validate-server --validate-request --watch openapi.yaml`.
+. Use https://github.com/stoplightio/prism[Prism^] to run a mock server. Sample command:- `stoplight/prism:4 mock -h 0.0.0.0 openapi.yaml --errors` to run a mock server.
+. Use https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] to generate a postman collection.
+. Test the application using Postman.
+. Use https://github.com/microsoft/kiota[Kiota^] to generate a C# api client.
+
+== Select a database
+
+Select your own database. 
+
+In my case, I use docker for the adventureworks database. 
+
+You can do the same by following https://github.com/chriseaton/docker-adventureworks[chriseaton/docker-adventureworks^].
+
+[source,bash]
+----
+docker run -p 1433:1433 \
+ -e 'ACCEPT_EULA=Y' \
+ -e 'MSSQL_SA_PASSWORD=My_password1' \
+ -d chriseaton/adventureworks:latest
+----
+
+
+== Generate and Execute the dab-config.cmd file
+
+Once you have the database up and running using Docker, make sure you can connect to it using SSMS or any other tool you use to connect to the database.
+
+We will now use the https://github.com/loresoft/EntityFrameworkCore.Generator[EntityFrameworkCore.Generator^] to generate the dab cmd file.
+
+Install the tool:- `dotnet tool install --global EntityFrameworkCore.Generator --prerelease`.
+
+Generate the dab-config.cmd file:- `efg generate -f .\entity-generation.yml`
+
+Below is the sample `entity-generation.yml` file. Make sure that the connection string is correct.
+
+You can delete the `Data` folder that gets generated and only keep the cmd folder.
+
+[source,yaml]
+----
+project:
+  namespace: 'Platy.AdventureWorks.Repository'
+  directory: .\
+  nullable: true
+  fileScopedNamespace: true
+database:
+  provider: SqlServer
+  connectionString: 'Server=localhost,1433;Database=AdventureWorks;User Id=sa;Password=My_password1;Encrypt=false'
+  schemas:
+    - HumanResources
+    - Person
+    - Production
+    - Purchasing
+    - Sales
+  # exclude tables or columns: Changed in v7.x
+  exclude:
+    # list of expressions for tables to exclude, source is Schema.TableName
+    tables:
+      - exact: Production.Document
+    # list of expressions for columns to exclude, source is Schema.TableName.ColumnName
+    columns:
+      - exact: Person.Address.SpatialLocation
+
+data:
+  entity:
+    namespace: '{Project.Namespace}.Data.Entities'
+    directory: '{Project.Directory}\Data\Entities'
+    document: true
+    entityNaming: Singular
+    relationshipNaming: Plural
+    mappingAttributes: true
+    prefixWithSchemaName: false
+    renaming:
+      # list of regular expressions to clean property names
+      properties:
+        - ^{Table.Name}(?=Id|Name)
+script:
+  # collection script template with current Model as a variable
+  # collection of script template with current Entity as a variable
+  entity:
+    - templatePath: '.\templates\yaml-entity.csx'           # path to script file
+      fileName: '{Entity.Name}.txt'               # filename to save script output
+      directory: '{Project.Directory}\cmd'   # directory to save script output
+      baseClass: DomainEntity
+      overwrite: true                                  # overwrite existing file
+      merge: true
+
+----
+
+Merge the txt files to generated the cmd file.  
+Here is the powershell command for that:- `Get-Content -Path *.txt | Set-Content dab-config.cmd`
+
+Add the following lines to the beginning of the cmd file.
+Make sure you add the correct connection string.
+
+[source,bash]
+----
+@echo off
+
+del /q dab-config.json 2>nul
+
+dab init --database-type mssql --connection-string "@env('MSSQL_CONNECTION_STRING')" --config dab-config.json --host-mode development
+----
+
+Execute the cmd file which will generate the `dab-config.json` file
+
+== Start the application
+
+`dab start --config dab-config.json --verbose`
+
+== Download the openapi file
+
+`http://localhost:5000/swagger`
+
+== Validate the openapi file
+
+`redocly lint openapi.yaml`
+
+== Generate the documentation
+
+`redocly build-docs openapi.yaml`
+
+== Generate the postman file
+
+`npx openapi2postmanv2 -s spec.yaml -o collection.json -p -O folderStrategy=Tags,includeAuthInfoInExample=false`
+
+== Use Kiota to generate a C# API client
+
+` kiota generate -l CSharp -c AdventureWorksApiClient -n KiotaClient.AdventureWorks.Api -d ../openapi.yaml -o ./Client`
+
+== Source Code
+
+https://github.com/platyscript/db-to-api[Github - db-to-api^]
