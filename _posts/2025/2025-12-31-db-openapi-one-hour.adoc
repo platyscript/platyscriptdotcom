@@ -20,8 +20,6 @@ The following are the steps:-
 . Access the open-api yaml file using https://github.com/Azure/data-api-builder#8-access-your-data[http://localhost:5000/swagger]
 . Validate the generated yaml file using https://github.com/Redocly/redocly-cli[redocly^]. Sample command:- `redocly lint openapi.yaml`
 . Generate documentation - `redocly build-docs openapi.yaml`
-. Validate the generated yaml file again with https://github.com/danielgtaylor/apisprout[apisprout^]. Sample command:- `apisprout --validate-server --validate-request --watch openapi.yaml`.
-. Use https://github.com/stoplightio/prism[Prism^] to run a mock server. Sample command:- `stoplight/prism:4 mock -h 0.0.0.0 openapi.yaml --errors` to run a mock server.
 . Use https://github.com/postmanlabs/openapi-to-postman[openapi-to-postman^] to generate a postman collection.
 . Test the application using Postman.
 . Use https://github.com/microsoft/kiota[Kiota^] to generate a C# api client.
@@ -53,65 +51,17 @@ Install the tool:- `dotnet tool install --global EntityFrameworkCore.Generator -
 
 Generate the dab-config.cmd file:- `efg generate -f .\entity-generation.yml`
 
-Below is the sample `entity-generation.yml` file. Make sure that the connection string is correct.
+The sample https://github.com/platyscript/db-to-api/blob/main/entity-generation.yml[entity-generation.yml^] file. 
+The sample https://github.com/platyscript/db-to-api/blob/main/templates/yaml-entity.csx[yaml-entity.csx^] file. 
+
+Make sure that the connection string is correct in the `entity-generation.yml` file.
 
 You can delete the `Data` folder that gets generated and only keep the cmd folder.
-
-[source,yaml]
-----
-project:
-  namespace: 'Platy.AdventureWorks.Repository'
-  directory: .\
-  nullable: true
-  fileScopedNamespace: true
-database:
-  provider: SqlServer
-  connectionString: 'Server=localhost,1433;Database=AdventureWorks;User Id=sa;Password=My_password1;Encrypt=false'
-  schemas:
-    - HumanResources
-    - Person
-    - Production
-    - Purchasing
-    - Sales
-  # exclude tables or columns: Changed in v7.x
-  exclude:
-    # list of expressions for tables to exclude, source is Schema.TableName
-    tables:
-      - exact: Production.Document
-    # list of expressions for columns to exclude, source is Schema.TableName.ColumnName
-    columns:
-      - exact: Person.Address.SpatialLocation
-
-data:
-  entity:
-    namespace: '{Project.Namespace}.Data.Entities'
-    directory: '{Project.Directory}\Data\Entities'
-    document: true
-    entityNaming: Singular
-    relationshipNaming: Plural
-    mappingAttributes: true
-    prefixWithSchemaName: false
-    renaming:
-      # list of regular expressions to clean property names
-      properties:
-        - ^{Table.Name}(?=Id|Name)
-script:
-  # collection script template with current Model as a variable
-  # collection of script template with current Entity as a variable
-  entity:
-    - templatePath: '.\templates\yaml-entity.csx'           # path to script file
-      fileName: '{Entity.Name}.txt'               # filename to save script output
-      directory: '{Project.Directory}\cmd'   # directory to save script output
-      baseClass: DomainEntity
-      overwrite: true                                  # overwrite existing file
-      merge: true
-
-----
 
 Merge the txt files to generated the cmd file.  
 Here is the powershell command for that:- `Get-Content -Path *.txt | Set-Content dab-config.cmd`
 
-Add the following lines to the beginning of the cmd file.
+Add the following lines at the top of the cmd file.
 Make sure you add the correct connection string.
 
 [source,bash]
