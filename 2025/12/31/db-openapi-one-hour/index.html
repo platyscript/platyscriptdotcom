@@ -90,12 +90,6 @@
 <p>Generate documentation - <code>redocly build-docs openapi.yaml</code></p>
 </li>
 <li>
-<p>Validate the generated yaml file again with <a href="https://github.com/danielgtaylor/apisprout" target="_blank" rel="noopener">apisprout</a>. Sample command:- <code>apisprout --validate-server --validate-request --watch openapi.yaml</code>.</p>
-</li>
-<li>
-<p>Use <a href="https://github.com/stoplightio/prism" target="_blank" rel="noopener">Prism</a> to run a mock server. Sample command:- <code>stoplight/prism:4 mock -h 0.0.0.0 openapi.yaml --errors</code> to run a mock server.</p>
-</li>
-<li>
 <p>Use <a href="https://github.com/postmanlabs/openapi-to-postman" target="_blank" rel="noopener">openapi-to-postman</a> to generate a postman collection.</p>
 </li>
 <li>
@@ -146,67 +140,21 @@
 <p>Generate the dab-config.cmd file:- <code>efg generate -f .\entity-generation.yml</code></p>
 </div>
 <div class="paragraph">
-<p>Below is the sample <code>entity-generation.yml</code> file. Make sure that the connection string is correct.</p>
+<p>The sample <a href="https://github.com/platyscript/db-to-api/blob/main/entity-generation.yml" target="_blank" rel="noopener">entity-generation.yml</a> file.
+The sample <a href="https://github.com/platyscript/db-to-api/blob/main/templates/yaml-entity.csx" target="_blank" rel="noopener">yaml-entity.csx</a> file.</p>
+</div>
+<div class="paragraph">
+<p>Make sure that the connection string is correct in the <code>entity-generation.yml</code> file.</p>
 </div>
 <div class="paragraph">
 <p>You can delete the <code>Data</code> folder that gets generated and only keep the cmd folder.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="pygments highlight"><code data-lang="yaml"><span></span><span class="tok-nt">project</span><span class="tok-p">:</span>
-<span class="tok-w">  </span><span class="tok-nt">namespace</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;Platy.AdventureWorks.Repository&#39;</span>
-<span class="tok-w">  </span><span class="tok-nt">directory</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">.\</span>
-<span class="tok-w">  </span><span class="tok-nt">nullable</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span>
-<span class="tok-w">  </span><span class="tok-nt">fileScopedNamespace</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span>
-<span class="tok-nt">database</span><span class="tok-p">:</span>
-<span class="tok-w">  </span><span class="tok-nt">provider</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">SqlServer</span>
-<span class="tok-w">  </span><span class="tok-nt">connectionString</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;Server=localhost,1433;Database=AdventureWorks;User</span><span class="tok-nv"> </span><span class="tok-s">Id=sa;Password=My_password1;Encrypt=false&#39;</span>
-<span class="tok-w">  </span><span class="tok-nt">schemas</span><span class="tok-p">:</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">HumanResources</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Person</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Production</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Purchasing</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Sales</span>
-<span class="tok-w">  </span><span class="tok-c1"># exclude tables or columns: Changed in v7.x</span>
-<span class="tok-w">  </span><span class="tok-nt">exclude</span><span class="tok-p">:</span>
-<span class="tok-w">    </span><span class="tok-c1"># list of expressions for tables to exclude, source is Schema.TableName</span>
-<span class="tok-w">    </span><span class="tok-nt">tables</span><span class="tok-p">:</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">exact</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Production.Document</span>
-<span class="tok-w">    </span><span class="tok-c1"># list of expressions for columns to exclude, source is Schema.TableName.ColumnName</span>
-<span class="tok-w">    </span><span class="tok-nt">columns</span><span class="tok-p">:</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">exact</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Person.Address.SpatialLocation</span>
-
-<span class="tok-nt">data</span><span class="tok-p">:</span>
-<span class="tok-w">  </span><span class="tok-nt">entity</span><span class="tok-p">:</span>
-<span class="tok-w">    </span><span class="tok-nt">namespace</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;{Project.Namespace}.Data.Entities&#39;</span>
-<span class="tok-w">    </span><span class="tok-nt">directory</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;{Project.Directory}\Data\Entities&#39;</span>
-<span class="tok-w">    </span><span class="tok-nt">document</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span>
-<span class="tok-w">    </span><span class="tok-nt">entityNaming</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Singular</span>
-<span class="tok-w">    </span><span class="tok-nt">relationshipNaming</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Plural</span>
-<span class="tok-w">    </span><span class="tok-nt">mappingAttributes</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span>
-<span class="tok-w">    </span><span class="tok-nt">prefixWithSchemaName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">false</span>
-<span class="tok-w">    </span><span class="tok-nt">renaming</span><span class="tok-p">:</span>
-<span class="tok-w">      </span><span class="tok-c1"># list of regular expressions to clean property names</span>
-<span class="tok-w">      </span><span class="tok-nt">properties</span><span class="tok-p">:</span>
-<span class="tok-w">        </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">^{Table.Name}(?=Id|Name)</span>
-<span class="tok-nt">script</span><span class="tok-p">:</span>
-<span class="tok-w">  </span><span class="tok-c1"># collection script template with current Model as a variable</span>
-<span class="tok-w">  </span><span class="tok-c1"># collection of script template with current Entity as a variable</span>
-<span class="tok-w">  </span><span class="tok-nt">entity</span><span class="tok-p">:</span>
-<span class="tok-w">    </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">templatePath</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;.\templates\yaml-entity.csx&#39;</span><span class="tok-w">           </span><span class="tok-c1"># path to script file</span>
-<span class="tok-w">      </span><span class="tok-nt">fileName</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;{Entity.Name}.txt&#39;</span><span class="tok-w">               </span><span class="tok-c1"># filename to save script output</span>
-<span class="tok-w">      </span><span class="tok-nt">directory</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&#39;{Project.Directory}\cmd&#39;</span><span class="tok-w">   </span><span class="tok-c1"># directory to save script output</span>
-<span class="tok-w">      </span><span class="tok-nt">baseClass</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">DomainEntity</span>
-<span class="tok-w">      </span><span class="tok-nt">overwrite</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span><span class="tok-w">                                  </span><span class="tok-c1"># overwrite existing file</span>
-<span class="tok-w">      </span><span class="tok-nt">merge</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">true</span></code></pre>
-</div>
 </div>
 <div class="paragraph">
 <p>Merge the txt files to generated the cmd file.
 Here is the powershell command for that:- <code>Get-Content -Path *.txt | Set-Content dab-config.cmd</code></p>
 </div>
 <div class="paragraph">
-<p>Add the following lines to the beginning of the cmd file.
+<p>Add the following lines at the top of the cmd file.
 Make sure you add the correct connection string.</p>
 </div>
 <div class="listingblock">
