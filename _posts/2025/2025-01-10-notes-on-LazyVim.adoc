@@ -13,27 +13,27 @@ To setup lazyvim for development:- https://lazyvim-ambitious-devs.phillips.codes
 
 == Registers
 
-Insert mode: `Ctrl+r`
-Normal mode: `"`
+* Insert mode: `Ctrl+r`
+* Normal mode: `"`
 
 == Movement
 
-Scroll Down: `Ctrl-D` (Move down)
-Scroll Up: `Ctrl-U` (Move Up)
-Scroll Down: `Ctrl+e` (Scrolls down adding whitespace if end of file)
+* Scroll Down: `Ctrl-D` (Move down)
+* Scroll Up: `Ctrl-U` (Move Up)
+* Scroll Down: `Ctrl+e` (Scrolls down adding whitespace if end of file)
 
 == Jump History
 
-`Ctrl+o`: Jump back into history. Jump to the place I jumped from.
-`Ctrl+i`: Jump forward in history
+* `Ctrl+o`: Jump back into history. Jump to the place I jumped from.
+* `Ctrl+i`: Jump forward in history
 
 == pwd and root 
 
-`cwd` - refers to the directory the terminal was in when you typed nvim to open the editor.
-`cd` - Command that can change the cwd.
-`lcd` - Command that change the current windows directory. lcd stands for `local change directory`.
-`<space><space>` - opens the current root directory.
-`<space>fF` - opens the current working directory mode.
+* `cwd` - refers to the directory the terminal was in when you typed nvim to open the editor.
+* `cd` - Command that can change the cwd.
+* `lcd` - Command that change the current windows directory. lcd stands for `local change directory`.
+* `<space><space>` - opens the current root directory.
+* `<space>fF` - opens the current working directory mode.
 
 The root directory is the directory that the LSP infers is the "home" directory of the currently open file.
 Some Lsp's look for the presence of the .git folder as the "root" project's workspace.
