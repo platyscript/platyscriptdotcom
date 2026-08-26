@@ -55,13 +55,62 @@
   <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
+<li><a href="#registers">Registers</a></li>
+<li><a href="#movement">Movement</a></li>
+<li><a href="#jump-history">Jump History</a></li>
+<li><a href="#pwd-and-root">pwd and root</a></li>
 <li><a href="#custom-plugin-edits">Custom Plugin Edits:</a></li>
+<li><a href="#fzf-lua">fzf.lua</a></li>
 </ul>
 </div>
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
 <p>To setup lazyvim for development:- <a href="https://lazyvim-ambitious-devs.phillips.codes/">Lazy Vim for Ambitious developers</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registers">Registers</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Insert mode: <code>Ctrl+r</code>
+Normal mode: <code>"</code></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="movement">Movement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scroll Down: <code>Ctrl-D</code> (Move down)
+Scroll Up: <code>Ctrl-U</code> (Move Up)
+Scroll Down: <code>Ctrl+e</code> (Scrolls down adding whitespace if end of file)</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jump-history">Jump History</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>Ctrl+o</code>: Jump back into history. Jump to the place I jumped from.
+<code>Ctrl+i</code>: Jump forward in history</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="pwd-and-root">pwd and root</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>cwd</code> - refers to the directory the terminal was in when you typed nvim to open the editor.
+<code>cd</code> - Command that can change the cwd.
+<code>lcd</code> - Command that change the current windows directory. lcd stands for <code>local change directory</code>.
+<code>&lt;space&gt;&lt;space&gt;</code> - opens the current root directory.
+<code>&lt;space&gt;fF</code> - opens the current working directory mode.</p>
+</div>
+<div class="paragraph">
+<p>The root directory is the directory that the LSP infers is the "home" directory of the currently open file.
+Some Lsp&#8217;s look for the presence of the .git folder as the "root" project&#8217;s workspace.</p>
 </div>
 </div>
 </div>
@@ -93,8 +142,11 @@
 </div>
 </div>
 </div>
-<div class="sect2">
-<h3 id="fzf-lua">fzf.lua</h3>
+</div>
+</div>
+<div class="sect1">
+<h2 id="fzf-lua">fzf.lua</h2>
+<div class="sectionbody">
 <div class="listingblock">
 <div class="content">
 <pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
@@ -109,7 +161,6 @@
     <span class="tok-kr">end</span><span class="tok-p">,</span>
   <span class="tok-p">},</span>
 <span class="tok-p">}</span></code></pre>
-</div>
 </div>
 </div>
 <div class="sect2">
@@ -131,7 +182,7 @@
 <div class="content">
 <pre class="pygments highlight"><code data-lang="lua"><span></span><span class="tok-kr">return</span> <span class="tok-p">{</span>
   <span class="tok-p">{</span>
-    <span class="tok-s2">&quot;echasnovski/mini.files&quot;</span><span class="tok-p">,</span>
+    <span class="tok-s2">&quot;echasnovski#/mini.files&quot;</span><span class="tok-p">,</span>
     <span class="tok-n">opts</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
       <span class="tok-n">windows</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
         <span class="tok-c1">-- Width of preview window</span>
