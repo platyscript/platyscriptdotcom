@@ -1,0 +1,295 @@
+= Building a Pdf from Scratch
+TremorScript
+:page-layout: post
+:page-category: document-formats 
+:page-tags: [pdf] 
+:page-excerpt: A step-by-step guide to building a pdf. Starting with a simple pdf and gradually adding more elements to it. 
+:toc:
+:toclevels: 2
+
+== A simple PDF document
+
+.A simple pdf document
+----
+%PDF-1.1
+%âãÏÓ
+1 0 obj 
+<<
+/Kids [2 0 R]
+/Count 1
+/Type /Pages
+>>
+endobj 
+2 0 obj 
+<<
+/Parent 1 0 R
+/Resources 3 0 R
+/MediaBox [0 0 612 792]
+/Contents [4 0 R]
+/Type /Page
+>>
+endobj 
+3 0 obj 
+<<
+/Font 
+<<
+/F0 
+<<
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Type /Font
+>>
+>>
+>>
+endobj 
+4 0 obj 
+<<
+/Length 65
+>>
+stream
+1. 0. 0. 1. 50. 700. cm
+BT
+  /F0 36. Tf
+  (Hello, World!) Tj
+ET 
+
+endstream 
+endobj 
+5 0 obj 
+<<
+/Pages 1 0 R
+/Type /Catalog
+>>
+endobj xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000074 00000 n 
+0000000182 00000 n 
+0000000281 00000 n 
+0000000399 00000 n 
+trailer
+
+<<
+/Root 5 0 R
+/Size 6
+>>
+startxref
+449
+%%EOF
+
+----
+
+
+== Basic PDF Structure
+
+A simple valid pdf contains 4 parts.
+
+* The _header_ gives the PDF version number.
+* The _body_ contains the pages, the graphical content etc, all encoded as a series of objects.
+* The _cross reference table_ lists the position of each object within the file, to facilitate random access.
+* The _trailer_ including the _trailer dictionary_ helps locate each part of the file and lists various
+pieces of metadata which can be read without processing the whole file.
+
+=== Header
+
+* Starts with the pdf version number - `%PDF-1.1`. `%` is a comment.
+* A string of characters whose ascii code is greater than 127 -> `%âãÏÓ`. +
+This helps ensure that all programs treat the pdf file as a binary file.
+
+=== Body
+
+* Starts with `1 0 obj`.
+* Ends with `endobj`.
+* The object number is `1`. 
+* The generation number is `0`.
+
+=== Cross Reference
+
+* Starts with `xref`.
+* Lists the byte offset of each object in the file body.
+* Allows random access of the objects in the body.
+* Every object in a PDF file has an object number and a _generation number_.
+** _Generation numbers_ are used when a cross reference table entry is reused.
+
+=== Trailer
+
+* Starts with the `trailer`.
+* Followed by the _trailer dictionary_, which contains at least the:-
+** `/Size` - the number of entries in the cross reference table.
+** `/Root` - the object number of the _document catalog_, which is the root element of the graph of objects in the body.
+
+=== End of File
+
+* The trailer is followed by `startxref`, a line with a single number (the byte offset of the start of the cross-reference table).
+* `%%EOF`, which signals the end of the PDF file.
+
+=== Graphs
+
+* A pdf file is a collection of objects that form a graph.
+* Nodes are PDF objects and links are indirect references.
+* Reading a PDF document is the process of creating a graph of the PDF objects in a file.
+* This graph is _directed_, links only go one way.
+
+=== Incremental Update
+
+* A file can be updated incrementally by appending modifications to the end of the file.
+* The update constitutes the new or changed objects, and an update to the cross-reference table.
+* This means saving the changes takes less time, but the file may become bloated (because objects which are no longer needed cannot be deleted).
+* A new trailer is added, containing all the entries from the previous trailer, with a `/Prev` entry giving the byte offset of the previous cross-reference table.
+* A file which has been incrementally updated will have multiple trailer dictionaries and end-of-file markers.
+* A PDF application can read the cross-reference sections in reverse order to build up a list of the latest versions of each object in the file.
+* Objects which have been replaced keep the same object number.
+
+=== Linearized PDF
+
+* A linearized PDF, helps applications to load the file on networks that are slow.
+* A linearized PDF file can be reorganized by the presence of a _linearization dictionary_ at the top of the file.
+
+== How to read a PDF file
+
+To convert a pdf file from a flat series of bytes into a graph of objects in memory, the following steps are required:-
+
+* Read the PDF header and retrieve its version number.
+* Search for the end of file.
+* The trailer dictionary can now be read, and the byte offset of the start of the cross-reference table retrieved.
+* The cross-reference table can now be read. We now know where each object in the file is.
+* At this stage, all the objects can be read and parsed or until each object is actually needed.
+* We can now use the data, extracting pages, parsing graphical content, extracting metadata, and so on.
+
+=== PDF Object
+
+A PDF object can be:
+
+* Null
+* Boolean of bool
+* Integer of int
+* Real of real
+* String of string
+* Name of string
+* Array of pdfobject array
+* Dictionary of (string, pdfobject) array
+* Stream of (pdfobject, bytes)
+* Indirect of int
+
+Example, `<< /Kids [2 0 R] /Count 1 /Type /Pages >>` might be represented as:
+
+----
+Dictionary
+  ((Name (/Kids), Array (Indirect 2)),
+   (Name (/Count), Integer (1)),
+   (Name (/Type), Name (/Pages)))
+----
+
+== How to write PDF file
+
+Writing a PDF file is very fast, since it amounts to little more than flatenning the object graph to a series of bytes.
+
+* Output the header.
+* Remove any objects which are not referenced by any other object in the PDF. This avoids writing objects which are no longer needed.
+* Renumber the objects so they run from `1` to `n` where `n` is the number of objects in the file.
+* Output the objects one by one, starting with object number one, recording the byte offset of each for the cross-reference table.
+* Write the cross-reference table.
+* Write the trailer, trailer dictionary, and end-of-file marker.
+
+
+== Logical Structure of PDF
+
+image::../../assets/img/logical-structure-pdf.png["Logical Structure of PDF"]
+
+
+=== Trailer Dictionary
+
+The trailer dictionary is one of the first things to be processed when a program wants to read a PDF document.
+
+It contains the entries allowing the cross-reference table - and thus the file's objects - to be read.
+
+.Entries in a trailer dictionary (* denotes required entry)
+[%autowidth%header,cols="1,1,1"]
+|===
+| Key | Value type | Value 
+
+| `/Size` ^^ *
+| Integer
+| Total number of entries in the file's cross-reference table (usually equal to the number of objects in the file plus one)
+
+| `/Root` ^^ *
+| Indirect reference to dictionary
+| The document catalog
+
+| `/Info`
+| Indirect reference to dictionary
+| The document's document information dictionary
+
+| `/ID`
+| Array of two strings
+| Uniquely identifies a file within a workflow.
+The first string is decided when the file is created, the second modified by workflow systems when they modify the file.
+|===
+
+.Example of a trailer dictionary
+----
+<<
+   /Size 421
+   /Root 377 0 R
+   /Info 375 0 R
+   /ID [<75ff22189ceac848dfa2afec93deee03> <057928614d9711db835e000d937095a2>]
+>>
+----
+
+After reading the trailer dictionary, we process the document information dictionary and the document catalog.
+
+=== Document Information Dictionary
+
+The document information dictionary contains the creation and modification dates of the file, together with some simple metadata.
+
+.Entries in a document information dictionary
+[%autowidth%header,cols="1,1,1"]
+|===
+| Key | Value type | Value 
+
+| `/Title`
+| text string 
+| The document's title. Note that this has nothing to do with any title displayed on the first page.
+
+| `/Subject`
+| text string
+| The subject of the document. This is just metadata with no particular rules about content.
+
+| `/Keywords`
+| text string
+| Keywords associated with this document.
+
+| `/Author`
+| text string
+| The name of the author of the document.
+
+| `/CreationDate`
+| date string
+| The date the document was created.
+
+| `/ModDate`
+| date string
+| The date the document was last modified.
+
+| `/Creator`
+| text string
+| The name of the program that originally created the document, if it started as another format.
+
+| `/Producer`
+| text string
+| The name of the program which converted this file to pdf, if it started as another format.
+|===
+
+
+.Typical document information dictionary
+----
+<<
+   /ModDate (D:20060926213913+02'00')
+   /CreationDate (D:20060926213913+02'00')
+   /Title (catalogueproduit-UK.qxd)
+   /Creator (QuarkXPress: pictwpstops filter 1.0)
+   /Producer (Acrobat Distiller 6.0 for Macintosh)
+   /Author (James Smith)
+>>
+----
