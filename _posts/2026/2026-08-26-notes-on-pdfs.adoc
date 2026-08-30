@@ -133,12 +133,13 @@ This helps ensure that all programs treat the pdf file as a binary file.
 
 === Incremental Update
 
-* A file can be updated incrementally by appending modifications to the end of the file.
-* The update constitutes the new or changed objects, and an update to the cross-reference table.
-* This means saving the changes takes less time, but the file may become bloated (because objects which are no longer needed cannot be deleted).
-* A new trailer is added, containing all the entries from the previous trailer, with a `/Prev` entry giving the byte offset of the previous cross-reference table.
-* A file which has been incrementally updated will have multiple trailer dictionaries and end-of-file markers.
-* A PDF application can read the cross-reference sections in reverse order to build up a list of the latest versions of each object in the file.
+* Modifications can be appended to the end of the file.
+* An update constitues the new or changed objects plus the corresponding update to the cross-reference table.
+* Saving changes takes less time, however, the file may become bloated.
+* A new trailer is added containing all the entries from the previous trailer along with a `/Prev` entry.
+* The `/Prev` entry contains the byte offset of the previous cross-reference table.
+* File which are incrementally updated will contain multiple trailer dictionaries and end-of-file markers.
+* A PDF application reads the cross-reference sections in reverse order to build up a list of the latest versions of each object in the file.
 * Objects which have been replaced keep the same object number.
 
 === Linearized PDF
@@ -152,9 +153,9 @@ To convert a pdf file from a flat series of bytes into a graph of objects in mem
 
 * Read the PDF header and retrieve its version number.
 * Search for the end of file.
-* The trailer dictionary can now be read, and the byte offset of the start of the cross-reference table retrieved.
-* The cross-reference table can now be read. We now know where each object in the file is.
-* At this stage, all the objects can be read and parsed or until each object is actually needed.
+* Read the trailer dictionary and the byte offset to the start of the cross-reference table.
+* Read the cross-reference table. We now know where each object in the file is.
+* All objects can be read and parsed immediately or until each object is actually needed.
 * We can now use the data, extracting pages, parsing graphical content, extracting metadata, and so on.
 
 === PDF Object
@@ -200,20 +201,22 @@ image::../../assets/img/logical-structure-pdf.png["Logical Structure of PDF"]
 
 === Trailer Dictionary
 
-The trailer dictionary is one of the first things to be processed when a program wants to read a PDF document.
+* One of the first things to be processed when a program wants to read a PDF document.
 
-It contains the entries allowing the cross-reference table - and thus the file's objects - to be read.
+* Contains the byte offset to the cross-reference table - and thus the file's objects - to be read.
+
+* The _document information dictionary_ and the _document catalog_ are processed next.
 
 .Entries in a trailer dictionary (* denotes required entry)
-[%autowidth%header,cols="1,1,1"]
+[cols="15%,25%,60%"]
 |===
 | Key | Value type | Value 
 
-| `/Size` ^^ *
+| `/Size`^*^
 | Integer
 | Total number of entries in the file's cross-reference table (usually equal to the number of objects in the file plus one)
 
-| `/Root` ^^ *
+| `/Root`^*^
 | Indirect reference to dictionary
 | The document catalog
 
@@ -237,14 +240,13 @@ The first string is decided when the file is created, the second modified by wor
 >>
 ----
 
-After reading the trailer dictionary, we process the document information dictionary and the document catalog.
 
 === Document Information Dictionary
 
 The document information dictionary contains the creation and modification dates of the file, together with some simple metadata.
 
 .Entries in a document information dictionary
-[%autowidth%header,cols="1,1,1"]
+[cols="20%,20%,60%"]
 |===
 | Key | Value type | Value 
 
@@ -293,3 +295,164 @@ The document information dictionary contains the creation and modification dates
    /Author (James Smith)
 >>
 ----
+
+=== Document Catalog
+
+* It is the root object of the main object graph.
+* All other objects may be reached through indirect references.
+
+.Document Catalog
+[cols="1,1,1"]
+|===
+| Key | Value Type | Value 
+
+| `/Type`^*^
+| name
+| Must be `Catalog`
+
+| `/Pages`^*^
+| Indirect reference to dictionary 
+| The root node of the page tree.
+
+| `/PageLabels`
+| number tree
+| A number tree giving the page labels for this document.
+This mechanism allows for pages to have more compilicated numbering.
+For example, the preface of a book may be numbered i,ii,iii..., whilst the main content starts with
+1, 2, 3...These labels are displayed in PDF viewers and have nothing to do with printed output.
+
+| `/Names`
+| dictionary
+| The name dictionary. This contains various _name trees_, which map names to entities, to prevent having to use
+object numbers to reference them directly.
+
+| `/Dests`
+| dictionary
+| A dictionary mapping names to destinations. A destination is a description of a place within a PDF document to which a hyperlink sends the user.
+
+| `/ViewerPreference`
+| dictionary
+| This dictionary allows flags to specify the behaviour of the PDF viewer when the document is viewed on screen,
+such as the page it is opened on, the initial viewing scale and so on.
+
+| `/ViewerPreference`
+| dictionary
+| This dictionary allows flags to specify the behaviour of the PDF viewer when the document is viewed on screen,
+such as the page it is opened on, the initial viewing scale and so on.
+
+| `/PageLayout`
+| name
+| Specifies the page layout to be used by PDF viewers.
+Values are `/SinglePage`, `/OneColumn`, `/TwoColumnLeft`, `/TwoColumnRight`, `/TwoPageLeft`, `/TwoPageRight`.
+Default is `/SinglePage`.
+
+| `/PageMode`
+| name
+| Specifies the page mode to be used by PDF viewers.
+Values are `/UseNone`, `/UseOutlines`, `/UseThumbs`, `/FullScreen`, `/UseOC`, `/UseAttachments`.
+Default is `/UseNone`.
+
+| `/Outlines`
+| Indirect reference to dictionary
+| The outline dictionary is the root of the _document outline_, commonly known as the bookmarks.
+
+| `/Metadata`
+| Indirect reference to stream
+| The outline dictionary is the root of the _document outline_, commonly known as the bookmarks.
+|===
+
+=== Page and Page Trees
+
+* A _page tree_, brings together instructions for drawing the graphical and textual content.
+* It includes the page size, together with a number of other _boxes_ defining cropping and so forth.
+
+.Entries in a page dictionary
+[cols="1,1,1"]
+|===
+| Key | Value Type | Value
+
+| `/Type` ^*^
+| name
+| Must be `/Page`
+
+| `/Parent` ^*^
+| Indirect reference to dictionary
+| The parent node of this node in the page tree.
+
+| `/Resources`
+| dictionary
+| The page's resources(fonts, images, and so on).
+If this entry is omitted entirely, the resources are inherited from the parent node in the page tree.
+If there are really no resources, include this entry but use an empty dictionary.
+
+| `/Contents`
+| Indirect reference to stream or array of such references
+| The graphical content of the page in one or more sections.
+If this entry is missing, the page is empty.
+
+| `/Rotate`
+| integer
+| The viewing rotation of the page in degrees, clockwise from the north.
+Value must be multiple of 90.
+Default value is 0.
+This applies to both viewing and printing.
+If this entry is missing, its value is inherited from its parent node in the page tree.
+
+| `/MediaBox`
+| rectangle
+| The page's media box (the size of its media, i.e, paper).
+For most purposes, the page size.
+If this entry is missing, it is inherited from its parent node in the page tree.
+
+| `/CropBox`
+| rectangle
+| The page's crop box. This defines the region of the page visible by default when a page is displayed or printed.
+If absent, its value is defined to be the same as the media box.
+|===
+
+==== Rectangle
+
+* The _rectangle_ data structure for the _media box_ and the other boxes is an array of four numbers.
+* These define the diagonally opposite corners of the rectangle.
+* The first two elements of the array being the x and y co-ordinates of one corner.
+* The latter two elements being those of the other.
+* Normally, the lower-left and upper-right corners are given.
+* The example below defines a 500 by 800 point page with a crop box removing 100 points on each side of the page.
+
+. MediaBox example
+----
+/MediaBox [0 0 500 800]
+/CropBox [100 100 400 700]
+----
+
+==== Pages
+
+* Pages are linked together using a _page tree_.
+* This tree structure makes it faster to find a given page in a document with hundreds or thousands of pages.
+* Good PDF applications build a balanced tree(one with the minimum height for the number of nodes).
+* This ensures that a particular page can be located quickly.
+* The nodes with no children are the pages themselves.
+
+image::../../assets/img/page-tree.png["A page tree for seven pages."]
+
+.Pdf objects used to build the page tree
+====
+//Root node
+1 0 obj 
+<< /Type /Pages /Kids /[2 0 R 3 0 R 4 0 R] /Count 7 >>
+endobj
+
+//Intermediate node
+2 0 obj
+<< /Type /Pages /Kids /[5 0 R 6 0 R 7 0 R] /Parent 1 0 R /Count 3>>
+endobj
+
+//Intermediate node
+3 0 obj
+<< /Type /Pages /Kids /[8 0 R 9 0 R 10 0 R] /Parent 1 0 R /Count 3>>
+endobj
+
+// Page 7
+
+====
+
