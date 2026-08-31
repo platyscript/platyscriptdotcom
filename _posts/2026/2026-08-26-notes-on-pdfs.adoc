@@ -302,7 +302,7 @@ The document information dictionary contains the creation and modification dates
 * All other objects may be reached through indirect references.
 
 .Document Catalog
-[cols="1,1,1"]
+[%autowidth]
 |===
 | Key | Value Type | Value 
 
@@ -358,16 +358,101 @@ Default is `/UseNone`.
 
 | `/Metadata`
 | Indirect reference to stream
-| The outline dictionary is the root of the _document outline_, commonly known as the bookmarks.
+| The document's XMP metadata.
 |===
 
-=== Page and Page Trees
+=== Pages and Page Tree
 
-* A _page tree_, brings together instructions for drawing the graphical and textual content.
-* It includes the page size, together with a number of other _boxes_ defining cropping and so forth.
+* Pages are linked together using a _page tree_.
+* This tree structure makes it faster to find a given page in a document with hundreds or thousands of pages.
+* Good PDF applications build a balanced tree (one with the minimum height for the number of nodes).
+* This ensures that a particular page can be located quickly.
+* The nodes with no children are the pages themselves.
+* In the following tree, any page can be found at most two indirect references away from the root node.
+
+image::../../assets/img/page-tree.png["A page tree for seven pages."]
+
+.Pdf objects used to build the page tree
+----
+//Root node
+1 0 obj 
+<< /Type /Pages /Kids /[2 0 R 3 0 R 4 0 R] /Count 7 >>
+endobj
+
+//Intermediate node
+2 0 obj
+<< /Type /Pages /Kids /[5 0 R 6 0 R 7 0 R] /Parent 1 0 R /Count 3>>
+endobj
+
+//Intermediate node
+3 0 obj
+<< /Type /Pages /Kids /[8 0 R 9 0 R 10 0 R] /Parent 1 0 R /Count 3>>
+endobj
+
+// Page 7
+4 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 1
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 2
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 3
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 4
+8 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 5
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+
+// Page 6
+10 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 500 500] /Resources << >> >>
+endobj
+----
+
+=== Page Tree Node
+.Entries in an intermediate or root page tree node
+[cols="1,1,1"]
+|===
+| Key | Value type | Value
+
+|`/Type` ^*^
+| name
+| Must be Pages
+
+|`/Kids` ^*^
+| array of indirect references
+| The immediate child page-tree nodes of this node.
+
+| `/Count` ^*^
+| integer
+| The number of page nodes (not other page tree node) which are eventual children of this node.
+
+| `/Parent`
+| indirect reference to page tree node
+| Reference to the parent of this node (the node of which this is a child).
+Must be present if not the root node of the page tree.
+|===
+
+=== Page Node 
 
 .Entries in a page dictionary
-[cols="1,1,1"]
+[%autowidth]
 |===
 | Key | Value Type | Value
 
@@ -425,34 +510,26 @@ If absent, its value is defined to be the same as the media box.
 /CropBox [100 100 400 700]
 ----
 
-==== Pages
+===
 
-* Pages are linked together using a _page tree_.
-* This tree structure makes it faster to find a given page in a document with hundreds or thousands of pages.
-* Good PDF applications build a balanced tree(one with the minimum height for the number of nodes).
-* This ensures that a particular page can be located quickly.
-* The nodes with no children are the pages themselves.
+=== Text Strings
 
-image::../../assets/img/page-tree.png["A page tree for seven pages."]
+* Strings outside of the actual textual content of a page are known as _text strings_.
+* They are encoded using either _PDFDocEncoding_ or Unicode.
+* _PDFDocEncoding_ is based on the ISO Latin-1 Encoding.
+* Text strings which are encoded as Unicode are distinguised by looking at the first two bytes: these will be 254 followed by 255.
+* This is the Unicode byte-order marker `U+FEFF`, which indicates the UTF16BE encoding.
+* This means a _PDFDocEncoding_ string can't begin with `þ`(254) followed by `ÿ`(255), but this is unlikely to occur in any reasonable circumstance.
 
-.Pdf objects used to build the page tree
-====
-//Root node
-1 0 obj 
-<< /Type /Pages /Kids /[2 0 R 3 0 R 4 0 R] /Count 7 >>
-endobj
+=== Dates
 
-//Intermediate node
-2 0 obj
-<< /Type /Pages /Kids /[5 0 R 6 0 R 7 0 R] /Parent 1 0 R /Count 3>>
-endobj
-
-//Intermediate node
-3 0 obj
-<< /Type /Pages /Kids /[8 0 R 9 0 R 10 0 R] /Parent 1 0 R /Count 3>>
-endobj
-
-// Page 7
-
-====
-
+* The creation and modification dates `/CreationDate` and `/ModDate` in the document information dictionary are examples of the PDF date format, which encodes a date in the string
+including information about the time zone.
+* Date format:- `(D:YYYYMMDDHHmmSSOHH'mm')`
+** `O` stands for the relationship of local time to Universal time
+*** `+` signifies local time is later than Universal time
+*** `-` signifies local time is earlier than Universal time
+*** `z` signifies eqaual to Universal time
+* All parts of the date after the year are optional.
+* The default values for DD and MM is 01, for all other parts, the default is zeros.
+* `(D:20060926213913+02'00')` represents September 26th 2006 at 9:39:13 p.m, in a time zone two hours ahead of Universal Time.
