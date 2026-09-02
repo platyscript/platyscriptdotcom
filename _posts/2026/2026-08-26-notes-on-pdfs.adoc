@@ -201,7 +201,7 @@ image::../../assets/img/logical-structure-pdf.png["Logical Structure of PDF"]
 
 === Trailer Dictionary
 
-* One of the first things to be processed when a program wants to read a PDF document.
+* The first thing to be processed when a program wants to read a PDF document.
 
 * Contains the byte offset to the cross-reference table - and thus the file's objects - to be read.
 
@@ -533,3 +533,61 @@ including information about the time zone.
 * All parts of the date after the year are optional.
 * The default values for DD and MM is 01, for all other parts, the default is zeros.
 * `(D:20060926213913+02'00')` represents September 26th 2006 at 9:39:13 p.m, in a time zone two hours ahead of Universal Time.
+
+
+== Graphics
+
+== Texts and Fonts
+
+=== Text State
+
+The text state parameters and the operators which modify them are summarized in the table below.
+
+.Text state parameters and their operands
+[%autowidth%header,cols="1,1,1,1,1"]
+|===
+| Parameter | Description | Operands | Operators | Inital Value 
+
+| T~c~
+| Character spacing
+| charSpace
+| T~c~ sets the character spacing to _charSpace_, expressed in unscaled text space units  
+| 0
+
+| T~w~
+| Word spacing
+| wordSpace
+| T~w~ sets the word spacing to _wordSpace_, expressed in unscaled text space units  
+| 0
+
+| T~h~
+| Horizontal spacing
+| scale
+| T~h~ sets the horizontal scaling to (scale/100)
+| 100
+
+| T~l~
+| Leading
+| leading
+| T~l~ sets the text leading to _leading_, expressed in unscaled text space units
+| 0
+
+| T~f~,T~fs~
+| Font, Font Size
+| font, size
+| T~f~ selects the font _font_ at size _size_ points.
+| None. Must be specified.
+
+| T~mode~
+| Rendering mode
+| render
+| T~mode~ sets the text rendering mode to _render_, an integer.
+| 0
+
+| T~rise~
+| Rise
+| rise
+| T~s~ sets the text rise to _rise_, expressed in unscaled text units.
+| 0
+|===
+
