@@ -15,6 +15,7 @@ To setup lazyvim for development:- https://lazyvim-ambitious-devs.phillips.codes
 
 * Insert mode: `Ctrl+r`
 * Normal mode: `"`
+* Copy to a register: `"ay` (a is the register)
 
 == Movement
 
