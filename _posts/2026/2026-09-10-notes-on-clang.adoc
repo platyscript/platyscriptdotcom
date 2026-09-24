@@ -1,0 +1,354 @@
+= Notes on C 
+TremorScript
+:page-layout: post
+:page-category: languages 
+:page-tags: [clang] 
+:source-language: c
+:page-excerpt: Personal notes on C Language 
+:toc:
+:toclevels: 1
+
+== Void Pointers
+
+== File Input Output
+
+== Arrays
+
+* When you declare an array, you have to give it a size. And the size has to be fixed2. `float f[4]; // Declare an array of 4 floats`
+* To get the length of an array, you take the sizeof the array, and then divide that by the size of each element to get the length.
+`printf("%zu\n", sizeof x / sizeof(int)); // 48/4 = 12 ints!`
+* When you “pass” arrays to functions, you’re only passing a pointer to the first element.
+* Array Initalizers:- `int a[5] = {22, 37, 3490, 18, 95}; // Initialize with these values`
+* You can have fewer items in your initializer than there is room for in the array. 
+The remaining elements in the array will be automatically initialized with zero.
+* `int a[100] = {0};` - Make the first element zero, and then automatically make the rest zero, as well.
+* `int a[] = {22, 37, 3490}; // Left the size off!` - C compute the size of the array from the initializer.
+* C doesn’t stop you from accessing arrays out of bounds.
+* When a C programmer talks about a pointer to an array, they’re talking about a pointer to the first element of the array.
+* `void times2(int *a, int len)` is the same as `void times3(int a[], int len)`.
+* `p = &a[0];` is the same as `p = a;`.
+
+== Strings
+
+* `char *s = "Hello, world!";` - pointer to a char - `s` is pointer to the first character in that string.
+* `%s` specifier for printing.
+* `char s[] = "Hello, world!";` is the same as `char *s = "Hello, world!";`.
+* `%c`` to print a single character.
+* `char *s = "Hello, world!";` - immutable - `s[0] = 'z';` - not allowed
+* `char t[] = "Hello, again!";` - mutable - `t[0] = 'z';` - allowed.
+* `strlen()`` that can be used to compute the length of any string in bytes.
+* We print size_t with %zu.
+*  “string” is defined by two basic characteristics:
+** A pointer to the first character in the string.
+**  A zero-valued byte (or NUL character3) that indicates the end of the string.
+* A NUL character can be written in C code as \0
+* `char *s = "Hello!"; // Actually "Hello!\0" behind the scenes`
+* Copying a string through the assignment operator (=) makes a copy of the pointer to the first character.
+* If you want to make a copy of a string, you have to copy it a byte at a time or use `strcpy()`.
+
+== Structs
+
+* The arrow operator helps refer to fields in pointers to structs.
+* `void set_price(struct car *c, float new_price) { c->price = new_price; // That's the one! }`
+* So when accessing fields, when do we use dot and when do we use arrow?
+** If you have a struct, use dot (.).
+** If you have a pointer to a struct, use arrow (->)
+* `struct car a, b; b = a; // Copy the struct`.
+* To compare a struct. Compare each field one at a time.
+
+== File IO
+*  +
+[source,c]
+----
+FILE *fp; // Variable to represent open file
+
+fp = fopen("hello.txt", "r"); // Open file for reading
+
+int c = fgetc(fp); // Read a single character
+printf("%c\n", c); // Print char to stdout
+
+fclose(fp); // Close the file when done
+----
+
+* The `FILE*` keeps track of our position in the file. Subsequent calls to fgetc() would get the next character in the file, and then the next, until the end.
+* End of file `EOF`.
+* fgetc() will return when the end of the file has been reached and you’ve attempted to read another character.
+* urns out EOF is the reason why fgetc() and functions like it return an int instead of a char.
+* EOF isn’t a character proper, and its value likely falls outside the range of char.
+* 
+[source,c]
+----
+FILE *fp;
+int c;
+
+fp = fopen("hello.txt", "r");
+
+while ((c = fgetc(fp)) != EOF)
+printf("%c", c);
+
+fclose(fp);
+----
+
+== typedef
+
+* `typedef int antelope; // Make "antelope" an alias for "int"` `antelope x = 10; // Type "antelope" is the same as type "int"`
+* `typedef int antelope, bagel, mushroom; // These are all "int"`
+* 
+[source,c]
+----
+typedef struct animal {
+char *name;
+int leg_count, speed;
+} animal; // <-- new name
+
+struct animal y; // This works
+animal z; // This also works because "animal" is an alias
+----
+* Anonymous Struct  
+[source,c]
+----
+typedef struct {
+char *name;
+int leg_count, speed;
+} animal; // <-- new name
+//struct animal y; // ERROR: this no longer works--no such struct!
+animal z; // This works because "animal" is an alias
+----
+
+== Pointer Arithmetic
+
+* `a[b] == *(a + b)`
+*  
+[source,c]
+----
+int a[] = {11, 22, 33, 44, 55};
+
+int *p = a; // p points to the first element of a, 11
+
+// Print all elements of the array a variety of ways:
+
+for (int i = 0; i < 5; i++)
+printf("%d\n", a[i]); // Array notation with a
+
+for (int i = 0; i < 5; i++)
+printf("%d\n", p[i]); // Array notation with p
+
+for (int i = 0; i < 5; i++)
+printf("%d\n", *(a + i)); // Pointer notation with a
+
+for (int i = 0; i < 5; i++)
+printf("%d\n", *(p + i)); // Pointer notation with p
+
+for (int i = 0; i < 5; i++)
+printf("%d\n", *(p++)); // Moving pointer p
+//printf("%d\n", *(a++)); // Moving array variable a--ERROR!
+----
+
+== void pointers
+
+* Sometimes it’s useful to have a pointer to a thing that you don’t know the type of.
+* It helps you write generic functions that can handle multiple types of data.
+* 
+[source,c]
+----
+void *memcpy(void *s1, void *s2, size_t n);
+
+char s[] = "Goats!";
+char t[100];
+
+memcpy(t, s, 7); // Copy 7 bytes--including the NUL terminator!
+
+int a[] = {11, 22, 33};
+int b[3];
+
+memcpy(b, a, 3 * sizeof(int)); // Copy 3 ints of data
+----
+* That’s the power of void*. You can write functions that don’t care about the type and is still able to do
+things with it.
+* void pointer cons
+** You cannot do pointer arithmetic on a `void*`
+** You cannot dereference a `void*`.
+** You cannot use the arrow operator on a void*, since it’s also a dereference. 
+** You cannot use array notation on a void*, since it’s also a dereference, as well
+
+
+== Manual Memory Management
+
+* The malloc() function accepts a number of bytes to allocate, and returns a void pointer to that block of
+newly-allocated memory.
+* f we want to allocate enough room for a single int, we can use sizeof(int) and pass that to malloc().
+* After we’re done with some allocated memory, we can call free() to indicate we’re done with that memory
+* t’s undefined behavior to use a memory region after you free() it.
+* 
+[source,c]
+----
+// Allocate space for a single int (sizeof(int) bytes-worth):
+int *p = malloc(sizeof(int));
+*p = 12; // Store something there
+printf("%d\n", *p); // Print it: 12
+free(p); // All done with that memory
+//*p = 3490; // ERROR: undefined behavior! Use after free()!
+----
+* NULL if the memory cannot be allocated for some reason.
+* 
+[source,c]
+----
+if ((x = malloc(sizeof(int) * 10)) == NULL)
+printf("Error allocating 10 ints\n");
+// do something here to handle it
+}
+----
+* Allocating for an array
+[source,c]
+----
+// Allocate space for 10 ints
+int *p = malloc(sizeof(int) * 10);
+
+// Assign them values 0-45:
+ for (int i = 0; i < 10; i++)
+ p[i] = i * 5;
+
+ // Print all values 0, 5, 10, 15, ..., 40, 45
+ for (int i = 0; i < 10; i++)
+ printf("%d\n", p[i]);
+
+ // Free the space
+ free(p);
+----
+* `sizeof(int) * 10` Just pass it to sizeof and multiply by the size of the array.
+* calloc()
+** nstead of a single argument, you pass the size of one element, and the number of elements you
+wish to allocate. It’s like it’s made for allocating arrays.
+** t clears the memory to zero.
+**
+[source,c]
+----
+// Allocate space for 10 ints with calloc(), initialized to 0:
+int *p = calloc(10, sizeof(int));
+// Allocate space for 10 ints with malloc(), initialized to 0:
+int *q = malloc(10 * sizeof(int));
+memset(q, 0, 10 * sizeof(int)); // set to 0
+----
+
+* realloc takes a pointer to some previously-allocted memory (by malloc() or calloc()) and a new size for
+the memory region to be.
+* It then grows or shrinks that memory, and returns a pointer to it.
+*
+[source,c]
+----
+num_floats *= 2;
+np = realloc(p, num_floats); // WRONG: need bytes, not number of elements!
+np = realloc(p, num_floats * sizeof(float)); // Better!
+----
+
+== Command Line Arguments
+
+* `nt main(int argc, char *argv[])`
+* One bit of fun trivia about argv is that after the last string is a pointer to NULL.
+** `argv[argc] == NULL` is always true.
+* `int main(int argc, char *argv[])` is the same as `int main(int argc, char **argv)` as C doesn’t differentiate between array notation and pointer nota-
+tion in the function signature.
+* which means you can do pointer arithmetic on argv.
+* So an alternate way to consume the command line arguments might be to just walk along the argv array
+by bumping up a pointer until we hit that NULL at the end.
+* `for (char **p = argv + 1; *p != NULL; p++) {`
+* `(void)argc;` - Cute trick to get the compiler to stop warning about the unused variable argc.
+* Fun facts:-
+** ome environments might not set argv[0] to the program name. If it’s not available, argv[0] will be an empty string.
+* `getenv()` - returns an env variable value.
+* getenv() will return a pointer to the value string, or else NULL if the environment variable doesn’t exist.
+* putenv(), setenv(), and unsetenv() - helps change the value.
+* `extern char **environ;` - t’s an array of strings terminated with a NULL pointer.
+* `int main(int argc, char **argv, char **env) // <-- env!`
+
+== C Preprocessor
+
+* A macro is an identifier that gets expanded to another piece of code before the compiler even sees it.
+* Think of it like a placeholder—when the preprocessor sees one of those identifiers, it replaces it with another
+value that you’ve defined.
+* `#define HELLO "Hello, world"`
+* It’s conventional to write macro names in ALL_CAPS even though that’s not technically required
+* Overall, this gives you a way to define constant values that are effectively global and can be used any
+place. 
+* Even in those places where a const variable won’t work, e.g. in switch cases and fixed array
+lengths.
+* ifdef
+[source,c]
+----
+#define EXTRA_HAPPY
+4
+5 int main(void)
+6 {
+7
+8 #ifdef EXTRA_HAPPY
+9 printf("I'm extra happy!\n");
+10 #endif
+11
+12 printf("OK!\n");
+13 }
+----
+
+* ifndef
+[source,c]
+----
+#ifdef EXTRA_HAPPY
+9 printf("I'm extra happy!\n");
+10 #endif
+11
+12 #ifndef EXTRA_HAPPY
+13 printf("I'm just regular\n");
+14 #endif
+----
+
+* headers
+[source,c]
+----
+#ifndef MYHEADER_H // First line of myheader.h
+#define MYHEADER_H
+----
+
+* undef
+[source,c]
+----
+define GOATS
+6
+7 #ifdef GOATS
+8 printf("Goats detected!\n"); // prints
+9 #endif
+10
+11 #undef GOATS // Make GOATS no longer defined
+12
+13 #ifdef GOATS
+14 printf("Goats detected, again!\n"); // doesn't print
+15 #endif
+----
+
+* builtin macros
+[source,c]
+----
+printf("This function: %s\n", __func__); // The name of the function this appears in, as a string
+6 printf("This file: %s\n", __FILE__); // A string containing this file’s name
+7 printf("This line: %d\n", __LINE__); // The line number of the file this macro appears on
+8 printf("Compiled on: %s %s\n", __DATE__, __TIME__); // The date of compilation—like when you’re compiling this file
+9 printf("C Version: %ld\n", __STDC_VERSION__); // his version of C,
+----
+
+* macro functions
+[source,c]
+----
+#define SQR(x) ()(x) * (x)) 4
+#define TRIANGLE_AREA(w, h) (0.5 * (w) * (h)) -> more than one argument
+5 int main(void)
+6 {
+7 printf("%d\n", SQR(12)); // 144
+8 }
+----
+
+
+
+
+
+
+
+
+
