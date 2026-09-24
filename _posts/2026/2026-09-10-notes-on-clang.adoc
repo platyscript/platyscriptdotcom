@@ -8,21 +8,18 @@ TremorScript
 :toc:
 :toclevels: 1
 
-== Void Pointers
-
-== File Input Output
-
 == Arrays
 
-* When you declare an array, you have to give it a size. And the size has to be fixed2. `float f[4]; // Declare an array of 4 floats`
-* To get the length of an array, you take the sizeof the array, and then divide that by the size of each element to get the length.
+* When you declare an array, you have to give it a size. And the size has to be fixed.  +
+  `float f[4]; // Declare an array of 4 floats`
+* To get the length of an array, you take the sizeof the array, and then divide that by the size of each element to get the length. +
 `printf("%zu\n", sizeof x / sizeof(int)); // 48/4 = 12 ints!`
 * When you “pass” arrays to functions, you’re only passing a pointer to the first element.
 * Array Initalizers:- `int a[5] = {22, 37, 3490, 18, 95}; // Initialize with these values`
-* You can have fewer items in your initializer than there is room for in the array. 
+* You can have fewer items in your initializer than there is room for in the array. +
 The remaining elements in the array will be automatically initialized with zero.
 * `int a[100] = {0};` - Make the first element zero, and then automatically make the rest zero, as well.
-* `int a[] = {22, 37, 3490}; // Left the size off!` - C compute the size of the array from the initializer.
+* C computes the size of the array from the initializer - `int a[] = {22, 37, 3490}; // Left the size off!`
 * C doesn’t stop you from accessing arrays out of bounds.
 * When a C programmer talks about a pointer to an array, they’re talking about a pointer to the first element of the array.
 * `void times2(int *a, int len)` is the same as `void times3(int a[], int len)`.
@@ -30,18 +27,18 @@ The remaining elements in the array will be automatically initialized with zero.
 
 == Strings
 
-* `char *s = "Hello, world!";` - pointer to a char - `s` is pointer to the first character in that string.
+* `char *s = "Hello, world!";` - `s` is pointer to the first character in that string.
 * `%s` specifier for printing.
 * `char s[] = "Hello, world!";` is the same as `char *s = "Hello, world!";`.
-* `%c`` to print a single character.
-* `char *s = "Hello, world!";` - immutable - `s[0] = 'z';` - not allowed
-* `char t[] = "Hello, again!";` - mutable - `t[0] = 'z';` - allowed.
-* `strlen()`` that can be used to compute the length of any string in bytes.
-* We print size_t with %zu.
+* `%c` to print a single character.
+* `char *s = "Hello, world!";` - immutable - `s[0] = 'z';` is not allowed
+* `char t[] = "Hello, again!";` - mutable - `t[0] = 'z';` is allowed.
+* `strlen()` that can be used to compute the length of any string in bytes.
+*  `%zu` is the printing specifier for `size_t`.
 *  “string” is defined by two basic characteristics:
 ** A pointer to the first character in the string.
 **  A zero-valued byte (or NUL character3) that indicates the end of the string.
-* A NUL character can be written in C code as \0
+* A `NUL` character can be written in C code as `\0`.
 * `char *s = "Hello!"; // Actually "Hello!\0" behind the scenes`
 * Copying a string through the assignment operator (=) makes a copy of the pointer to the first character.
 * If you want to make a copy of a string, you have to copy it a byte at a time or use `strcpy()`.
@@ -49,33 +46,43 @@ The remaining elements in the array will be automatically initialized with zero.
 == Structs
 
 * The arrow operator helps refer to fields in pointers to structs.
-* `void set_price(struct car *c, float new_price) { c->price = new_price; // That's the one! }`
-* So when accessing fields, when do we use dot and when do we use arrow?
+* Struct Pointer Example:- 
++
+[source,c]
+----
+void set_price(struct car *c, float new_price) 
+{ 
+  c -> price = new_price; // That's the one! 
+}
+----
+* When do we use dot and when do we use arrow?
 ** If you have a struct, use dot (.).
-** If you have a pointer to a struct, use arrow (->)
+** If you have a pointer to a struct, use arrow (->).
 * `struct car a, b; b = a; // Copy the struct`.
 * To compare a struct. Compare each field one at a time.
 
 == File IO
-*  +
+* An example to read a single character from a file.
++
 [source,c]
 ----
-FILE *fp; // Variable to represent open file
+FILE *fp; // Variable to represent an open file
 
-fp = fopen("hello.txt", "r"); // Open file for reading
+fp = fopen("hello.txt", "r"); // Open the file for reading
 
-int c = fgetc(fp); // Read a single character
+int c = fgetc(fp); // Read a single character from the file
 printf("%c\n", c); // Print char to stdout
 
 fclose(fp); // Close the file when done
 ----
 
 * The `FILE*` keeps track of our position in the file. Subsequent calls to fgetc() would get the next character in the file, and then the next, until the end.
-* End of file `EOF`.
-* fgetc() will return when the end of the file has been reached and you’ve attempted to read another character.
-* urns out EOF is the reason why fgetc() and functions like it return an int instead of a char.
-* EOF isn’t a character proper, and its value likely falls outside the range of char.
-* 
+* End of file `EOF` is the character that represents end of file.
+* `fgetc()` will return when the end of the file has been reached and you’ve attempted to read another character.
+* Turns out `EOF` is the reason why `fgetc()` and functions like it return an int instead of a char.
+* `EOF` isn’t a character proper, and its value likely falls outside the range of char.
+* An example with `EOF`
++
 [source,c]
 ----
 FILE *fp;
@@ -91,9 +98,16 @@ fclose(fp);
 
 == typedef
 
-* `typedef int antelope; // Make "antelope" an alias for "int"` `antelope x = 10; // Type "antelope" is the same as type "int"`
-* `typedef int antelope, bagel, mushroom; // These are all "int"`
-* 
+* An example with typedef
++
+[source,c]
+----
+typedef int antelope; // Make "antelope" an alias for "int"
+antelope x = 10; // Type "antelope" is the same as type "int"
+typedef int antelope, bagel, mushroom; // These are all "int"
+----
+* A typedef struct
++
 [source,c]
 ----
 typedef struct animal {
@@ -104,7 +118,8 @@ int leg_count, speed;
 struct animal y; // This works
 animal z; // This also works because "animal" is an alias
 ----
-* Anonymous Struct  
+* Anonymous Struct
++
 [source,c]
 ----
 typedef struct {
@@ -118,7 +133,8 @@ animal z; // This works because "animal" is an alias
 == Pointer Arithmetic
 
 * `a[b] == *(a + b)`
-*  
+* An example with pointer arithmetic
++
 [source,c]
 ----
 int a[] = {11, 22, 33, 44, 55};
@@ -145,10 +161,10 @@ printf("%d\n", *(p++)); // Moving pointer p
 ----
 
 == void pointers
-
 * Sometimes it’s useful to have a pointer to a thing that you don’t know the type of.
 * It helps you write generic functions that can handle multiple types of data.
-* 
+* An example using void pointers:
++
 [source,c]
 ----
 void *memcpy(void *s1, void *s2, size_t n);
@@ -163,23 +179,20 @@ int b[3];
 
 memcpy(b, a, 3 * sizeof(int)); // Copy 3 ints of data
 ----
-* That’s the power of void*. You can write functions that don’t care about the type and is still able to do
-things with it.
-* void pointer cons
-** You cannot do pointer arithmetic on a `void*`
+* That’s the power of `void*`. You can write functions that don’t care about the type and is still able to do things with it.
+* void pointer points to note:
+** You cannot do pointer arithmetic on a `void*`.
 ** You cannot dereference a `void*`.
-** You cannot use the arrow operator on a void*, since it’s also a dereference. 
-** You cannot use array notation on a void*, since it’s also a dereference, as well
-
+** You cannot use the arrow operator on a `void*`, since it’s also a dereference.
+** You cannot use array notation on a `void*`, since it’s also a dereference, as well.
 
 == Manual Memory Management
 
-* The malloc() function accepts a number of bytes to allocate, and returns a void pointer to that block of
-newly-allocated memory.
-* f we want to allocate enough room for a single int, we can use sizeof(int) and pass that to malloc().
-* After we’re done with some allocated memory, we can call free() to indicate we’re done with that memory
-* t’s undefined behavior to use a memory region after you free() it.
-* 
+* The `malloc()` function accepts a number of bytes to allocate, and returns a void pointer to that block of newly-allocated memory.
+* If we want to allocate enough room for a single int, we can use `sizeof(int)` and pass that to `malloc()`.
+* After we’re done with some allocated memory, we can call `free()` to indicate we’re done with that memory
+* It’s undefined behavior to use a memory region after you `free()` it.
++
 [source,c]
 ----
 // Allocate space for a single int (sizeof(int) bytes-worth):
@@ -196,12 +209,14 @@ free(p); // All done with that memory
 if ((x = malloc(sizeof(int) * 10)) == NULL)
 printf("Error allocating 10 ints\n");
 // do something here to handle it
+
 }
 ----
 * Allocating for an array
 [source,c]
 ----
 // Allocate space for 10 ints
+
 int *p = malloc(sizeof(int) * 10);
 
 // Assign them values 0-45:
