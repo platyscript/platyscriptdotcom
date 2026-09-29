@@ -761,6 +761,51 @@ int main(void) {
 ----
 
 == Scope
+* File Scope
++
+If you define a variable outside a block, that variable has file scope.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+int shared = 10; // File scope! Visible to the whole file after this!
+
+void func1(void) { shared += 100; } // Now shared holds 110.
+
+void func2(void) { printf("%d\n", shared); } // Prints 110
+
+int main(void) {
+  func1();
+  func2();
+  return EXIT_SUCCESS;
+}
+----
+
+== Conversions
+
+* String Conversions
++
+`sprintf` and `snprintf` convert a number to a string.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  char s[10];
+  float f = 3.14159;
+
+  // Convert "f" to string, storing in "s", writing at most 10 characters
+  // including the NUL terminator
+  snprintf(s, 10, "%f", f);
+
+  printf("String value: %s\n", s); // String value: 3.14159
+  return EXIT_SUCCESS;
+}
+----
 
 == Command Line Arguments
 
