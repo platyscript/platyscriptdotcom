@@ -754,7 +754,6 @@ int main(void) {
     printf("%d\n", np[i]);
   }
 
-  free(p);
   free(np);
 
   return EXIT_SUCCESS;
