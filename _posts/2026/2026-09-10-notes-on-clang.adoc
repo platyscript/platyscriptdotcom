@@ -845,7 +845,48 @@ int main(void) {
 }
 ----
 + Converting to base 2 number
+* Integer Promotions
++
+`int` can be used to represent a value from `char` or `short`, that value is promoted up to `int`.
++
+If if doesn't fit in an `int`, it is promoted to `unsigned int`.
++
+Generally, int types become float types if there's a floating point type anywhere in there.
+* `void *` promotions
+* The `void*` type can be converted from or to any pointer type.
++
+[source,c]
+----
+int x = 10;
 
+void *p = &x; // &x is type int*, but we store it in a void*
+
+int *q = p;  // p is void*, but we store it in an int*
+----
+
+== Type qualifiers
+* const
++
+You cannot change a `const` value.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+// Often you see `const` in parameter lists of functions
+void foo(const int x)
+{
+  printf("%d\n", x + 30); // OK, doesn't modify x
+}
+
+int main(void) {
+  const int x = 2;
+  //x = 4; // cannot assign a constant
+  foo(x);
+  return EXIT_SUCCESS;
+}
+----
 
 == Command Line Arguments
 
