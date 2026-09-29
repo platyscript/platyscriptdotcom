@@ -806,6 +806,46 @@ int main(void) {
   return EXIT_SUCCESS;
 }
 ----
+* String to numeric value
++
+For basic conversion from string to a number, try the `atoi` functions.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  char *pi = "3.14159";
+  float f = 0.0;
+
+  f = atoi(pi);
+
+  printf("%f\n", f); // String value: 3.14159
+  return EXIT_SUCCESS;
+}
+----
++
+For better error handling capabilities, use `strtol` functions.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  char *pi = "3.14159";
+
+  // Convert string to a number in base 10.
+  // NULL means we do not care about the error information
+  unsigned long int x = strtoul(pi, NULL, 10);
+
+  printf("%lu\n", x); // 3
+  return EXIT_SUCCESS;
+}
+----
++ Converting to base 2 number
+
 
 == Command Line Arguments
 
