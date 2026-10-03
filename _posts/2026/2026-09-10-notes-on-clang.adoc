@@ -84,14 +84,14 @@ int main(void) {
 ----
 * Any pointer variable of any pointer type can be set to a special value called NULL.
 +
-It is a good general indicator that a pointer hasn’t yet been initialized
-*
+It is a good general indicator that a pointer hasn’t yet been initialized.
+
 
 == Arrays
 
 * When you declare an array, you have to give it a size. And the size has to be fixed.
 +
-Indexing starts at [0]
+Indexing starts at [0].
 +
 [source,c]
 ----
@@ -425,7 +425,7 @@ int main(void) {
 }
 ----
 * Two ways to pass a struct to a function:
-** Pass the struct. This options copies the values of the struct to the function parameter.
+** Pass the struct. This option copies the values of the struct to the function parameter.
 ** Pass the pointer to the struct. This option copies the address of the struct to the function parameter.
 * The arrow operator helps refer to fields in pointers to structs.
 +
@@ -470,6 +470,304 @@ Returning a struct from a function returns a copy of the struct.
 +
 `struct car a, b; b = a; // Copy the struct`.
 * To compare a struct. Compare each field one at a time.
+* If you have a nested substructure, you can initialize members of that substructure by following the variables.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+struct cabin_information {
+  int window_count;
+  int o2level;
+};
+
+struct spaceship {
+  char *manufacturer;
+  struct cabin_information ci;
+};
+
+int main(void) {
+  struct spaceship s = {.manufacturer = "General Products",
+                        .ci.window_count = 8, // <-- NESTED INITIALIZER
+                        .ci.o2level = 21};
+
+  printf("%s: %d seats, %d%% oxygen\n", s.manufacturer, s.ci.window_count,
+         s.ci.o2level);
+
+  // Optional INITIALIZER
+  struct spaceship s1 = {.manufacturer = "General Products",
+                         .ci = {.window_count = 8, .o2level = 21}};
+
+  printf("%s: %d seats, %d%% oxygen\n", s1.manufacturer, s1.ci.window_count,
+         s1.ci.o2level);
+
+  return EXIT_SUCCESS;
+}
+----
+* Struct Initializers with Array Intializers
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+struct passenger {
+  char *name;
+  int covid_vaccinated; // Boolean
+};
+
+#define MAX_PASSENGERS 8
+
+struct spaceship {
+  char *manufacturer;
+  struct passenger passenger[MAX_PASSENGERS];
+};
+
+int main(void) {
+  struct spaceship s = {
+      .manufacturer = "General Products",
+      .passenger = {// Initialize a field at a time
+                    [0].name = "Gridley, Lewis",
+                    [0].covid_vaccinated = 0,
+
+                    // or all at once
+                    [7] = {.name = "Brown, Teela", .covid_vaccinated = 1}}};
+
+  printf("Passengers for %s ship:\n", s.manufacturer);
+
+  for (int i = 0; i < MAX_PASSENGERS; i++) {
+    if (s.passenger[i].name != NULL) {
+      printf("       %s (%svaccinated)\n", s.passenger[i].name,
+             s.passenger[i].covid_vaccinated ? "" : "not ");
+    }
+  }
+
+  // Outputs:
+  // Passengers for General Products ship:
+  //        Gridley, Lewis (not vaccinated)
+  //        Brown, Teela (vaccinated)
+
+  return EXIT_SUCCESS;
+}
+----
+* Anonymous Structs are structs with no name.
++
+It is common to use them with a `typedef`.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { // <-- No Name
+  char *name;
+  int leg_count, speed;
+} animal; // <-- New type: animal
+
+int main(void) {
+  animal a;
+  a.name = "antelope";
+  a.leg_count = 4;
+
+  printf("Name: %s, Leg Count: %d\n", a.name, a.leg_count);
+  // Outputs:
+  //  Name: antelope, Leg Count: 4
+  return EXIT_SUCCESS;
+}
+----
+* Self-Referential Structs
++
+For graph like structures, it is important to have pointers to connected nodes/vertices.
++
+This is not a problem because all pointers are the same size.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+  int data;
+  struct node *next;
+};
+
+int main(void) {
+  struct node *head;
+
+  // Hackishly setup a linked list (11) -> (22) -> (33)
+  head = malloc(sizeof(struct node));
+  head->data = 11;
+  head->next = malloc(sizeof(struct node));
+  head->next->data = 22;
+  head->next->next = malloc(sizeof(struct node));
+  head->next->next->data = 33;
+  head->next->next->next = NULL;
+
+  // Traverse it
+  for (struct node *cur = head; cur != NULL; cur = cur->next) {
+    printf("%d\n", cur->data);
+  }
+
+  // Outputs:
+  //  11
+  //  22
+  //  33
+  return EXIT_SUCCESS;
+}
+----
+* Flexible Array Members
++
+If you add an array as the last member of the struct, we can allocate any amount of space we require for strings.
++
+All we have to do is `malloc` the extra space at the end of the struct and then let the data overflow.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct len_string {
+  int length;
+  char data[]; // Flexible array member
+};
+
+struct len_string *len_string_from_c_string(char *s) {
+  int len = strlen(s);
+
+  // Allocate "len" more bytes than we normally need
+  struct len_string *ls = malloc(sizeof(*ls) + len);
+
+  ls->length = len;
+
+  // Copy the string into those extra bytes
+  memcpy(ls->data, s, len);
+
+  return ls;
+}
+
+int main(void) {
+  char *s = "Hello world";
+
+  struct len_string *ls = len_string_from_c_string(s);
+
+  printf("length: %d, String: %s", ls->length, ls->data);
+
+  // Outputs:
+  //  length: 11, String: Hello world%
+  return EXIT_SUCCESS;
+}
+----
+* Padding bytes
++
+C is allowed to add padding bytes within or after a `struct` as it sees fit.
++
+They may or may not be adjacent in memory.
++
+In the example below, the size of the struct and the size of all its parts are not the same.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+struct foo {
+  int a;
+  char b;
+  int c;
+  char d;
+};
+
+int main(void) {
+  printf("%zu\n", sizeof(int) + sizeof(char) + sizeof(int) + sizeof(char));
+  printf("%zu\n", sizeof(struct foo));
+
+  // Outputs:
+  //
+  // 10
+  // 16
+  return EXIT_SUCCESS;
+}
+----
+* offsetof
++
+The compiler could inject padding bytes at will inside a structure.
++
+We can measure it with `offsetof`, defined in `stddef.h`.
++
+[source,c]
+----
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+struct foo {
+  int a;
+  char b;
+  int c;
+  char d;
+};
+
+int main(void) {
+  printf("%zu\n", offsetof(struct foo, a));
+  printf("%zu\n", offsetof(struct foo, b));
+  printf("%zu\n", offsetof(struct foo, c));
+  printf("%zu\n", offsetof(struct foo, d));
+
+  // Outputs
+  //
+  //  0
+  //  4
+  //  8
+  //  12
+  //
+  return EXIT_SUCCESS;
+}
+----
++
+The compiler added 4 bytes, even for `char` which is 1 byte.
+* Bit-Fields
++
+These are mostly used in lower level applications that pack bits together into larger spaces.
++
+[source,c]
+----
+#include <stdlib.h>
+struct foo {
+  unsigned int a; // 4 bytes
+  unsigned int b; // 4 bytes
+  unsigned int c; // 4 bytes
+  unsigned int d; // 4 bytes
+};
+
+struct bitfieldfoo {
+  unsigned int a : 5; // 5 bits
+  unsigned int b : 5; // 5 bits
+  unsigned int c : 3; // 3 bits
+  unsigned int d : 3; // 3 bits
+};
+
+// C will only combine adjacent bit
+// since a is not adjacent to c. It takes the whole 4 bytes
+struct adjbitfieldfoo {
+  unsigned int a : 1; // 4 bytes
+  unsigned int b;     // 4 bytes
+  unsigned int c : 1; // 4 bytes
+  unsigned int d;     // 4 bytes
+};
+
+// rearrange
+struct adjbitfieldfoo2 {
+  unsigned int a : 1; // combines a and c for 4 bytes
+  unsigned int c : 1;
+  unsigned int b; // 4 bytes
+  unsigned int d; // 4 bytes
+};
+
+int main(void) { return EXIT_SUCCESS; }
+----
+
 
 == File IO
 * An example to read a single character from a file.
