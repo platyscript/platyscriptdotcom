@@ -869,6 +869,8 @@ int *q = p;  // p is void*, but we store it in an int*
 +
 You cannot change a `const` value.
 +
+Often you see `const` in parameter lists of functions
++
 [source,c]
 ----
 #include <stdio.h>
@@ -887,6 +889,81 @@ int main(void) {
   return EXIT_SUCCESS;
 }
 ----
+* const and Pointers
++
+Here, you can make the pointer variable itself unchangeable or you can make the pointee unchangeable or both.
++
+To make the pointee constant, add the `const` keyword before the `*`.
++
+To make the pointer constant, add the `const` keyword after the `*`.
++
+To make both the pointer and the pointee constant, add the `const` keyword before and after the `*`.
++
+[source,c]
+----
+#include <stdlib.h>
+
+int main(void) {
+  int x[] = {10, 20};
+
+  const int *p = x;
+  p++;        // Pointer value can be changed.
+  //*p = 30;  // Compiler error, Pointee value cannot be changed.
+
+  int* const t = x;
+  //t++;      // Compiler error, Pointer value cannot be changed.
+  *t = 25;    // Pointee value can be changed
+
+  const int* const y = x;
+  // y++;     // Compiler error, Pointer value cannot be changed.
+  //*y = 33;    // Compiler error, Pointee value cannot be changed.
+
+  return EXIT_SUCCESS;
+}
+----
+* const correctness
++
+You will get a warning if you try to cast a const variable to a non const pointer.
++
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+  const int x = 20;
+  int *p = &x; // Warning: initialization discards 'const' qualifier from pointer type target
+  
+  /*
+    The compiler is warning us that the value on the right side of the assignment is `const`,
+    but the one of the left is not.
+    So, the compiler is letting us know that it is discarding the "const-ness" of the expression on the right. 
+  */
+
+  *p = 40; // Undefined behaviour=-- maybe it modifies "x", maybe not!
+
+  printf("%d\n", x); // 40, if you are lucky.
+  return EXIT_SUCCESS;
+}
+----
+
+== Storage-Class Specifiers
+* static
++
+This keyword has two meanings, depending on if the variable is file scope or block scope.
++
+In static block scope, the variable is initialized once on program startup.
++
+Static block scope variables are initialized to `0` by default.
++
+Static at file scope works the same as static at block scope.
++
+The difference is that the `static` keyword determines that this variable is only available within this source file and not outside.
+* extern
++
+extern storage-class specifier gives us a way to refer to objects in other source files.
++
+For functions, `extern` is the default. You can declare a function `static` if you only want it visible in a single source file.
 
 == Command Line Arguments
 
