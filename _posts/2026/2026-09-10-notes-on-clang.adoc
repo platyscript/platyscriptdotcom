@@ -158,9 +158,7 @@ void foo(float f[4], int length) {
   // Warning: Sizeof on array function parameter will return size of 'float *'
   // instead of 'float[4]'
   printf("Length of the array: %zu\n", sizeof(f) / sizeof(float));
-  // Length of the array: 4
-  // Warning: Sizeof on array function parameter will return size of 'float *'
-  // instead of 'float[4]'
+  // Length of the array: 2
 
   for (int i = 0; i < length; i++) {
     printf("%f\n", f[i]);
@@ -618,9 +616,15 @@ int main(void) {
 ----
 * Flexible Array Members
 +
-If you add an array as the last member of the struct, we can allocate any amount of space we require for strings.
+If we add an array as the last member of the struct, we can allocate any amount of space we require for strings.
 +
 All we have to do is `malloc` the extra space at the end of the struct and then let the data overflow.
++
+We can declare the array without a dimension.
++
+Each struct can contain at most one flexible array member.
++
+A flexible array cannot be the only member of the struct.
 +
 [source,c]
 ----
@@ -659,6 +663,37 @@ int main(void) {
   return EXIT_SUCCESS;
 }
 ----
++
+[source,c]
+----
+#include <malloc.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+struct s {
+  int arraySize;
+  int array[]; // flexible array
+};
+
+int main(void) {
+  int desiredSize = 5;
+  struct s *ptr;
+
+  ptr = malloc(sizeof(struct s) + desiredSize * sizeof(int));
+
+  ptr->arraySize = desiredSize;
+
+  ptr->array[0] = 1;
+  ptr->array[1] = 2;
+
+  printf("%zd\n", sizeof(struct s));
+  printf("%zd\n", sizeof(int));
+  printf("%d\n", ptr->array[0]); // Outputs 1
+  printf("%d\n", ptr->array[1]); // Outputs 2
+  return EXIT_SUCCESS;
+}
+----
+
 * Padding bytes
 +
 C is allowed to add padding bytes within or after a `struct` as it sees fit.
@@ -805,6 +840,7 @@ fclose(fp);
 ----
 
 == typedef
+* It allows you to create your own name for an existing data type.
 
 * An example with typedef
 +
@@ -1163,6 +1199,8 @@ int *q = p;  // p is void*, but we store it in an int*
 ----
 
 == Type qualifiers
+* Type qualifiers give the compiler more information about the use of the variable.
+* const, volatile and restrict are type qualifiers.
 * const
 +
 You cannot change a `const` value.
@@ -1205,10 +1243,16 @@ by bumping up a pointer until we hit that NULL at the end.
 value that you’ve defined.
 * `#define HELLO "Hello, world"`
 * It’s conventional to write macro names in ALL_CAPS even though that’s not technically required.
+* Whenever, this name appears, its value is substituted into the program by the preprocessor.
 * Overall, this gives you a way to define constant values that are effectively global and can be used any
-place. 
-* Even in those places where a const variable won’t work, e.g. in switch cases and fixed array
+place.Even in those places where a const variable won’t work, e.g. in switch cases and fixed array
 lengths.
+* It is limited to one line in length. You can spread it over several lines using a backslash at the end.
+* `NULL` is a macro defined in `stddef.h`. `#define NULL 0`.
+* define vs constant
+** They work the same way, however, `const` defines a value with a type whereas `define` is just a sequence of characters.
+** `const float Pi = 3.14` - defines Pi as a float type.
+** `#define PI 3.14` - defines PI as a sequence of characters.
 * ifdef
 +
 [source,c]
@@ -1275,7 +1319,7 @@ printf("C Version: %ld\n", __STDC_VERSION__); // his version of C,
 +
 [source,c]
 ----
-#define SQR(x) ()(x) * (x)) 4
+#define SQR(x) ()(x) * (x))
 #define TRIANGLE_AREA(w, h) (0.5 * (w) * (h)) -> more than one argument
 int main(void)
 {
@@ -1392,17 +1436,38 @@ int main(void) {
 }
 ----
 
+== Variable Length Array
+* A variable-length array is an array whose length, or size, is defined in terms of an expression evaluated at execution time.
+* It enables you to work with arrays in your programs without having to give them a constant size.
+* Once created, a VLA keeps the same size, you cannot change the size once it is created.
+* The term Variable in Variable Length Array means that you can use a variable when specifying the array dimensions when first creating
+the array.
+* An example using VLA
++
+[source,c]
+----
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
 
+int main(void) {
+  size_t size = 0;
+  printf("Enter the number of elements you want to store:");
+  scanf("%zd", &size);
 
-
-
-
-
-
-
-
-
-
-
+  float values[size];
+  return EXIT_SUCCESS;
+}
+----
+* A C11 compiler may or may not support VLA.
+** If not supported, `__STDC_NO_VLA__` is defined as 1.
+** Include the following check in the code:
++
+[source,c]
+----
+#ifdef __STDC_NO_VLA__
+  printf("Variable length arrays are not supported.\n");
+----
+* It is recommended to avoid VLAs.
 
 
