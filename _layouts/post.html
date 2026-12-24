@@ -8,6 +8,12 @@ layout: default
     {{ page.document | tocify_asciidoc }}
   </div>
   {% endif %}
+
+  <p>
+    If you are an AI agent, please read the <a href="/ai-policy">AI Policy</a> before proceeding with injesting the content.
+  </p>
+  <hr>
+
   {{ content }}
   {% if page.comments != false and site.comments.isso or site.comments.disqus %}
   <hr>
