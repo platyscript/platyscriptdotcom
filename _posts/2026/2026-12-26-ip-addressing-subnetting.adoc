@@ -1,0 +1,133 @@
+= Bloody IP addressing and Subnetting 
+TremorScript
+:page-layout: post
+:page-category: concepts 
+:page-tags: [networking] 
+:source-language: lua
+:page-excerpt: Understanding the basics of IP addressing and subnetting 
+
+Bloody hell!! This was a nightmare to understand.
+
+== Classes
+
+IP addresses are divided into classes.
+
+.Classful networking
+[%autowidth%header,cols="1,1,1,1"]
+|===
+| Class | 1st Octet | Number of Hosts | Subnet Mask
+
+| Class A 
+| 1 - 126 
+| 16.7 million 
+| 255.0.0.0 
+
+| Class B 
+| 128 - 191 
+| 65 thousand 
+| 255.255.0.0 
+
+| Class C 
+| 192 - 223 
+| 254 
+| 255.255.255.0 
+|===
+
+
+.Non-routable IPV4 addresses(Private/NAT addresses)
+[%autowidth%header,cols="1,1,1"]
+|===
+| Class | First Address | Last Address 
+
+| Class A 
+| 10.0.0.0
+| 10.255.255.255 
+
+| Class B 
+| 172.16.0.0 
+| 172.31.255.255 
+
+| Class C 
+| 192.168.0.0 
+| 192.168.255.255 
+|===
+
+== Why Private IP addresses
+Private IP addresses are meant to be used to setup internal networks. +
+The home network usually has 192.168 while business may start with 10.
+
+== CIDR notation
+CIDR notation -> 192.168.30.4 /24 -> It means 24 bits are 1 in the subnet mask.  
+
+. 255.255.255.0 = /24  
+. 255.255.0.0 = /16  
+. 255.0.0.0 = /8
+
+
+== What is the next network
+When it comes to subnetting we are not only interested in the current network but also what is the next network.
+
+For example, 192.168.0.27 /27 +
+32-27 = 5, `2^5` = 32, represents the total number of IP addresses in the network. 32 or rather 31 is the last computer on the network.
+
+So, the next network will be:
+
+. 192.168.0.32 /27
+. 192.168.0.64 /27
+. 192.168.0.96 /27
+. 192.168.0.128 /27
+
+== Subnetting a network
+Suppose we need 15 IP addresses for Sales, 7 for Marketing, 129 for IT and the available address space is the following: 10.23.0.0/16
+
+
+This addressing space will contain the following:
+
+. /16 => 32 - 16 = 16, `2^16` = 65536 IP addresses
+. First IP: 10.23.0.1, Last IP: 10.23.255.255 (Broadcast)
+. All of the following IP addresses 10.23.0.1 - 10.23.255.254 are usable within the network
+
+Now, let's answer these questions:
+
+. What's the netmask? - ex: /24
+. What's the IP address of the network?
+. How many IP addresses are usable?
+. What's the IP address of the next network?
+
+In order to find the netmask for each network, we must first ask ourselves: "which is the closest power of 2, greater than the number of devices?" +
+For example, in the case of the IT department, for 129 (the number of devices in the network), the closest power of 2 will be 8: `2^8` = 256.
+
+256 represents the maximum number of IP addresses, but we can't use all of them. +
+The first (.0) address is reserved for the network, and the last (.255) address is reserved for Broadcast. +
+254 will represent the total number of usable IP addresses.
+
+Now we'll answer the above questions and also find the netmask number.
+
+First, we'll take the number (8) from the power of 2 and do:
+
+. 32 - 8 = 24 => /24 represents the netmask
+. The network will be 10.23.0.0/24 
+. The following IP addresses: 10.23.0.1 - 10.23.0.254, are included in the network
+. The next network is: 10.23.1.0/24 (out of which we'll continue subnetting)
+So, the 1st network is: 10.23.0.0/24
+
+In case of the Sales department, `2^5` = 32 (actually is 32 - 2 = 30) is the closest value to 15 (the number of required IP addresses). +
+We'll also take the power of 2 (which is 5) to find the netmask and also answer the other questions:
+
+. 32 - 5 = 27 => /27 represents the netmask
+. The network is 10.23.1.0/27
+. The following IP addresses: 10.23.1.1 - 10.23.1.30, are included in the network
+. The next network: 10.23.1.32/27 (out of which we'll continue subnetting)
+The 2nd network is: 10.23.1.0/27
+
+In the case of the Marketing department,  `2^4` = 16 (actually is 16 - 2 = 14) is the closest value to 7 (the number of required IP addresses): +
+And here are the answers to the four questions:
+
+. 32 - 4 = 28 => /28 represents the netmask
+. The network is 10.23.1.32/28
+. The following IP addresses: 10.23.1.33 - 10.23.1.46 are included in the network
+. The next network: 10.23.1.48/28
+So, the 3rd network is: 10.23.1.32/28
+
+== Resources
+* https://www.kobo.com/us/en/ebook/ipv4-subnetting-for-beginners-your-complete-guide-to-master-ip-subnetting-in-4-simple-steps[IPv4 Subnetting for Beginners: Your Complete Guide to Master IP Subnetting in 4 Simple Steps^]
