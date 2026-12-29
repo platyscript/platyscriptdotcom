@@ -1,0 +1,263 @@
+= Notes on AI and LLMs 
+TremorScript
+:page-layout: post
+:page-category: ai 
+:page-tags: [one-pagers] 
+:page-excerpt: Understanding terms and concepts in the ai landscape 
+
+These are just random notes for me to understand the AI ecosystem.
+
+What is an agent? +
+An agent is a tool that can complete a task using an LLM to work out every step. +
+It can be a desktop application, a CLI tool or something that you can run.
+
+What are the two specific types of agents? +
+There are two types of agents 
+
+* **General agents** like claude cowork, gemini etc. General agents are built by major companies
+* **Task specific agent** like customer support agent. Task specific agents are built by you.
+
+Where can an agent run? +
+It can run on your desktop or a server.
+
+What is a large language model? +
+A large language model is simply a next word guesser. +
+Words or tokens are guessed from the context it has. +
+The next word it predicts is based on the model training that based on probability. +
+They take text as input and they output text.
+
+What is an agent Harness? +
+The problem is that LLMs can only generate text, they cannot run code or read or write files. +
+This is where a harness comes into the picture. The agent harness can access tools to execute code or read and write files. +
+The agent harness sends the prompt that you enter in the chat box to the LLMs. +
+It also sends to the LLMs a list of tools that it can execute, in case the LLM wants to use them. +
+The model cannot run the tools but it can ask the agent harness to run a specific tool and sends its output back to the model.
+
+What is an agent loop? +
+
+. The harness sends your prompt to the LLM.
+. The LLM decides what needs to be done next and asks the harness to execute a tool.
+. The harness executes the tool and sends the tool output to the LLM.
+. The LLM then decides what needs to be done next and asks the harness to execute another tool.
+. The harness does that and sends the output back to the LLM.
+. This goes on in a loop until the LLM decides that it has satisfactorily answered the prompt.
+
+What is an agent context? +
+You work with an agent in a session in one window. +
+Every session has one context window that everything is written into. +
+The context window sends a lot of information to the LLM.
+
+What type of information can be included as part of an agent context? +
+
+* System - Who the agent is and how it should behave.
+* Tools - The name and description of every tool it may call.
+* Project - Agents.md, skills it has opened, memory.
+* You - your specific prompt.
+* Any files that need to be sent to the LLM.
+
+As the agent loop runs, more and more details are added to the context window.
+
+What is compaction? +
+If there is an overflow in the amount of text or context in a specific context window, +
+the agent harness compacts the data and puts a summary at the top of the context window.
+
+What is context engineering? +
+Context engineering means making sure that the agent that uses the llm has all the relevant context it needs to complete the task. +
+So, this includes making sure that you have all the necessary tools are accessible by the harness, 
+the Agents.md, Claude.md and the skills files reflect the correct information.
+
+What is an AI workflow? +
+In an agent loop, it is the model that decides the next steps. +
+In an agent workflow, you get to decide the next steps. +
+An agent workflow is deterministic flow of clearly defined actions.
+
+Give me an example of an AI workflow. +
+For example, you want to handle incoming emails by customers. +
+You want to:
+
+. Summarize the text using the model
+. Classify the topic using the model
+. Save to a database (no LLMs here)
+
+Workflow - you choose the steps, AI may power a step, but never picks a path. +
+Agent - the LLM chooses the steps, and how many of them it takes. +
+
+What is a sandbox? +
+It is a safe place where the agent can run and break things. +
+For example, a specific folder. +
+Only folders added to the sandbox are accessible to the agent to complete the task.
+
+What is an Agent Skill? +
+A standardized way to give AI agents new capabilities and expertise. +
+It is like Agents.md but unlike Agents.md which gets loaded in every session, +
+skills are loaded on demand when a certain task would benefit from that skill.
+
+What files are required for creating a Skill? +
+For example, you can have a pdf-processing folder within which you can have a Skill.md file. This is a required file. +
+The scripts/ folder can contain code that it can run. +
+The reference/ folder can contain the docs it can open. +
+The assets/ folder can contain templates.
+
+Skills are loaded only when needed. How does that work?
+
+. Unlike Agents.md, only the skills name and description is loaded in the context window. Just enough to know that it exists.
+. If a task matches the description, then the skill gets activated.
+
+What are the options for building AI agents and workflows?
+
+* Visually, no code tools:- You can create a diagram. Some tools like n8n let you do that. It is maintainable without a developer.
+* With code:- You implement it in a programming language, with as much or as little library support as you choose. This gives you maximum control.
+* Vibe Coding:- You describe the intended behaviour in natural language and a model produces the implementation. the fastest route to a working prototype.
+
+Where can agent worflows run?
+
+* Runs on a user's machine
+** Started by the person at the keyboard.
+** Reaches the files, their logins, their machines.
+** One session at a time.
+** Tends to suit general agents.
+
+* Runs on a remote server
+** Started by a message, an event or a schedule.
+** Reaches your systems, your data, your apis.
+** Many sessions in parallel.
+** Tends to suit task-specific agents.
+
+Who can build agent workflows?
+
+* Built by you, run locally
+** You write or assemble the agent and execute it on your own hardware.
+** This could be a script, a command line tool, a local n8n instance.
+
+* Built by you, deployed
+** The same agent, placed on infrastructure that you or a provider operates.
+** n8n cloud, Cloud Managed Agents, Bedrock AgentCore.
+
+* Third party, A product you install
+** A vendor builds and maintains it, you run it against your own files and accounts.
+** Claude Cowork, Claude Code, Copilot in your editor.
+
+* Hosted Third Party you subscribe to
+** A vendor builds, hosts and operates it.
+** You configure it and connect your systems.
+** Sierra, AgentForce, ChatGPT on the web.
+
+
+How can you build agents with code?
+
+Three Levels:-
+
+* From Scratch
+** You call the model's API directly and implement the loop yourself.
+
+* SDKs and Libraries
+** These handle transport, tool definitions and streaming. Several will also run the loop on your behalf.
+
+* Framework
+** The framework owns the loop and holds the conversation, the progress and retries, invoking your code as needed.
+
+The distinction between library and framework is not well defined. The useful question is which one owns the loop. +
+Eg:- Anthropic and OpenAI sdk, Vercel AI SDK, LangGraph, CrewAI, Mastra, eve
+
+What is the difference between an AI Agent and an AI workflow? +
+The difference is how much an LLM is allowed to decide. +
+
+* AI Workflow
+** Who Decides -> You do - once when you build it
+** The Steps -> Fixed and known before it runs
+** Tools -> None. Your code calls them in an order you wrote.
+** The model's job -> Read text, write text - summarize, classify, extract
+** Run it twice -> Same path, every time. It is deterministic.
+
+* AI agent
+** Who Decides -> The model does.
+** The Steps -> Unknown until it stops.
+** Tools -> Exposed to the model, which asks them by name.
+** The model's job -> Choose what happens next.
+** Run it twice -> It may take a different route to the same goal.
+
+What is MCP? +
+It is the standard protocol for communication between agents (clients) to tools (servers). +
+With MCP you can call remote tools as if they were local.
+
+What is an MCP server? +
+It is a server where you can deploy the tools that an agent can use. +
+You could have multiple MCP servers, for example, email Inbox MCP servers with tools that perform actions on emails
+or a web scraper MCP servers with tools that enable scraping data across the web. +
+The agent could connect to multiple MCP servers to perform a certain task.
+
+How does MCP work?
+
+. The agent sends a request to the MCP server in JSON-RPC format.
+. The MCP server runs the tool and sends a JSON-RPC response.
+. The agent receives the result and continues execution.
+
+What is an inference API?
+An inference API is an api gateway the gives you access to the model while logging, rate-limiting your access.
+
+What is open weight model?
+Open weight just means "available for download by everyone".
+
+Give me some examples of open weight models?
+What is an open source model?
+What is the difference between open weight and open source model?
+Give me some examples of open source models.
+What is Agent Client Protocol?
+When a model has the word Flash, what does it mean?
+What is thinking effort?
+What is an inference provider?
+What are flash models?
+What is a cache hit? what is a cached input? How do models decided on the caching?
+What are inference servers? What are local inference servers?
+What are multimodal models?
+
+
+Difference between API systems and AI systems
+
+. Outputs are probabilistic and so needs different downstream architecture
+. Failure is soft and invisible. For eg:- confident wrong answers.
+. Cost scales non-linearly. 1000 users could work fine. 100_000 users could create problems.
+. Governance is a must. "The model decided" is not a explanation. It is a career risk.
+
+What does the AI architect actually do?
+
+AI related roles:
+ML engineer:- Builds and trains a model.
+Data Scientist:- Extracts insight from data.
+Solutions Architect:- Designs deterministic systems.
+AI Architect:- Owns the model-system gap.
+
+The four responsibilities:-
+
+. Feasibility:- Is AI the right tool for the problems?
+. Design:- Architecture end to end, which patterns to use, How components connect, where the validation and fallback components go,
+How the system degrades gracefully under failure.
+. Governance:- Making the system trustworthy, secure, auditable and compliant from day one.
+. Communication:- translating your architecture to any technical or non-technical stakeholders.
+
+The AI architect doesn't build the model. They build the system that makes it worth having in production.
+
+Foundation models are general purpose. One model can write code, classify data, clarify intent etc. No retraining.
+Integrating general purpose models can be problematic because you are integrating a model that can do far more than what you need.
+This has an impact on cost control, security and governance.
+They are large an expensive to run as every inference can cost money.
+They are non-deterministic, same input, slightly different output.
+
+The Three Deployment Paradigms, these are the decisions that most teams face at the start of the AI design.
+
+Paradigm 1: API first proprietary models (Frontier and Mid Tier)
+- Most capable and improve automatically.
+- The data leaves your infrastructure.
+- No operational overhead as it is fully managed.
+
+Paradigm 2: Self Hosted (Small/Fast & Mid Tier)
+- Closing gap, full customization
+- Data stays within your infrastructure
+- High operational overhead as you run GPU serving
+
+Paradigm 3: Fine tuned Specialized models
+- Best on narrow, well-scoped tasks.
+- It depends on the base model.
+- Ongoing - retune as data drifts.
+
+
