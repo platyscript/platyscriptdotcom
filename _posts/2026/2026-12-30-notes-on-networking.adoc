@@ -1,0 +1,134 @@
+= Notes on Computer Networking
+TremorScript
+:page-layout: post
+:page-category: concepts 
+:page-tags: [networking] 
+:source-language: lua
+:page-excerpt: Understanding the basics of computer networking 
+
+What is a LAN? +
+It is a computer network that connects computers within a limited area. For eg:- School, residence, office buildings.
+
+What is a WAN? +
+A LAN can consist of multiple IP networks communicating via routers.
+
+What is a network link? +
+A physical and logical network component used to interconnect nodes in the network.
+
+Give some examples of a network link? +
+
+* A group of computers connected to a network switch.
+* A set of smartphones connected to a Wi-Fi access point.
+
+What is a network segment? +
+A portion of a computer network.
+
+What is an L1 segment? +
+The L1 segment is the physical segment. +
+A network segment formed by an electrical or optical connection between networked devices using a shared medium.
+
+Give me an example of an L1 segment? +
+A point to point connection between two end nodes via a patch or crossover cable.
+
+What is the most typical occurence of an L1 segment today in a data center? +
+The servers are physically connected to a network switch (aka bridge).
+
+What is an L2 segment? +
+Multiple L1 segements interconnected using a shared switch (aka bridge).
+
+What is a broadcast domain? +
+All nodes(servers) in a single L2 segment(switch) can reach each other using a broadcast l2 address. (ff:ff:ff:ff:ff:ff)
+
+What is a VLAN? +
+Any broadcast domain that is partitioned and isolated at the data link layer (L2).
+
+How is a VLAN created? +
+They are created by tagging Ethernet frames of a single L2 segment with some integer IDs (so called VIDs), each ID forming a separate
+broadcase subdomain. +
+Frames with different IDs logically belong to differnt networks. +
+VLANS can keep network applications separate despite being connected to the same physical (or virtual) network.
+
+What is the difference between a bridge and a VLAN? +
+VLAN technology is the inverse of Bridging. +
+Bridges  merge multiple L2 segments (and broadcast domains) into one bigger L2 segment. +
+VLANs split a single L2 segment into multiple non-intersecting L2 segments (and broadcast domains).
+
+What is an L3 segment? +
+It is the same as IP subnetwork. (192.168.0.0/24, 172.18.0.0/16).
+
+Which addresses do L2 segments use to communicate?
+Communication within a single L2 segment requires only MAC addresses.
+
+How does the L2 segment to which MAC address it must send a packet based on the IP address?
+It stores the IP address to MAC address translation in a translation table.
+
+What happens when the IP to MAC address is not known?
+The switch sends a broadcast address within the L2 segment asking whose IP address is this.
+As the nodes within the L2 segment respond with their IP addresses, the switch finds out the MAC address and updates the translation table.
+
+Which protocol is used to broadcast an IP address query?
+ARP for IPv4 and NDP for IPv6.
+
+How can two L3 segments communicate with each other?
+Communication between L3 segments always require at least one router.
+
+How IP packets are sent across L3?
+
+. Node sends the packet to the gateway router.
+. Routers are usually connected to multiple network segments simultaneously.
+
+What is VXLAN?
+Network Virtualization technology.
+
+VLANs can be considered as an overlay network. Explain
+VLAN allows one to create multiple virtual segments on top of an existing network segment.
+
+What are the limitations of VLANs?
+VLANs assume that there is already a broadcase domain underneath, so it will split it up into multiple sub-domains by tagging frames.
+Also, there cannot be more than 4096 VLANs sharing the same underlying L2 segment.
+These are 12 spare bits used to encode the VLAN ID field in the ethernet frame format.
+
+What is the maximum number of VLANS you can have in an L2 segment?
+4096 - These are 12 spare bits used to encode the VLAN ID field in the ethernet frame format.
+
+How is VXLAN different from VLAN?
+It creates a virtual overlay network in a completely different fashion.
+VXLAN requires all participating nodes to have an IP address (L3 connectivity).
+
+How does VXLAN create virtual broadcast domains out of an existing network?
+On every VXLAN node, outgoing Ethernet frames are captured, then wrapped into UDP datagrams (encapsulated), and sent over an L3 network to
+the destination VXLAN node.
+On arrival, Ethernet frames are extracted from UDP packets (decapsulated) and injected into the destination's network interface.
+This technique is called tunneling.
+As a result, VXLAN nodes create a virtual L2 segment, hence an L2 broadcast domain.
+
+A VLAN splits a single L2 segment (and broadcast domain) into multiple L2 segments(broadcast domain) that can be used to setup multiple L3 segments.
+A VXLAN combines multiple L3 segments back into one virtual L2 segment.
+
+Explain VXLAN in more depth
+
+
+Bridge vs Switch?
+
+* By saying "bridge" we refer to a _logical function_ of a device.
+* By saying "switch" we refer to the actual physical device performing that function.
+
+What function does a bridge provide?
+Bridges transparently combine network nodes into Layer 2 segments creating Layer 2 broadcast domains.
+The task of the bridge is to learn which node is reachable from which port and forward the Ethernet frames accordingly.
+
+Bridges can combine not just end notes, but also sub-segments. i.e. connect a bridge to a bridge, for instance, doubling the max segment size.
+
+Supposedly, bridges started as 2 port devices combining to L2 or L2 nodes into a bigger L2 segments. Hence, the name _bridge_.
+Then they turned multi-port devices but the name stayed.
+Nowadays, it is hard to find pure hardware bridges. However, the need for a bridge function stayed.
+In the real world, this function is often performed by switches.
+In the virtual world, by Linux bridge virtual device.
+
+Bridge is a transparent Layer 2 device performing frame forwarding on a single L2 segment.
+Router - is a non transparent Layer 3 device performing IP packet forwarding between multiple L3 segments.
+
+In Ethernet, all nodes of one L2 segment form a broadcast domain.
+Such nodes should be able to communicate w
+
+
